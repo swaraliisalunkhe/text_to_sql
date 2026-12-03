@@ -1,0 +1,1191 @@
+{
+  "description": "Hand-maintained weighted keyword and phrase glossary mapping natural-language concepts to the 7 lending_sample tables.",
+  "notes": "Each entry maps a normalized phrase or token to per-table relevance weights. Set case_sensitive=true for short ambiguous acronyms like GO or OH.",
+  "terms": [
+    {
+      "notes": "Shared payout / disbursement action across both loan tables unless scoped by loan type.",
+      "phrase": "payout",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "payouts",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "paid out",
+      "tables": {
+        "group_loans": 2.8,
+        "individual_loans": 2.8
+      }
+    },
+    {
+      "phrase": "disburse",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "disbursed",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "disbursement",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "disbursal",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "loan",
+      "tables": {
+        "group_loans": 1.4,
+        "individual_loans": 1.4
+      }
+    },
+    {
+      "phrase": "loan officer",
+      "tables": {
+        "staff": 3.5
+      }
+    },
+    {
+      "phrase": "application",
+      "tables": {
+        "group_loans": 2.1,
+        "individual_loans": 2.1
+      }
+    },
+    {
+      "phrase": "applications",
+      "tables": {
+        "group_loans": 2.1,
+        "individual_loans": 2.1
+      }
+    },
+    {
+      "phrase": "applied",
+      "tables": {
+        "group_loans": 1.8,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "file",
+      "tables": {
+        "group_loans": 2.1,
+        "individual_loans": 2.1
+      }
+    },
+    {
+      "phrase": "files",
+      "tables": {
+        "group_loans": 2.1,
+        "individual_loans": 2.1
+      }
+    },
+    {
+      "phrase": "ready",
+      "tables": {
+        "group_loans": 2.5,
+        "individual_loans": 2.5
+      }
+    },
+    {
+      "phrase": "reject",
+      "tables": {
+        "group_loans": 2.3,
+        "individual_loans": 2.3
+      }
+    },
+    {
+      "phrase": "rejected",
+      "tables": {
+        "group_loans": 2.3,
+        "individual_loans": 2.3
+      }
+    },
+    {
+      "phrase": "rejection",
+      "tables": {
+        "group_loans": 2.4,
+        "individual_loans": 2.4
+      }
+    },
+    {
+      "phrase": "top-up",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "topup",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "top up",
+      "tables": {
+        "group_loans": 2.6,
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "stage",
+      "tables": {
+        "group_loans": 2.2,
+        "individual_loans": 2.2
+      }
+    },
+    {
+      "phrase": "ready_at",
+      "tables": {
+        "group_loans": 2.5,
+        "individual_loans": 2.5
+      }
+    },
+    {
+      "phrase": "rejected_at",
+      "tables": {
+        "group_loans": 2.5,
+        "individual_loans": 2.5
+      }
+    },
+    {
+      "phrase": "rejected_by",
+      "tables": {
+        "group_loans": 2.5,
+        "individual_loans": 2.5
+      }
+    },
+    {
+      "phrase": "group loan",
+      "tables": {
+        "group_loans": 4.2
+      }
+    },
+    {
+      "phrase": "group loans",
+      "tables": {
+        "group_loans": 4.2
+      }
+    },
+    {
+      "phrase": "group file",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "group files",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "group",
+      "tables": {
+        "group_loans": 2.5
+      }
+    },
+    {
+      "phrase": "jlg",
+      "tables": {
+        "group_loans": 3.4,
+        "overdue_daily": 0.6
+      }
+    },
+    {
+      "phrase": "grt",
+      "tables": {
+        "group_loans": 3.8
+      }
+    },
+    {
+      "phrase": "group_loans",
+      "tables": {
+        "group_loans": 5.0
+      }
+    },
+    {
+      "phrase": "enrolment",
+      "tables": {
+        "group_loans": 3.4
+      }
+    },
+    {
+      "phrase": "enrollment",
+      "tables": {
+        "group_loans": 3.4
+      }
+    },
+    {
+      "phrase": "bureau check",
+      "tables": {
+        "group_loans": 3.4
+      }
+    },
+    {
+      "phrase": "group training",
+      "tables": {
+        "group_loans": 3.6
+      }
+    },
+    {
+      "phrase": "group validation",
+      "tables": {
+        "group_loans": 3.6
+      }
+    },
+    {
+      "phrase": "credit review",
+      "tables": {
+        "group_loans": 3.4
+      }
+    },
+    {
+      "phrase": "stage_status",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "settled",
+      "tables": {
+        "group_loans": 3.2
+      }
+    },
+    {
+      "phrase": "declined",
+      "tables": {
+        "group_loans": 3.2
+      }
+    },
+    {
+      "phrase": "scheme",
+      "tables": {
+        "group_loans": 3.6
+      }
+    },
+    {
+      "phrase": "origin_type",
+      "tables": {
+        "group_loans": 3.8
+      }
+    },
+    {
+      "phrase": "origination",
+      "tables": {
+        "group_loans": 3.2
+      }
+    },
+    {
+      "phrase": "requested_amt",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "approved_amt",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "paid_amt",
+      "tables": {
+        "group_loans": 4.2
+      }
+    },
+    {
+      "phrase": "paid_at",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "created_ts",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "reject_reason",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "loan_ref",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "individual loan",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "individual loans",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "individual",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "ind",
+      "tables": {
+        "individual_loans": 3.2,
+        "overdue_daily": 0.6
+      }
+    },
+    {
+      "phrase": "individual_loans",
+      "tables": {
+        "individual_loans": 5.0
+      }
+    },
+    {
+      "phrase": "ntb",
+      "tables": {
+        "individual_loans": 3.8
+      }
+    },
+    {
+      "phrase": "rpt",
+      "tables": {
+        "individual_loans": 3.8
+      }
+    },
+    {
+      "phrase": "grd",
+      "tables": {
+        "individual_loans": 3.8
+      }
+    },
+    {
+      "phrase": "graduated",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "repeat customer",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "new customer",
+      "tables": {
+        "individual_loans": 3.0
+      }
+    },
+    {
+      "phrase": "customer_segment",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "segment",
+      "tables": {
+        "individual_loans": 2.8
+      }
+    },
+    {
+      "phrase": "loan_product",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "product",
+      "tables": {
+        "individual_loans": 2.6
+      }
+    },
+    {
+      "phrase": "int",
+      "tables": {
+        "individual_loans": 3.2
+      }
+    },
+    {
+      "phrase": "file_status",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "rjct",
+      "tables": {
+        "individual_loans": 3.8
+      }
+    },
+    {
+      "phrase": "wip",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "DONE",
+      "tables": {
+        "individual_loans": 2.8
+      }
+    },
+    {
+      "phrase": "underwriting",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "phrase": "underwriter",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "phrase": "underwritten",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "phrase": "credit ok",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "phrase": "ops check",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "phrase": "sanctioned",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "assessed",
+      "tables": {
+        "individual_loans": 3.2
+      }
+    },
+    {
+      "phrase": "proposed",
+      "tables": {
+        "individual_loans": 3.0
+      }
+    },
+    {
+      "phrase": "payout_amt",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "payout_at",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "applied_at",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "app_no",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "outlet_id",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "reject_remarks",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "target",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "targets",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "achievement",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "achieve",
+      "tables": {
+        "outlet_targets": 3.6
+      }
+    },
+    {
+      "phrase": "achieved",
+      "tables": {
+        "outlet_targets": 3.6
+      }
+    },
+    {
+      "phrase": "target_day",
+      "tables": {
+        "outlet_targets": 4.5
+      }
+    },
+    {
+      "phrase": "group_target",
+      "tables": {
+        "outlet_targets": 4.5
+      }
+    },
+    {
+      "phrase": "indiv_target",
+      "tables": {
+        "outlet_targets": 4.5
+      }
+    },
+    {
+      "phrase": "outlet_targets",
+      "tables": {
+        "outlet_targets": 5.0
+      }
+    },
+    {
+      "phrase": "goal",
+      "tables": {
+        "outlet_targets": 3.2
+      }
+    },
+    {
+      "phrase": "quota",
+      "tables": {
+        "outlet_targets": 3.2
+      }
+    },
+    {
+      "phrase": "shortfall",
+      "tables": {
+        "outlet_targets": 3.2
+      }
+    },
+    {
+      "phrase": "attendance",
+      "tables": {
+        "staff_attendance": 4.5
+      }
+    },
+    {
+      "phrase": "staff_attendance",
+      "tables": {
+        "staff_attendance": 5.0
+      }
+    },
+    {
+      "phrase": "attendance_code",
+      "tables": {
+        "staff_attendance": 4.5
+      }
+    },
+    {
+      "phrase": "attendance_date",
+      "tables": {
+        "staff_attendance": 4.5
+      }
+    },
+    {
+      "phrase": "present",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "absent",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "absence",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "leave",
+      "tables": {
+        "staff_attendance": 3.6
+      }
+    },
+    {
+      "phrase": "half day",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "holiday",
+      "tables": {
+        "staff_attendance": 3.4
+      }
+    },
+    {
+      "phrase": "scheduled days",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "working days",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "phrase": "week off",
+      "tables": {
+        "staff_attendance": 3.4
+      }
+    },
+    {
+      "phrase": "lwp",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "wo/pr",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "ph/pr",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "hd/cl",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "PR",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "AB",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "CL",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "SL",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "HD",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "phrase": "overdue",
+      "tables": {
+        "overdue_daily": 4.5
+      }
+    },
+    {
+      "phrase": "overdue_daily",
+      "tables": {
+        "overdue_daily": 5.0
+      }
+    },
+    {
+      "phrase": "overdue_accounts",
+      "tables": {
+        "overdue_daily": 4.5
+      }
+    },
+    {
+      "phrase": "overdue rate",
+      "tables": {
+        "overdue_daily": 4.5
+      }
+    },
+    {
+      "phrase": "cured",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "dues",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "dpd",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "bucket",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "buckets",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "opening_current",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "new_overdue",
+      "tables": {
+        "overdue_daily": 4.5
+      }
+    },
+    {
+      "phrase": "as_of_date",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "par",
+      "tables": {
+        "overdue_daily": 3.6
+      }
+    },
+    {
+      "phrase": "delinquency",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "delinquent",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "past due",
+      "tables": {
+        "overdue_daily": 4.0
+      }
+    },
+    {
+      "phrase": "outlet_head",
+      "tables": {
+        "overdue_daily": 3.5
+      }
+    },
+    {
+      "phrase": "outlet",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "outlets",
+      "tables": {
+        "outlets": 4.2
+      }
+    },
+    {
+      "phrase": "branch",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "branches",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "cluster",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "clusters",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "zone",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "zones",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "state",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "states",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "tier",
+      "tables": {
+        "outlets": 3.6
+      }
+    },
+    {
+      "phrase": "tiers",
+      "tables": {
+        "outlets": 3.6
+      }
+    },
+    {
+      "phrase": "portfolio",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "group_portfolio",
+      "tables": {
+        "outlets": 4.2
+      }
+    },
+    {
+      "phrase": "indiv_portfolio",
+      "tables": {
+        "outlets": 4.2
+      }
+    },
+    {
+      "phrase": "opened_on",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "outlet_code",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "outlet_name",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "cluster_name",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "zone_name",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "state_name",
+      "tables": {
+        "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "staff",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "officer",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "officers",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "employee",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "employees",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "manager",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "managers",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "head",
+      "tables": {
+        "staff": 2.4
+      }
+    },
+    {
+      "phrase": "outlet head",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "cluster head",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "zonal head",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "joined",
+      "tables": {
+        "staff": 3.2
+      }
+    },
+    {
+      "phrase": "joined_on",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "exit",
+      "tables": {
+        "staff": 3.2
+      }
+    },
+    {
+      "phrase": "exit_date",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "separated",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "resigned",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "attrition",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "in service",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "on roll",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "on-roll",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "position",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "staff_status",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "staff_no",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "manager_id",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "phrase": "full_name",
+      "tables": {
+        "staff": 4.0
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "GO",
+      "tables": {
+        "group_loans": 2.4,
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "group officer",
+      "tables": {
+        "group_loans": 2.4,
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "io",
+      "tables": {
+        "individual_loans": 2.4,
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "individual officer",
+      "tables": {
+        "individual_loans": 2.4,
+        "staff": 3.8
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "OH",
+      "tables": {
+        "staff": 3.4
+      }
+    },
+    {
+      "phrase": "ch",
+      "tables": {
+        "staff": 3.2
+      }
+    },
+    {
+      "phrase": "zh",
+      "tables": {
+        "staff": 3.2
+      }
+    }
+  ]
+}

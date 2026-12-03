@@ -1,6 +1,6 @@
 # Retriever Output Contract (`retrieve(question) -> dict`)
 
-The schema retrieval module exposes a single public Python function in [`retriever.py`](../retriever.py):
+The schema retrieval module exposes its public Python API in [`retriever.py`](../retriever.py):
 
 ```python
 from schema_retrieval import retrieve
@@ -8,28 +8,29 @@ from schema_retrieval import retrieve
 context = retrieve("Deccan's month-to-date group-loan achievement as of 15 July?")
 ```
 
-Every response is validated once against `RetrievalContext` in [`models.py`](../models.py) before being returned as a plain JSON-serializable `dict`.
+Every response is validated once against `RetrievalContext` in [`models.py`](../models.py) before being returned as a plain JSON-serializable `dict`. All Day 1 fields remain unchanged; Day 2 adds only optional additive fields (`scores` and diagnostic fields inside `debug`).
 
 ## Top-Level Fields
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `question` | `string` | Trimmed natural-language input question. |
-| `tables` | `list[TableContext]` | Schema cards with `name`, `description`, `columns`, `key_columns`, and `keywords`. |
-| `join_hints` | `list[JoinHint]` | Exact SQL join conditions (`from_table`, `to_table`, `on`, `relationship`, `notes`). |
-| `rules` | `list[RuleSpec]` | Business rules, schema gotchas, and SQL formula templates (`id`, `category`, `text`, `trigger_keywords`, `related_tables`, `formula_template`). |
-| `value_hints` | `list[ValueHint]` | Case-aware categorical value matches detected in the question (`query_term`, `matched_value`, `table`, `column`, `canonical_value`, `case_note`). |
-| `examples` | `list[ExampleSpec]` | Reference questions with SQL queries verified executable against PostgreSQL (`answers_verified: false`). |
-| `confidence` | `float` (`0.0..1.0`) | Retrieval confidence score (`1.0` for Day 1 full-schema baseline). |
-| `debug` | `RetrievalDebug` | Mode and item counts (`mode`, `table_count`, `rule_count`, `example_count`, `value_hint_count`, `join_hint_count`). |
+| `tables` | `list[TableContext]` | Selected table schema cards with `name`, `description`, `columns`, `key_columns`, and `keywords`. |
+| `join_hints` | `list[JoinHint]` | Exact SQL join conditions filtered strictly to pairs within the selected `tables`. |
+| `rules` | `list[RuleSpec]` | Relevant business rules, schema gotchas, and SQL formula templates. |
+| `value_hints` | `list[ValueHint]` | Case-aware categorical value matches detected for the selected tables (`query_term`, `matched_value`, `table`, `column`, `canonical_value`, `case_note`). |
+| `examples` | `list[ExampleSpec]` | Top 2–3 matching reference questions with SQL queries verified executable against PostgreSQL (`answers_verified: false`). |
+| `confidence` | `float` (`0.0..1.0`) | Retrieval confidence computed from top table score and margin over unselected tables. |
+| `debug` | `RetrievalDebug` | Mode, item counts, and optional Day 2 diagnostics (`table_scores`, `selected_tables_before_join`, `bridge_tables_added`, `intent_flags`, `fallback_reason`, `column_prune_enabled`, `normalized_question`). |
+| `scores` | `dict[str, float]` *(optional)* | Per-table relevance scores assigned by the Day 2 selector. |
 
-## Day 1 Baseline Behavior
+## Day 2 Retrieval Behavior
 
-For Day 1, `retrieve()` returns **all 7 tables**, **all 15 join hints**, **all 15 rules**, and **all 10 verified examples** (`debug.mode = "baseline_full_schema"`), while populating `value_hints` deterministically from `data/value_index.json` when categorical values appear in the question. This gives downstream SQL generation teammates 100% recall immediately while maintaining the final output contract.
+`retrieve()` executes deterministic normalization, weighted glossary scoring (`data/glossary.json`), case-aware value linking (`data/value_index.json`), intent detection, join-bridge expansion (`data/join_graph.json`), safety rule selection (`data/rules.json`), and top-`3` example ranking (`data/examples.json`). If no table matches or confidence falls below threshold, it automatically falls back to all 7 tables (`debug.mode = "fallback_full_schema"`).
 
 ## Example Output JSON
 
-The sample payload below validates against `RetrievalContext` (shown with representative subsets of each array for readability; live Day 1 output returns all tables, joins, rules, and examples):
+The sample payload below validates against `RetrievalContext`:
 
 ```json
 {
@@ -164,14 +165,6 @@ The sample payload below validates against `RetrievalContext` (shown with repres
     },
     {
       "query_term": "deccan",
-      "matched_value": "DECCAN",
-      "table": "individual_loans",
-      "column": "zone",
-      "canonical_value": "DECCAN",
-      "case_note": "individual_loans.zone stores 'DECCAN' (upper); other columns use different casing for this value."
-    },
-    {
-      "query_term": "deccan",
       "matched_value": "Deccan",
       "table": "outlets",
       "column": "zone_name",
@@ -203,13 +196,47 @@ The sample payload below validates against `RetrievalContext` (shown with repres
     }
   ],
   "confidence": 1.0,
+  "scores": {
+    "group_loans": 8.7,
+    "individual_loans": 0.0,
+    "outlet_targets": 7.7,
+    "outlets": 7.2,
+    "overdue_daily": 0.0,
+    "staff": 0.0,
+    "staff_attendance": 0.0
+  },
   "debug": {
-    "mode": "baseline_full_schema",
+    "mode": "scored_retrieval",
     "table_count": 2,
     "rule_count": 1,
     "example_count": 1,
-    "value_hint_count": 3,
-    "join_hint_count": 2
+    "value_hint_count": 2,
+    "join_hint_count": 2,
+    "table_scores": {
+      "group_loans": 8.7,
+      "individual_loans": 0.0,
+      "outlet_targets": 7.7,
+      "outlets": 7.2,
+      "overdue_daily": 0.0,
+      "staff": 0.0,
+      "staff_attendance": 0.0
+    },
+    "selected_tables_before_join": [
+      "group_loans",
+      "outlet_targets",
+      "outlets"
+    ],
+    "bridge_tables_added": [],
+    "intent_flags": [
+      "geo_aggregation",
+      "group_only",
+      "money_unit",
+      "period_filter",
+      "target_achievement"
+    ],
+    "fallback_reason": null,
+    "column_prune_enabled": false,
+    "normalized_question": "deccan s month to date group loan achievement as of 15 july"
   }
 }
 ```
@@ -381,9 +408,40 @@ The sample payload below validates against `RetrievalContext` (shown with repres
     "RetrievalDebug": {
       "description": "Diagnostics attached to every retrieve() response.",
       "properties": {
+        "bridge_tables_added": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bridge Tables Added",
+          "type": "array"
+        },
+        "column_prune_enabled": {
+          "default": false,
+          "title": "Column Prune Enabled",
+          "type": "boolean"
+        },
         "example_count": {
           "title": "Example Count",
           "type": "integer"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "intent_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Intent Flags",
+          "type": "array"
         },
         "join_hint_count": {
           "title": "Join Hint Count",
@@ -393,13 +451,32 @@ The sample payload below validates against `RetrievalContext` (shown with repres
           "title": "Mode",
           "type": "string"
         },
+        "normalized_question": {
+          "default": "",
+          "title": "Normalized Question",
+          "type": "string"
+        },
         "rule_count": {
           "title": "Rule Count",
           "type": "integer"
         },
+        "selected_tables_before_join": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selected Tables Before Join",
+          "type": "array"
+        },
         "table_count": {
           "title": "Table Count",
           "type": "integer"
+        },
+        "table_scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Table Scores",
+          "type": "object"
         },
         "value_hint_count": {
           "title": "Value Hint Count",
@@ -588,6 +665,13 @@ The sample payload below validates against `RetrievalContext` (shown with repres
       },
       "title": "Rules",
       "type": "array"
+    },
+    "scores": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Scores",
+      "type": "object"
     },
     "tables": {
       "items": {
