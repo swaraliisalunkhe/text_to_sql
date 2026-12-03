@@ -1,0 +1,1096 @@
+{
+  "schema_source": "information_schema",
+  "table_count": 7,
+  "tables": {
+    "group_loans": {
+      "columns": [
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Unique group loan reference number.",
+          "name": "loan_ref",
+          "nullable": false,
+          "type": "bigint",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Outlet code joining to outlets.outlet_code.",
+          "name": "outlet_code",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Denormalized outlet name on the group loan.",
+          "name": "outlet_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Normal case; individual_loans.zone is UPPER CASE."
+          ],
+          "is_key": false,
+          "meaning": "Zone name (normal/title case, e.g. 'Deccan').",
+          "name": "zone_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Schemes with 'GRT' code prefix are top-up group loans."
+          ],
+          "is_key": false,
+          "meaning": "Loan scheme formatted as 'CODE-Name'.",
+          "name": "scheme",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Origination source/channel of the group loan.",
+          "name": "origin_type",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Requested loan amount.",
+          "name": "requested_amt",
+          "nullable": true,
+          "type": "integer",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Approved loan amount.",
+          "name": "approved_amt",
+          "nullable": true,
+          "type": "integer",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [
+            "Do NOT filter only on stage for historical period event counts; filter on event timestamps (created_ts, ready_at, paid_at, rejected_at)."
+          ],
+          "is_key": false,
+          "meaning": "Current pipeline stage: Enrolment > Bureau Check > Group Training > Group Validation > Credit Review > Ready > Payout.",
+          "name": "stage",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Paid-out group loans require stage='Payout' AND stage_status='Settled'."
+          ],
+          "is_key": false,
+          "meaning": "Status in stage: Active, On Hold, Settled, Declined, or Exception.",
+          "name": "stage_status",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Timestamp when the group loan application was created (Apr-Jul 2026).",
+          "name": "created_ts",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Loan officer staff_no joining to staff.staff_no.",
+          "name": "officer_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Denormalized loan officer name.",
+          "name": "officer_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Use ready_at (NOT current stage='Ready') to count files that became ready in a period."
+          ],
+          "is_key": false,
+          "meaning": "Timestamp when the group loan became ready for payout.",
+          "name": "ready_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Combine paid_at period filter with stage='Payout' AND stage_status='Settled' for paid-out loans."
+          ],
+          "is_key": false,
+          "meaning": "Timestamp when the group loan was paid out.",
+          "name": "paid_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Stored in rupees; divide by 1e7 (10000000.0) to convert to crores."
+          ],
+          "is_key": false,
+          "meaning": "Paid-out/disbursed loan amount.",
+          "name": "paid_amt",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Timestamp when the group loan was rejected.",
+          "name": "rejected_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Rejection reason description.",
+          "name": "reject_reason",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Formatted as 'E-<staff_no>' text in group_loans (unlike 'E<staff_no>' or 'SYSTEM' in individual_loans)."
+          ],
+          "is_key": false,
+          "meaning": "Actor identifier who rejected the group loan.",
+          "name": "rejected_by",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Snapshot staff_no of the outlet head.",
+          "name": "outlet_head_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Snapshot staff_no of the cluster head.",
+          "name": "cluster_head_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Snapshot staff_no of the zonal head.",
+          "name": "zonal_head_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        }
+      ],
+      "description": "Group-loan (JLG) applications and payouts (Apr-Jul 2026) with stage/stage_status tracking, event timestamps (created_ts, ready_at, paid_at, rejected_at), amounts in rupees, officer/head snapshots, and rejection metadata.",
+      "key_columns": [
+        "loan_ref",
+        "outlet_code",
+        "officer_id"
+      ],
+      "keywords": [
+        "approved_amt",
+        "bureau check",
+        "created_ts",
+        "credit review",
+        "declined",
+        "disbursal",
+        "disbursement",
+        "enrolment",
+        "group",
+        "group loan",
+        "group loans",
+        "group training",
+        "group validation",
+        "grt",
+        "jlg",
+        "paid",
+        "paid_amt",
+        "paid_at",
+        "payout",
+        "ready",
+        "ready_at",
+        "reject_reason",
+        "rejected",
+        "rejected_at",
+        "rejected_by",
+        "scheme",
+        "settled",
+        "stage",
+        "stage_status",
+        "top-up",
+        "topup"
+      ],
+      "name": "group_loans"
+    },
+    "individual_loans": {
+      "columns": [
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Unique individual loan application number.",
+          "name": "app_no",
+          "nullable": false,
+          "type": "bigint",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Column is named outlet_id (NOT outlet_code) and joins to outlets.outlet_code."
+          ],
+          "is_key": true,
+          "meaning": "Outlet code joining to outlets.outlet_code.",
+          "name": "outlet_id",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Stored in UPPER CASE (e.g., 'DECCAN') and column is named zone (not zone_name)."
+          ],
+          "is_key": false,
+          "meaning": "Geographic zone name.",
+          "name": "zone",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Products with 'INT' code prefix are top-up individual loans."
+          ],
+          "is_key": false,
+          "meaning": "Individual loan product formatted as 'CODE-Name'.",
+          "name": "loan_product",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Customer segment code: NTB (new), RPT (repeat), GRD (graduated from group).",
+          "name": "customer_segment",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Timestamp when the application was submitted (Apr-Jul 2026).",
+          "name": "applied_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Use event timestamps (applied_at, ready_at, payout_at, rejected_at) for period filtering, not current stage alone."
+          ],
+          "is_key": false,
+          "meaning": "Current pipeline stage: LEAD > UNDERWRITING > CREDIT OK > OPS CHECK > PAYOUT.",
+          "name": "stage",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Paid-out individual loans require stage='PAYOUT' AND file_status='DONE'."
+          ],
+          "is_key": false,
+          "meaning": "Application file status: WIP, DONE, or RJCT.",
+          "name": "file_status",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "IGNORE summary_status (contains NULLs); use stage and file_status instead."
+          ],
+          "is_key": false,
+          "meaning": "Legacy summary status column containing NULLs.",
+          "name": "summary_status",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Proposed loan amount.",
+          "name": "proposed_amt",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Assessed loan amount.",
+          "name": "assessed_amt",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Sanctioned loan amount.",
+          "name": "sanctioned_amt",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [
+            "Combine payout_at period filter with stage='PAYOUT' AND file_status='DONE'."
+          ],
+          "is_key": false,
+          "meaning": "Timestamp when the individual loan payout occurred.",
+          "name": "payout_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Stored in rupees; divide by 1e7 (10000000.0) to convert to crores."
+          ],
+          "is_key": false,
+          "meaning": "Paid-out individual loan amount.",
+          "name": "payout_amt",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "rupees"
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Individual loan officer staff_no joining to staff.staff_no.",
+          "name": "officer_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Denormalized loan officer name.",
+          "name": "officer_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Numeric ID of the underwriter.",
+          "name": "underwriter_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Timestamp when underwriting completed.",
+          "name": "underwritten_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Timestamp when the individual loan became ready for payout.",
+          "name": "ready_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Formatted as 'E<staff_no>' (no hyphen) or 'SYSTEM', unlike 'E-<staff_no>' in group_loans."
+          ],
+          "is_key": false,
+          "meaning": "Actor who rejected the application.",
+          "name": "rejected_by",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Rejection remarks/notes.",
+          "name": "reject_remarks",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Timestamp when the application was rejected.",
+          "name": "rejected_at",
+          "nullable": true,
+          "type": "timestamp without time zone",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Snapshot staff_no of the outlet head.",
+          "name": "outlet_head_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Snapshot staff_no of the cluster head.",
+          "name": "cluster_head_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Snapshot staff_no of the zonal head.",
+          "name": "zonal_head_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        }
+      ],
+      "description": "Individual-loan (IND) applications and payouts (Apr-Jul 2026) with stage/file_status tracking, event timestamps (applied_at, underwritten_at, ready_at, payout_at, rejected_at), amounts in rupees, product/segment codes, and officer/head snapshots.",
+      "key_columns": [
+        "app_no",
+        "outlet_id",
+        "officer_id"
+      ],
+      "keywords": [
+        "app_no",
+        "applied_at",
+        "assessed_amt",
+        "credit ok",
+        "customer_segment",
+        "disbursal",
+        "disbursement",
+        "done",
+        "file_status",
+        "graduated",
+        "grd",
+        "ind",
+        "individual",
+        "individual loan",
+        "individual loans",
+        "int",
+        "lead",
+        "loan_product",
+        "new",
+        "ntb",
+        "ops check",
+        "outlet_id",
+        "payout",
+        "payout_amt",
+        "payout_at",
+        "proposed_amt",
+        "ready_at",
+        "reject",
+        "rejected_at",
+        "rejected_by",
+        "rejection",
+        "repeat",
+        "rjct",
+        "rpt",
+        "sanctioned_amt",
+        "stage",
+        "top-up",
+        "topup",
+        "underwriting",
+        "wip",
+        "zone"
+      ],
+      "name": "individual_loans"
+    },
+    "outlet_targets": {
+      "columns": [
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Outlet code joining to outlets.outlet_code.",
+          "name": "outlet_code",
+          "nullable": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Targets are daily rows; monthly target = SUM over month, MTD = SUM up to date."
+          ],
+          "is_key": true,
+          "meaning": "Calendar date for the daily target (May-Jul 2026).",
+          "name": "target_day",
+          "nullable": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Stored in crores; convert group_loans.paid_amt from rupees (/ 1e7) before dividing by target."
+          ],
+          "is_key": false,
+          "meaning": "Daily group-loan payout target for the outlet.",
+          "name": "group_target",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "crore"
+        },
+        {
+          "gotchas": [
+            "Stored in crores; convert individual_loans.payout_amt from rupees (/ 1e7) before dividing by target."
+          ],
+          "is_key": false,
+          "meaning": "Daily individual-loan payout target for the outlet.",
+          "name": "indiv_target",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "crore"
+        }
+      ],
+      "description": "Daily disbursement targets per outlet for group and individual loans (May-Jul 2026) stored in crores. Sum across days for monthly or MTD targets.",
+      "key_columns": [
+        "outlet_code",
+        "target_day"
+      ],
+      "keywords": [
+        "achievement",
+        "daily target",
+        "goal",
+        "group_target",
+        "indiv_target",
+        "mtd",
+        "outlet_targets",
+        "target",
+        "target_day",
+        "targets"
+      ],
+      "name": "outlet_targets"
+    },
+    "outlets": {
+      "columns": [
+        {
+          "gotchas": [
+            "No declared PK constraint in DB; joins logically to loans, targets, overdue_daily, and staff."
+          ],
+          "is_key": true,
+          "meaning": "Unique outlet/branch code used as the logical primary key across tables.",
+          "name": "outlet_code",
+          "nullable": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Human-readable name of the outlet/branch.",
+          "name": "outlet_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Indian state where the outlet operates.",
+          "name": "state_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Operational cluster grouping multiple outlets.",
+          "name": "cluster_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Mixed/normal case in outlets and group_loans, whereas individual_loans.zone is UPPER CASE."
+          ],
+          "is_key": false,
+          "meaning": "Geographic zone name (normal/title case, e.g. 'Deccan').",
+          "name": "zone_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Outlet tier classification.",
+          "name": "tier",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Date the outlet opened.",
+          "name": "opened_on",
+          "nullable": true,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Stored in crores (1 crore = 1e7 rupees), unlike rupee loan amounts."
+          ],
+          "is_key": false,
+          "meaning": "Group-loan portfolio size for the outlet.",
+          "name": "group_portfolio",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "crore"
+        },
+        {
+          "gotchas": [
+            "Stored in crores (1 crore = 1e7 rupees), unlike rupee loan amounts."
+          ],
+          "is_key": false,
+          "meaning": "Individual-loan portfolio size for the outlet.",
+          "name": "indiv_portfolio",
+          "nullable": true,
+          "type": "double precision",
+          "unit": "crore"
+        }
+      ],
+      "description": "Master table of lending branches/outlets with geographic hierarchy (state, cluster, zone), tier, opening date, and group/individual portfolios in crores. Central join hub across loans, targets, overdue_daily, and staff.",
+      "key_columns": [
+        "outlet_code"
+      ],
+      "keywords": [
+        "branch",
+        "branches",
+        "cluster",
+        "cluster_name",
+        "crore",
+        "outlet",
+        "outlets",
+        "portfolio",
+        "state",
+        "tier",
+        "zone",
+        "zone_name"
+      ],
+      "name": "outlets"
+    },
+    "overdue_daily": {
+      "columns": [
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Outlet code joining to outlets.outlet_code.",
+          "name": "outlet_code",
+          "nullable": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Loan portfolio type: JLG (group loans) or IND (individual loans).",
+          "name": "loan_type",
+          "nullable": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Daily stock snapshot; always filter to ONE as_of_date for stock or overdue rate."
+          ],
+          "is_key": true,
+          "meaning": "Snapshot date (May-Jul 2026).",
+          "name": "as_of_date",
+          "nullable": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Guard against zero denominator via NULLIF(opening_current, 0) or opening_current > 0."
+          ],
+          "is_key": false,
+          "meaning": "Opening count of current accounts on as_of_date (denominator for overdue rate).",
+          "name": "opening_current",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Accounts with dues on as_of_date.",
+          "name": "dues_today",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Month-to-date accounts with dues as of as_of_date.",
+          "name": "dues_mtd",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Accounts newly turning overdue on as_of_date.",
+          "name": "new_overdue",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Overdue accounts cured on as_of_date.",
+          "name": "cured_today",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Month-to-date overdue accounts cured as of as_of_date.",
+          "name": "cured_mtd",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Daily STOCK metric: NEVER sum overdue_accounts across multiple dates."
+          ],
+          "is_key": false,
+          "meaning": "Stock count of overdue accounts on as_of_date.",
+          "name": "overdue_accounts",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Opening overdue accounts aged 1 to 30 days past due.",
+          "name": "opening_1_30",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Opening overdue accounts aged 31 to 60 days past due.",
+          "name": "opening_31_60",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Opening overdue accounts aged 61 to 90 days past due.",
+          "name": "opening_61_90",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Opening overdue accounts aged over 90 days past due.",
+          "name": "opening_90_plus",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Formatted text string, not a direct numeric staff_no foreign key."
+          ],
+          "is_key": false,
+          "meaning": "Outlet head text formatted as 'E-<staff_no> / NAME'.",
+          "name": "outlet_head",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Daily STOCK snapshot of overdue loan accounts and DPD buckets per outlet and loan_type (JLG/IND) from May-Jul 2026. Never sum overdue_accounts across dates.",
+      "key_columns": [
+        "outlet_code",
+        "loan_type",
+        "as_of_date"
+      ],
+      "keywords": [
+        "1_30",
+        "31_60",
+        "61_90",
+        "90_plus",
+        "as_of_date",
+        "bucket",
+        "cured",
+        "dpd",
+        "dues",
+        "ind",
+        "jlg",
+        "loan_type",
+        "new_overdue",
+        "opening_current",
+        "outlet_head",
+        "overdue",
+        "overdue rate",
+        "overdue_accounts",
+        "overdue_daily",
+        "par",
+        "stock"
+      ],
+      "name": "overdue_daily"
+    },
+    "staff": {
+      "columns": [
+        {
+          "gotchas": [
+            "Joins to staff_attendance.staff_no, staff.manager_id, and loans' officer_id / *_head_id."
+          ],
+          "is_key": true,
+          "meaning": "Unique numeric employee ID used as logical primary key.",
+          "name": "staff_no",
+          "nullable": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Full name of the staff member.",
+          "name": "full_name",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Includes two non-acronym labels: 'Head - Lending Business' and 'Manager - Business MIS'."
+          ],
+          "is_key": false,
+          "meaning": "Staff role label: GO, IO, OH, CH, ZH, plus 'Head - Lending Business' and 'Manager - Business MIS'.",
+          "name": "position",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "27 staff intentionally have NULL outlet_code (intentional dirty data; do not drop with INNER JOIN unless outlet-scoped)."
+          ],
+          "is_key": true,
+          "meaning": "Assigned outlet code joining to outlets.outlet_code.",
+          "name": "outlet_code",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "1 staff member intentionally has NULL manager_id."
+          ],
+          "is_key": true,
+          "meaning": "Reporting manager's staff_no (self-join to staff.staff_no).",
+          "name": "manager_id",
+          "nullable": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Date the staff member joined the organization.",
+          "name": "joined_on",
+          "nullable": true,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Check alongside staff_status ('In Service' / 'Separated') and joined_on for on-roll periods."
+          ],
+          "is_key": false,
+          "meaning": "Date the staff member exited/separated, if applicable.",
+          "name": "exit_date",
+          "nullable": true,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": false,
+          "meaning": "Current employment status ('In Service' or 'Separated').",
+          "name": "staff_status",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Employee master table with staff_no, full_name, position, reporting manager_id, assigned outlet_code, join/exit dates, and employment status (In Service/Separated).",
+      "key_columns": [
+        "staff_no",
+        "outlet_code",
+        "manager_id"
+      ],
+      "keywords": [
+        "ch",
+        "cluster head",
+        "employee",
+        "employees",
+        "exit_date",
+        "go",
+        "group officer",
+        "in service",
+        "individual officer",
+        "io",
+        "joined_on",
+        "manager",
+        "officer",
+        "oh",
+        "on roll",
+        "outlet head",
+        "position",
+        "separated",
+        "staff",
+        "staff_status",
+        "zh",
+        "zonal head"
+      ],
+      "name": "staff"
+    },
+    "staff_attendance": {
+      "columns": [
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Employee staff_no joining to staff.staff_no.",
+          "name": "staff_no",
+          "nullable": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "gotchas": [],
+          "is_key": true,
+          "meaning": "Calendar date of attendance (May-Jul 2026; Mon-Sat working days, 27 May 2026 holiday).",
+          "name": "attendance_date",
+          "nullable": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "gotchas": [
+            "Credit: PR, WO/PR, PH/PR = 1.0; HD, HD/CL = 0.5; CL, SL, LWP, AB = 0.0.",
+            "Scheduled days denominator MUST EXCLUDE WO, PH, NJ, EXT."
+          ],
+          "is_key": false,
+          "meaning": "Attendance status code.",
+          "name": "attendance_code",
+          "nullable": true,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Daily attendance log per staff member (May-Jul 2026; working days Mon-Sat, 27 May 2026 holiday) with attendance_code values mapped to credit weights and scheduled-day rules.",
+      "key_columns": [
+        "staff_no",
+        "attendance_date"
+      ],
+      "keywords": [
+        "ab",
+        "absent",
+        "attendance",
+        "attendance_code",
+        "attendance_date",
+        "cl",
+        "credit",
+        "ext",
+        "hd",
+        "hd/cl",
+        "holiday",
+        "leave",
+        "lwp",
+        "nj",
+        "ph",
+        "ph/pr",
+        "pr",
+        "present",
+        "scheduled days",
+        "sl",
+        "staff_attendance",
+        "wo",
+        "wo/pr"
+      ],
+      "name": "staff_attendance"
+    }
+  }
+}

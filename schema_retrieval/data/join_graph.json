@@ -1,0 +1,164 @@
+{
+  "edges": [
+    {
+      "from_column": "outlet_code",
+      "from_table": "group_loans",
+      "is_primary": true,
+      "notes": "Links group loan records to their outlet master attributes (zone_name, cluster_name, state_name, tier).",
+      "on": "group_loans.outlet_code = outlets.outlet_code",
+      "relationship": "many-to-one",
+      "to_column": "outlet_code",
+      "to_table": "outlets"
+    },
+    {
+      "from_column": "officer_id",
+      "from_table": "group_loans",
+      "is_primary": true,
+      "notes": "Links a group loan to the loan officer in staff.",
+      "on": "group_loans.officer_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "outlet_head_id",
+      "from_table": "group_loans",
+      "is_primary": false,
+      "notes": "Snapshot of the outlet head staff_no recorded on the group loan.",
+      "on": "group_loans.outlet_head_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "cluster_head_id",
+      "from_table": "group_loans",
+      "is_primary": false,
+      "notes": "Snapshot of the cluster head staff_no recorded on the group loan.",
+      "on": "group_loans.cluster_head_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "zonal_head_id",
+      "from_table": "group_loans",
+      "is_primary": false,
+      "notes": "Snapshot of the zonal head staff_no recorded on the group loan.",
+      "on": "group_loans.zonal_head_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "outlet_id",
+      "from_table": "individual_loans",
+      "is_primary": true,
+      "notes": "Column is named outlet_id (not outlet_code) in individual_loans and joins to outlets.outlet_code.",
+      "on": "individual_loans.outlet_id = outlets.outlet_code",
+      "relationship": "many-to-one",
+      "to_column": "outlet_code",
+      "to_table": "outlets"
+    },
+    {
+      "from_column": "officer_id",
+      "from_table": "individual_loans",
+      "is_primary": true,
+      "notes": "Links an individual loan to the loan officer in staff.",
+      "on": "individual_loans.officer_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "outlet_head_id",
+      "from_table": "individual_loans",
+      "is_primary": false,
+      "notes": "Snapshot of the outlet head staff_no recorded on the individual loan.",
+      "on": "individual_loans.outlet_head_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "cluster_head_id",
+      "from_table": "individual_loans",
+      "is_primary": false,
+      "notes": "Snapshot of the cluster head staff_no recorded on the individual loan.",
+      "on": "individual_loans.cluster_head_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "zonal_head_id",
+      "from_table": "individual_loans",
+      "is_primary": false,
+      "notes": "Snapshot of the zonal head staff_no recorded on the individual loan.",
+      "on": "individual_loans.zonal_head_id = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "outlet_code",
+      "from_table": "outlet_targets",
+      "is_primary": true,
+      "notes": "Links daily outlet targets to outlets master attributes.",
+      "on": "outlet_targets.outlet_code = outlets.outlet_code",
+      "relationship": "many-to-one",
+      "to_column": "outlet_code",
+      "to_table": "outlets"
+    },
+    {
+      "from_column": "outlet_code",
+      "from_table": "overdue_daily",
+      "is_primary": true,
+      "notes": "Links daily overdue stock snapshots to outlets master attributes.",
+      "on": "overdue_daily.outlet_code = outlets.outlet_code",
+      "relationship": "many-to-one",
+      "to_column": "outlet_code",
+      "to_table": "outlets"
+    },
+    {
+      "from_column": "outlet_code",
+      "from_table": "staff",
+      "is_primary": true,
+      "notes": "Links staff to their assigned outlet. Note: 27 staff (e.g., higher-level/MIS roles) have NULL outlet_code; use LEFT JOIN when retaining all staff.",
+      "on": "staff.outlet_code = outlets.outlet_code",
+      "relationship": "many-to-one",
+      "to_column": "outlet_code",
+      "to_table": "outlets"
+    },
+    {
+      "from_column": "manager_id",
+      "from_table": "staff",
+      "is_primary": false,
+      "notes": "Self-join linking an employee to their reporting manager in staff. Note: 1 staff member has NULL manager_id.",
+      "on": "staff.manager_id = staff.staff_no",
+      "relationship": "many-to-one-self",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    },
+    {
+      "from_column": "staff_no",
+      "from_table": "staff_attendance",
+      "is_primary": true,
+      "notes": "Links daily attendance records to staff.",
+      "on": "staff_attendance.staff_no = staff.staff_no",
+      "relationship": "many-to-one",
+      "to_column": "staff_no",
+      "to_table": "staff"
+    }
+  ],
+  "notes": "No declared PK/FK constraints exist in PostgreSQL; all joins above are logical relationships.",
+  "tables": [
+    "group_loans",
+    "individual_loans",
+    "outlet_targets",
+    "outlets",
+    "overdue_daily",
+    "staff",
+    "staff_attendance"
+  ]
+}

@@ -1,0 +1,2635 @@
+{
+  "columns": {
+    "group_loans.origin_type": {
+      "column": "origin_type",
+      "distinct_count": 5,
+      "extracted": true,
+      "table": "group_loans",
+      "values": [
+        "Fresh Group",
+        "Pre-Approved",
+        "Re-entry",
+        "Repeat Group",
+        "Top-Up"
+      ]
+    },
+    "group_loans.reject_reason": {
+      "column": "reject_reason",
+      "distinct_count": 12,
+      "extracted": true,
+      "table": "group_loans",
+      "values": [
+        "Active lender count above cap",
+        "Bank account validation failed",
+        "Bureau score below cut-off",
+        "Duplicate enrolment",
+        "Exposure above group limit",
+        "Group training incomplete",
+        "Group validation failed",
+        "Income assessment insufficient",
+        "KYC mismatch",
+        "Member withdrew",
+        "Overdue with another lender",
+        "Residence not verified"
+      ]
+    },
+    "group_loans.scheme": {
+      "column": "scheme",
+      "distinct_count": 7,
+      "extracted": true,
+      "table": "group_loans",
+      "values": [
+        "GRL01-Household Needs Group Loan",
+        "GRL02-Micro Business Group Loan",
+        "GRL03-Farm & Allied Group Loan",
+        "GRL05-Water & Sanitation Group Loan",
+        "GRL07-Emergency Group Loan",
+        "GRT11-Group Top-up Household",
+        "GRT12-Group Top-up Business"
+      ]
+    },
+    "group_loans.stage": {
+      "column": "stage",
+      "distinct_count": 7,
+      "extracted": true,
+      "table": "group_loans",
+      "values": [
+        "Bureau Check",
+        "Credit Review",
+        "Enrolment",
+        "Group Training",
+        "Group Validation",
+        "Payout",
+        "Ready"
+      ]
+    },
+    "group_loans.stage_status": {
+      "column": "stage_status",
+      "distinct_count": 5,
+      "extracted": true,
+      "table": "group_loans",
+      "values": [
+        "Active",
+        "Declined",
+        "Exception",
+        "On Hold",
+        "Settled"
+      ]
+    },
+    "group_loans.zone_name": {
+      "column": "zone_name",
+      "distinct_count": 5,
+      "extracted": true,
+      "table": "group_loans",
+      "values": [
+        "Central",
+        "Coastal",
+        "Deccan",
+        "Eastern",
+        "Gangetic"
+      ]
+    },
+    "individual_loans.customer_segment": {
+      "column": "customer_segment",
+      "distinct_count": 3,
+      "extracted": true,
+      "table": "individual_loans",
+      "values": [
+        "GRD",
+        "NTB",
+        "RPT"
+      ]
+    },
+    "individual_loans.file_status": {
+      "column": "file_status",
+      "distinct_count": 3,
+      "extracted": true,
+      "table": "individual_loans",
+      "values": [
+        "DONE",
+        "RJCT",
+        "WIP"
+      ]
+    },
+    "individual_loans.loan_product": {
+      "column": "loan_product",
+      "distinct_count": 9,
+      "extracted": true,
+      "table": "individual_loans",
+      "values": [
+        "INL12-Small Business Loan 24M",
+        "INL13-Small Business Loan 12M",
+        "INL21-Home Upgrade Loan",
+        "INL31-Livestock Purchase Loan",
+        "INL32-Livestock Purchase Loan (Secured)",
+        "INL41-Crop Cycle Loan",
+        "INL51-Skills & Education Loan",
+        "INT12-Business Top-up",
+        "INT21-Home Upgrade Top-up"
+      ]
+    },
+    "individual_loans.stage": {
+      "column": "stage",
+      "distinct_count": 5,
+      "extracted": true,
+      "table": "individual_loans",
+      "values": [
+        "CREDIT OK",
+        "LEAD",
+        "OPS CHECK",
+        "PAYOUT",
+        "UNDERWRITING"
+      ]
+    },
+    "individual_loans.zone": {
+      "column": "zone",
+      "distinct_count": 5,
+      "extracted": true,
+      "table": "individual_loans",
+      "values": [
+        "CENTRAL",
+        "COASTAL",
+        "DECCAN",
+        "EASTERN",
+        "GANGETIC"
+      ]
+    },
+    "outlets.cluster_name": {
+      "column": "cluster_name",
+      "distinct_count": 20,
+      "extracted": true,
+      "table": "outlets",
+      "values": [
+        "Central-1",
+        "Central-2",
+        "Central-3",
+        "Central-4",
+        "Coastal-1",
+        "Coastal-2",
+        "Coastal-3",
+        "Coastal-4",
+        "Deccan-1",
+        "Deccan-2",
+        "Deccan-3",
+        "Deccan-4",
+        "Eastern-1",
+        "Eastern-2",
+        "Eastern-3",
+        "Eastern-4",
+        "Gangetic-1",
+        "Gangetic-2",
+        "Gangetic-3",
+        "Gangetic-4"
+      ]
+    },
+    "outlets.outlet_name": {
+      "column": "outlet_name",
+      "distinct_count": 120,
+      "extracted": true,
+      "table": "outlets",
+      "values": [
+        "Angul",
+        "Angul East",
+        "Azamgarh",
+        "Azamgarh East",
+        "Bahraich",
+        "Ballia",
+        "Ballia East",
+        "Banda",
+        "Bapatla",
+        "Bapatla Market",
+        "Bapatla West",
+        "Bargarh",
+        "Basti",
+        "Basti West",
+        "Belonia",
+        "Belonia Junction",
+        "Belonia Market",
+        "Belonia West",
+        "Betul",
+        "Betul East",
+        "Canacona",
+        "Canacona Junction",
+        "Changanassery",
+        "Changanassery East",
+        "Changanassery West",
+        "Chhindwara",
+        "Curchorem",
+        "Curchorem West",
+        "Dhamtari",
+        "Dhamtari Junction",
+        "Dharmanagar",
+        "Dharmanagar East",
+        "Dharmanagar Junction",
+        "Dharmanagar West",
+        "Dhubri",
+        "Durg",
+        "Durg Market",
+        "Eluru",
+        "Eluru East",
+        "Golaghat",
+        "Golaghat Junction",
+        "Gonda",
+        "Gonda Junction",
+        "Gudivada",
+        "Gudivada Junction",
+        "Haldwani",
+        "Haldwani Junction",
+        "Haldwani Market",
+        "Haldwani West",
+        "Jangaon",
+        "Jangaon Market",
+        "Jangaon West",
+        "Janjgir",
+        "Jaunpur",
+        "Jaunpur Market",
+        "Jeypore",
+        "Jorhat",
+        "Kadapa",
+        "Kamareddy",
+        "Kasaragod",
+        "Kasaragod West",
+        "Kashipur",
+        "Kashipur East",
+        "Kashipur Market",
+        "Kashipur West",
+        "Katni",
+        "Katni Junction",
+        "Kayamkulam",
+        "Kayamkulam East",
+        "Kayamkulam Junction",
+        "Keonjhar",
+        "Khargone",
+        "Khargone Junction",
+        "Khargone Market",
+        "Korba",
+        "Korba East",
+        "Korba Junction",
+        "Korba West",
+        "Mandsaur",
+        "Mandsaur East",
+        "Mandsaur Market",
+        "Mapusa",
+        "Mapusa East",
+        "Mapusa Junction",
+        "Medak",
+        "Medak Junction",
+        "Medak West",
+        "Nandyal",
+        "Nirmal",
+        "Nirmal Market",
+        "Ongole",
+        "Ongole East",
+        "Ongole Market",
+        "Ottapalam",
+        "Pernem",
+        "Pernem Market",
+        "Perumbavoor",
+        "Ponda",
+        "Ponda East",
+        "Quepem",
+        "Rajnandgaon",
+        "Rajnandgaon East",
+        "Rajnandgaon West",
+        "Rayagada",
+        "Roorkee",
+        "Roorkee East",
+        "Roorkee Market",
+        "Rudrapur",
+        "Shivpuri",
+        "Siddipet",
+        "Siddipet Market",
+        "Tezpur",
+        "Tezpur West",
+        "Tirur",
+        "Tirur East",
+        "Udaipur",
+        "Udaipur East",
+        "Udaipur Junction",
+        "Udaipur Market",
+        "Wanaparthy"
+      ]
+    },
+    "outlets.state_name": {
+      "column": "state_name",
+      "distinct_count": 11,
+      "extracted": true,
+      "table": "outlets",
+      "values": [
+        "Andhra Pradesh",
+        "Assam",
+        "Chhattisgarh",
+        "Goa",
+        "Kerala",
+        "Madhya Pradesh",
+        "Odisha",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand"
+      ]
+    },
+    "outlets.tier": {
+      "column": "tier",
+      "distinct_count": 3,
+      "extracted": true,
+      "table": "outlets",
+      "values": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "outlets.zone_name": {
+      "column": "zone_name",
+      "distinct_count": 5,
+      "extracted": true,
+      "table": "outlets",
+      "values": [
+        "Central",
+        "Coastal",
+        "Deccan",
+        "Eastern",
+        "Gangetic"
+      ]
+    },
+    "overdue_daily.loan_type": {
+      "column": "loan_type",
+      "distinct_count": 2,
+      "extracted": true,
+      "table": "overdue_daily",
+      "values": [
+        "IND",
+        "JLG"
+      ]
+    },
+    "staff.position": {
+      "column": "position",
+      "distinct_count": 7,
+      "extracted": true,
+      "table": "staff",
+      "values": [
+        "CH",
+        "GO",
+        "Head - Lending Business",
+        "IO",
+        "Manager - Business MIS",
+        "OH",
+        "ZH"
+      ]
+    },
+    "staff.staff_status": {
+      "column": "staff_status",
+      "distinct_count": 2,
+      "extracted": true,
+      "table": "staff",
+      "values": [
+        "In Service",
+        "Separated"
+      ]
+    },
+    "staff_attendance.attendance_code": {
+      "column": "attendance_code",
+      "distinct_count": 13,
+      "extracted": true,
+      "table": "staff_attendance",
+      "values": [
+        "AB",
+        "CL",
+        "EXT",
+        "HD",
+        "HD/CL",
+        "LWP",
+        "NJ",
+        "PH",
+        "PH/PR",
+        "PR",
+        "SL",
+        "WO",
+        "WO/PR"
+      ]
+    }
+  },
+  "max_cardinality": 200,
+  "value_to_columns": {
+    "ab": [
+      {
+        "canonical_value": "AB",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('AB').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "active": [
+      {
+        "canonical_value": "Active",
+        "case_note": "group_loans.stage_status stores 'Active' (title).",
+        "case_style": "title",
+        "column": "stage_status",
+        "table": "group_loans"
+      }
+    ],
+    "active lender count above cap": [
+      {
+        "canonical_value": "Active lender count above cap",
+        "case_note": "group_loans.reject_reason stores 'Active lender count above cap' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "andhra pradesh": [
+      {
+        "canonical_value": "Andhra Pradesh",
+        "case_note": "outlets.state_name stores 'Andhra Pradesh' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "angul": [
+      {
+        "canonical_value": "Angul",
+        "case_note": "outlets.outlet_name stores 'Angul' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "angul east": [
+      {
+        "canonical_value": "Angul East",
+        "case_note": "outlets.outlet_name stores 'Angul East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "assam": [
+      {
+        "canonical_value": "Assam",
+        "case_note": "outlets.state_name stores 'Assam' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "azamgarh": [
+      {
+        "canonical_value": "Azamgarh",
+        "case_note": "outlets.outlet_name stores 'Azamgarh' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "azamgarh east": [
+      {
+        "canonical_value": "Azamgarh East",
+        "case_note": "outlets.outlet_name stores 'Azamgarh East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "bahraich": [
+      {
+        "canonical_value": "Bahraich",
+        "case_note": "outlets.outlet_name stores 'Bahraich' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ballia": [
+      {
+        "canonical_value": "Ballia",
+        "case_note": "outlets.outlet_name stores 'Ballia' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ballia east": [
+      {
+        "canonical_value": "Ballia East",
+        "case_note": "outlets.outlet_name stores 'Ballia East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "banda": [
+      {
+        "canonical_value": "Banda",
+        "case_note": "outlets.outlet_name stores 'Banda' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "bank account validation failed": [
+      {
+        "canonical_value": "Bank account validation failed",
+        "case_note": "group_loans.reject_reason stores 'Bank account validation failed' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "bapatla": [
+      {
+        "canonical_value": "Bapatla",
+        "case_note": "outlets.outlet_name stores 'Bapatla' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "bapatla market": [
+      {
+        "canonical_value": "Bapatla Market",
+        "case_note": "outlets.outlet_name stores 'Bapatla Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "bapatla west": [
+      {
+        "canonical_value": "Bapatla West",
+        "case_note": "outlets.outlet_name stores 'Bapatla West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "bargarh": [
+      {
+        "canonical_value": "Bargarh",
+        "case_note": "outlets.outlet_name stores 'Bargarh' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "basti": [
+      {
+        "canonical_value": "Basti",
+        "case_note": "outlets.outlet_name stores 'Basti' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "basti west": [
+      {
+        "canonical_value": "Basti West",
+        "case_note": "outlets.outlet_name stores 'Basti West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "belonia": [
+      {
+        "canonical_value": "Belonia",
+        "case_note": "outlets.outlet_name stores 'Belonia' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "belonia junction": [
+      {
+        "canonical_value": "Belonia Junction",
+        "case_note": "outlets.outlet_name stores 'Belonia Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "belonia market": [
+      {
+        "canonical_value": "Belonia Market",
+        "case_note": "outlets.outlet_name stores 'Belonia Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "belonia west": [
+      {
+        "canonical_value": "Belonia West",
+        "case_note": "outlets.outlet_name stores 'Belonia West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "betul": [
+      {
+        "canonical_value": "Betul",
+        "case_note": "outlets.outlet_name stores 'Betul' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "betul east": [
+      {
+        "canonical_value": "Betul East",
+        "case_note": "outlets.outlet_name stores 'Betul East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "bureau check": [
+      {
+        "canonical_value": "Bureau Check",
+        "case_note": "group_loans.stage stores 'Bureau Check' (title).",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      }
+    ],
+    "bureau score below cut-off": [
+      {
+        "canonical_value": "Bureau score below cut-off",
+        "case_note": "group_loans.reject_reason stores 'Bureau score below cut-off' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "canacona": [
+      {
+        "canonical_value": "Canacona",
+        "case_note": "outlets.outlet_name stores 'Canacona' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "canacona junction": [
+      {
+        "canonical_value": "Canacona Junction",
+        "case_note": "outlets.outlet_name stores 'Canacona Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "central": [
+      {
+        "canonical_value": "Central",
+        "case_note": "group_loans.zone_name stores 'Central' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "group_loans"
+      },
+      {
+        "canonical_value": "CENTRAL",
+        "case_note": "individual_loans.zone stores 'CENTRAL' (upper); other columns use different casing for this value.",
+        "case_style": "upper",
+        "column": "zone",
+        "table": "individual_loans"
+      },
+      {
+        "canonical_value": "Central",
+        "case_note": "outlets.zone_name stores 'Central' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "outlets"
+      }
+    ],
+    "central-1": [
+      {
+        "canonical_value": "Central-1",
+        "case_note": "outlets.cluster_name stores 'Central-1' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "central-2": [
+      {
+        "canonical_value": "Central-2",
+        "case_note": "outlets.cluster_name stores 'Central-2' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "central-3": [
+      {
+        "canonical_value": "Central-3",
+        "case_note": "outlets.cluster_name stores 'Central-3' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "central-4": [
+      {
+        "canonical_value": "Central-4",
+        "case_note": "outlets.cluster_name stores 'Central-4' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "ch": [
+      {
+        "canonical_value": "CH",
+        "case_note": "staff.position stores values in UPPER CASE ('CH').",
+        "case_style": "upper",
+        "column": "position",
+        "table": "staff"
+      }
+    ],
+    "changanassery": [
+      {
+        "canonical_value": "Changanassery",
+        "case_note": "outlets.outlet_name stores 'Changanassery' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "changanassery east": [
+      {
+        "canonical_value": "Changanassery East",
+        "case_note": "outlets.outlet_name stores 'Changanassery East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "changanassery west": [
+      {
+        "canonical_value": "Changanassery West",
+        "case_note": "outlets.outlet_name stores 'Changanassery West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "chhattisgarh": [
+      {
+        "canonical_value": "Chhattisgarh",
+        "case_note": "outlets.state_name stores 'Chhattisgarh' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "chhindwara": [
+      {
+        "canonical_value": "Chhindwara",
+        "case_note": "outlets.outlet_name stores 'Chhindwara' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "cl": [
+      {
+        "canonical_value": "CL",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('CL').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "coastal": [
+      {
+        "canonical_value": "Coastal",
+        "case_note": "group_loans.zone_name stores 'Coastal' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "group_loans"
+      },
+      {
+        "canonical_value": "COASTAL",
+        "case_note": "individual_loans.zone stores 'COASTAL' (upper); other columns use different casing for this value.",
+        "case_style": "upper",
+        "column": "zone",
+        "table": "individual_loans"
+      },
+      {
+        "canonical_value": "Coastal",
+        "case_note": "outlets.zone_name stores 'Coastal' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "outlets"
+      }
+    ],
+    "coastal-1": [
+      {
+        "canonical_value": "Coastal-1",
+        "case_note": "outlets.cluster_name stores 'Coastal-1' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "coastal-2": [
+      {
+        "canonical_value": "Coastal-2",
+        "case_note": "outlets.cluster_name stores 'Coastal-2' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "coastal-3": [
+      {
+        "canonical_value": "Coastal-3",
+        "case_note": "outlets.cluster_name stores 'Coastal-3' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "coastal-4": [
+      {
+        "canonical_value": "Coastal-4",
+        "case_note": "outlets.cluster_name stores 'Coastal-4' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "credit ok": [
+      {
+        "canonical_value": "CREDIT OK",
+        "case_note": "individual_loans.stage stores values in UPPER CASE ('CREDIT OK').",
+        "case_style": "upper",
+        "column": "stage",
+        "table": "individual_loans"
+      }
+    ],
+    "credit review": [
+      {
+        "canonical_value": "Credit Review",
+        "case_note": "group_loans.stage stores 'Credit Review' (title).",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      }
+    ],
+    "curchorem": [
+      {
+        "canonical_value": "Curchorem",
+        "case_note": "outlets.outlet_name stores 'Curchorem' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "curchorem west": [
+      {
+        "canonical_value": "Curchorem West",
+        "case_note": "outlets.outlet_name stores 'Curchorem West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "deccan": [
+      {
+        "canonical_value": "Deccan",
+        "case_note": "group_loans.zone_name stores 'Deccan' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "group_loans"
+      },
+      {
+        "canonical_value": "DECCAN",
+        "case_note": "individual_loans.zone stores 'DECCAN' (upper); other columns use different casing for this value.",
+        "case_style": "upper",
+        "column": "zone",
+        "table": "individual_loans"
+      },
+      {
+        "canonical_value": "Deccan",
+        "case_note": "outlets.zone_name stores 'Deccan' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "outlets"
+      }
+    ],
+    "deccan-1": [
+      {
+        "canonical_value": "Deccan-1",
+        "case_note": "outlets.cluster_name stores 'Deccan-1' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "deccan-2": [
+      {
+        "canonical_value": "Deccan-2",
+        "case_note": "outlets.cluster_name stores 'Deccan-2' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "deccan-3": [
+      {
+        "canonical_value": "Deccan-3",
+        "case_note": "outlets.cluster_name stores 'Deccan-3' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "deccan-4": [
+      {
+        "canonical_value": "Deccan-4",
+        "case_note": "outlets.cluster_name stores 'Deccan-4' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "declined": [
+      {
+        "canonical_value": "Declined",
+        "case_note": "group_loans.stage_status stores 'Declined' (title).",
+        "case_style": "title",
+        "column": "stage_status",
+        "table": "group_loans"
+      }
+    ],
+    "dhamtari": [
+      {
+        "canonical_value": "Dhamtari",
+        "case_note": "outlets.outlet_name stores 'Dhamtari' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "dhamtari junction": [
+      {
+        "canonical_value": "Dhamtari Junction",
+        "case_note": "outlets.outlet_name stores 'Dhamtari Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "dharmanagar": [
+      {
+        "canonical_value": "Dharmanagar",
+        "case_note": "outlets.outlet_name stores 'Dharmanagar' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "dharmanagar east": [
+      {
+        "canonical_value": "Dharmanagar East",
+        "case_note": "outlets.outlet_name stores 'Dharmanagar East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "dharmanagar junction": [
+      {
+        "canonical_value": "Dharmanagar Junction",
+        "case_note": "outlets.outlet_name stores 'Dharmanagar Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "dharmanagar west": [
+      {
+        "canonical_value": "Dharmanagar West",
+        "case_note": "outlets.outlet_name stores 'Dharmanagar West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "dhubri": [
+      {
+        "canonical_value": "Dhubri",
+        "case_note": "outlets.outlet_name stores 'Dhubri' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "done": [
+      {
+        "canonical_value": "DONE",
+        "case_note": "individual_loans.file_status stores values in UPPER CASE ('DONE').",
+        "case_style": "upper",
+        "column": "file_status",
+        "table": "individual_loans"
+      }
+    ],
+    "duplicate enrolment": [
+      {
+        "canonical_value": "Duplicate enrolment",
+        "case_note": "group_loans.reject_reason stores 'Duplicate enrolment' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "durg": [
+      {
+        "canonical_value": "Durg",
+        "case_note": "outlets.outlet_name stores 'Durg' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "durg market": [
+      {
+        "canonical_value": "Durg Market",
+        "case_note": "outlets.outlet_name stores 'Durg Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "eastern": [
+      {
+        "canonical_value": "Eastern",
+        "case_note": "group_loans.zone_name stores 'Eastern' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "group_loans"
+      },
+      {
+        "canonical_value": "EASTERN",
+        "case_note": "individual_loans.zone stores 'EASTERN' (upper); other columns use different casing for this value.",
+        "case_style": "upper",
+        "column": "zone",
+        "table": "individual_loans"
+      },
+      {
+        "canonical_value": "Eastern",
+        "case_note": "outlets.zone_name stores 'Eastern' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "outlets"
+      }
+    ],
+    "eastern-1": [
+      {
+        "canonical_value": "Eastern-1",
+        "case_note": "outlets.cluster_name stores 'Eastern-1' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "eastern-2": [
+      {
+        "canonical_value": "Eastern-2",
+        "case_note": "outlets.cluster_name stores 'Eastern-2' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "eastern-3": [
+      {
+        "canonical_value": "Eastern-3",
+        "case_note": "outlets.cluster_name stores 'Eastern-3' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "eastern-4": [
+      {
+        "canonical_value": "Eastern-4",
+        "case_note": "outlets.cluster_name stores 'Eastern-4' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "eluru": [
+      {
+        "canonical_value": "Eluru",
+        "case_note": "outlets.outlet_name stores 'Eluru' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "eluru east": [
+      {
+        "canonical_value": "Eluru East",
+        "case_note": "outlets.outlet_name stores 'Eluru East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "enrolment": [
+      {
+        "canonical_value": "Enrolment",
+        "case_note": "group_loans.stage stores 'Enrolment' (title).",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      }
+    ],
+    "exception": [
+      {
+        "canonical_value": "Exception",
+        "case_note": "group_loans.stage_status stores 'Exception' (title).",
+        "case_style": "title",
+        "column": "stage_status",
+        "table": "group_loans"
+      }
+    ],
+    "exposure above group limit": [
+      {
+        "canonical_value": "Exposure above group limit",
+        "case_note": "group_loans.reject_reason stores 'Exposure above group limit' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "ext": [
+      {
+        "canonical_value": "EXT",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('EXT').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "fresh group": [
+      {
+        "canonical_value": "Fresh Group",
+        "case_note": "group_loans.origin_type stores 'Fresh Group' (title).",
+        "case_style": "title",
+        "column": "origin_type",
+        "table": "group_loans"
+      }
+    ],
+    "gangetic": [
+      {
+        "canonical_value": "Gangetic",
+        "case_note": "group_loans.zone_name stores 'Gangetic' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "group_loans"
+      },
+      {
+        "canonical_value": "GANGETIC",
+        "case_note": "individual_loans.zone stores 'GANGETIC' (upper); other columns use different casing for this value.",
+        "case_style": "upper",
+        "column": "zone",
+        "table": "individual_loans"
+      },
+      {
+        "canonical_value": "Gangetic",
+        "case_note": "outlets.zone_name stores 'Gangetic' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "zone_name",
+        "table": "outlets"
+      }
+    ],
+    "gangetic-1": [
+      {
+        "canonical_value": "Gangetic-1",
+        "case_note": "outlets.cluster_name stores 'Gangetic-1' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "gangetic-2": [
+      {
+        "canonical_value": "Gangetic-2",
+        "case_note": "outlets.cluster_name stores 'Gangetic-2' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "gangetic-3": [
+      {
+        "canonical_value": "Gangetic-3",
+        "case_note": "outlets.cluster_name stores 'Gangetic-3' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "gangetic-4": [
+      {
+        "canonical_value": "Gangetic-4",
+        "case_note": "outlets.cluster_name stores 'Gangetic-4' (title).",
+        "case_style": "title",
+        "column": "cluster_name",
+        "table": "outlets"
+      }
+    ],
+    "go": [
+      {
+        "canonical_value": "GO",
+        "case_note": "staff.position stores values in UPPER CASE ('GO').",
+        "case_style": "upper",
+        "column": "position",
+        "table": "staff"
+      }
+    ],
+    "goa": [
+      {
+        "canonical_value": "Goa",
+        "case_note": "outlets.state_name stores 'Goa' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "golaghat": [
+      {
+        "canonical_value": "Golaghat",
+        "case_note": "outlets.outlet_name stores 'Golaghat' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "golaghat junction": [
+      {
+        "canonical_value": "Golaghat Junction",
+        "case_note": "outlets.outlet_name stores 'Golaghat Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "gonda": [
+      {
+        "canonical_value": "Gonda",
+        "case_note": "outlets.outlet_name stores 'Gonda' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "gonda junction": [
+      {
+        "canonical_value": "Gonda Junction",
+        "case_note": "outlets.outlet_name stores 'Gonda Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "grd": [
+      {
+        "canonical_value": "GRD",
+        "case_note": "individual_loans.customer_segment stores values in UPPER CASE ('GRD').",
+        "case_style": "upper",
+        "column": "customer_segment",
+        "table": "individual_loans"
+      }
+    ],
+    "grl01-household needs group loan": [
+      {
+        "canonical_value": "GRL01-Household Needs Group Loan",
+        "case_note": "group_loans.scheme stores 'GRL01-Household Needs Group Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "grl02-micro business group loan": [
+      {
+        "canonical_value": "GRL02-Micro Business Group Loan",
+        "case_note": "group_loans.scheme stores 'GRL02-Micro Business Group Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "grl03-farm & allied group loan": [
+      {
+        "canonical_value": "GRL03-Farm & Allied Group Loan",
+        "case_note": "group_loans.scheme stores 'GRL03-Farm & Allied Group Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "grl05-water & sanitation group loan": [
+      {
+        "canonical_value": "GRL05-Water & Sanitation Group Loan",
+        "case_note": "group_loans.scheme stores 'GRL05-Water & Sanitation Group Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "grl07-emergency group loan": [
+      {
+        "canonical_value": "GRL07-Emergency Group Loan",
+        "case_note": "group_loans.scheme stores 'GRL07-Emergency Group Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "group training": [
+      {
+        "canonical_value": "Group Training",
+        "case_note": "group_loans.stage stores 'Group Training' (title).",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      }
+    ],
+    "group training incomplete": [
+      {
+        "canonical_value": "Group training incomplete",
+        "case_note": "group_loans.reject_reason stores 'Group training incomplete' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "group validation": [
+      {
+        "canonical_value": "Group Validation",
+        "case_note": "group_loans.stage stores 'Group Validation' (title).",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      }
+    ],
+    "group validation failed": [
+      {
+        "canonical_value": "Group validation failed",
+        "case_note": "group_loans.reject_reason stores 'Group validation failed' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "grt11-group top-up household": [
+      {
+        "canonical_value": "GRT11-Group Top-up Household",
+        "case_note": "group_loans.scheme stores 'GRT11-Group Top-up Household' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "grt12-group top-up business": [
+      {
+        "canonical_value": "GRT12-Group Top-up Business",
+        "case_note": "group_loans.scheme stores 'GRT12-Group Top-up Business' (mixed).",
+        "case_style": "mixed",
+        "column": "scheme",
+        "table": "group_loans"
+      }
+    ],
+    "gudivada": [
+      {
+        "canonical_value": "Gudivada",
+        "case_note": "outlets.outlet_name stores 'Gudivada' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "gudivada junction": [
+      {
+        "canonical_value": "Gudivada Junction",
+        "case_note": "outlets.outlet_name stores 'Gudivada Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "haldwani": [
+      {
+        "canonical_value": "Haldwani",
+        "case_note": "outlets.outlet_name stores 'Haldwani' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "haldwani junction": [
+      {
+        "canonical_value": "Haldwani Junction",
+        "case_note": "outlets.outlet_name stores 'Haldwani Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "haldwani market": [
+      {
+        "canonical_value": "Haldwani Market",
+        "case_note": "outlets.outlet_name stores 'Haldwani Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "haldwani west": [
+      {
+        "canonical_value": "Haldwani West",
+        "case_note": "outlets.outlet_name stores 'Haldwani West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "hd": [
+      {
+        "canonical_value": "HD",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('HD').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "hd/cl": [
+      {
+        "canonical_value": "HD/CL",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('HD/CL').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "head - lending business": [
+      {
+        "canonical_value": "Head - Lending Business",
+        "case_note": "staff.position stores 'Head - Lending Business' (title).",
+        "case_style": "title",
+        "column": "position",
+        "table": "staff"
+      }
+    ],
+    "in service": [
+      {
+        "canonical_value": "In Service",
+        "case_note": "staff.staff_status stores 'In Service' (title).",
+        "case_style": "title",
+        "column": "staff_status",
+        "table": "staff"
+      }
+    ],
+    "income assessment insufficient": [
+      {
+        "canonical_value": "Income assessment insufficient",
+        "case_note": "group_loans.reject_reason stores 'Income assessment insufficient' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "ind": [
+      {
+        "canonical_value": "IND",
+        "case_note": "overdue_daily.loan_type stores values in UPPER CASE ('IND').",
+        "case_style": "upper",
+        "column": "loan_type",
+        "table": "overdue_daily"
+      }
+    ],
+    "inl12-small business loan 24m": [
+      {
+        "canonical_value": "INL12-Small Business Loan 24M",
+        "case_note": "individual_loans.loan_product stores 'INL12-Small Business Loan 24M' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "inl13-small business loan 12m": [
+      {
+        "canonical_value": "INL13-Small Business Loan 12M",
+        "case_note": "individual_loans.loan_product stores 'INL13-Small Business Loan 12M' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "inl21-home upgrade loan": [
+      {
+        "canonical_value": "INL21-Home Upgrade Loan",
+        "case_note": "individual_loans.loan_product stores 'INL21-Home Upgrade Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "inl31-livestock purchase loan": [
+      {
+        "canonical_value": "INL31-Livestock Purchase Loan",
+        "case_note": "individual_loans.loan_product stores 'INL31-Livestock Purchase Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "inl32-livestock purchase loan (secured)": [
+      {
+        "canonical_value": "INL32-Livestock Purchase Loan (Secured)",
+        "case_note": "individual_loans.loan_product stores 'INL32-Livestock Purchase Loan (Secured)' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "inl41-crop cycle loan": [
+      {
+        "canonical_value": "INL41-Crop Cycle Loan",
+        "case_note": "individual_loans.loan_product stores 'INL41-Crop Cycle Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "inl51-skills & education loan": [
+      {
+        "canonical_value": "INL51-Skills & Education Loan",
+        "case_note": "individual_loans.loan_product stores 'INL51-Skills & Education Loan' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "int12-business top-up": [
+      {
+        "canonical_value": "INT12-Business Top-up",
+        "case_note": "individual_loans.loan_product stores 'INT12-Business Top-up' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "int21-home upgrade top-up": [
+      {
+        "canonical_value": "INT21-Home Upgrade Top-up",
+        "case_note": "individual_loans.loan_product stores 'INT21-Home Upgrade Top-up' (mixed).",
+        "case_style": "mixed",
+        "column": "loan_product",
+        "table": "individual_loans"
+      }
+    ],
+    "io": [
+      {
+        "canonical_value": "IO",
+        "case_note": "staff.position stores values in UPPER CASE ('IO').",
+        "case_style": "upper",
+        "column": "position",
+        "table": "staff"
+      }
+    ],
+    "jangaon": [
+      {
+        "canonical_value": "Jangaon",
+        "case_note": "outlets.outlet_name stores 'Jangaon' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "jangaon market": [
+      {
+        "canonical_value": "Jangaon Market",
+        "case_note": "outlets.outlet_name stores 'Jangaon Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "jangaon west": [
+      {
+        "canonical_value": "Jangaon West",
+        "case_note": "outlets.outlet_name stores 'Jangaon West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "janjgir": [
+      {
+        "canonical_value": "Janjgir",
+        "case_note": "outlets.outlet_name stores 'Janjgir' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "jaunpur": [
+      {
+        "canonical_value": "Jaunpur",
+        "case_note": "outlets.outlet_name stores 'Jaunpur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "jaunpur market": [
+      {
+        "canonical_value": "Jaunpur Market",
+        "case_note": "outlets.outlet_name stores 'Jaunpur Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "jeypore": [
+      {
+        "canonical_value": "Jeypore",
+        "case_note": "outlets.outlet_name stores 'Jeypore' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "jlg": [
+      {
+        "canonical_value": "JLG",
+        "case_note": "overdue_daily.loan_type stores values in UPPER CASE ('JLG').",
+        "case_style": "upper",
+        "column": "loan_type",
+        "table": "overdue_daily"
+      }
+    ],
+    "jorhat": [
+      {
+        "canonical_value": "Jorhat",
+        "case_note": "outlets.outlet_name stores 'Jorhat' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kadapa": [
+      {
+        "canonical_value": "Kadapa",
+        "case_note": "outlets.outlet_name stores 'Kadapa' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kamareddy": [
+      {
+        "canonical_value": "Kamareddy",
+        "case_note": "outlets.outlet_name stores 'Kamareddy' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kasaragod": [
+      {
+        "canonical_value": "Kasaragod",
+        "case_note": "outlets.outlet_name stores 'Kasaragod' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kasaragod west": [
+      {
+        "canonical_value": "Kasaragod West",
+        "case_note": "outlets.outlet_name stores 'Kasaragod West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kashipur": [
+      {
+        "canonical_value": "Kashipur",
+        "case_note": "outlets.outlet_name stores 'Kashipur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kashipur east": [
+      {
+        "canonical_value": "Kashipur East",
+        "case_note": "outlets.outlet_name stores 'Kashipur East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kashipur market": [
+      {
+        "canonical_value": "Kashipur Market",
+        "case_note": "outlets.outlet_name stores 'Kashipur Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kashipur west": [
+      {
+        "canonical_value": "Kashipur West",
+        "case_note": "outlets.outlet_name stores 'Kashipur West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "katni": [
+      {
+        "canonical_value": "Katni",
+        "case_note": "outlets.outlet_name stores 'Katni' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "katni junction": [
+      {
+        "canonical_value": "Katni Junction",
+        "case_note": "outlets.outlet_name stores 'Katni Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kayamkulam": [
+      {
+        "canonical_value": "Kayamkulam",
+        "case_note": "outlets.outlet_name stores 'Kayamkulam' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kayamkulam east": [
+      {
+        "canonical_value": "Kayamkulam East",
+        "case_note": "outlets.outlet_name stores 'Kayamkulam East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kayamkulam junction": [
+      {
+        "canonical_value": "Kayamkulam Junction",
+        "case_note": "outlets.outlet_name stores 'Kayamkulam Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "keonjhar": [
+      {
+        "canonical_value": "Keonjhar",
+        "case_note": "outlets.outlet_name stores 'Keonjhar' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kerala": [
+      {
+        "canonical_value": "Kerala",
+        "case_note": "outlets.state_name stores 'Kerala' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "khargone": [
+      {
+        "canonical_value": "Khargone",
+        "case_note": "outlets.outlet_name stores 'Khargone' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "khargone junction": [
+      {
+        "canonical_value": "Khargone Junction",
+        "case_note": "outlets.outlet_name stores 'Khargone Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "khargone market": [
+      {
+        "canonical_value": "Khargone Market",
+        "case_note": "outlets.outlet_name stores 'Khargone Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "korba": [
+      {
+        "canonical_value": "Korba",
+        "case_note": "outlets.outlet_name stores 'Korba' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "korba east": [
+      {
+        "canonical_value": "Korba East",
+        "case_note": "outlets.outlet_name stores 'Korba East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "korba junction": [
+      {
+        "canonical_value": "Korba Junction",
+        "case_note": "outlets.outlet_name stores 'Korba Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "korba west": [
+      {
+        "canonical_value": "Korba West",
+        "case_note": "outlets.outlet_name stores 'Korba West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "kyc mismatch": [
+      {
+        "canonical_value": "KYC mismatch",
+        "case_note": "group_loans.reject_reason stores 'KYC mismatch' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "lead": [
+      {
+        "canonical_value": "LEAD",
+        "case_note": "individual_loans.stage stores values in UPPER CASE ('LEAD').",
+        "case_style": "upper",
+        "column": "stage",
+        "table": "individual_loans"
+      }
+    ],
+    "lwp": [
+      {
+        "canonical_value": "LWP",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('LWP').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "madhya pradesh": [
+      {
+        "canonical_value": "Madhya Pradesh",
+        "case_note": "outlets.state_name stores 'Madhya Pradesh' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "manager - business mis": [
+      {
+        "canonical_value": "Manager - Business MIS",
+        "case_note": "staff.position stores 'Manager - Business MIS' (mixed).",
+        "case_style": "mixed",
+        "column": "position",
+        "table": "staff"
+      }
+    ],
+    "mandsaur": [
+      {
+        "canonical_value": "Mandsaur",
+        "case_note": "outlets.outlet_name stores 'Mandsaur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "mandsaur east": [
+      {
+        "canonical_value": "Mandsaur East",
+        "case_note": "outlets.outlet_name stores 'Mandsaur East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "mandsaur market": [
+      {
+        "canonical_value": "Mandsaur Market",
+        "case_note": "outlets.outlet_name stores 'Mandsaur Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "mapusa": [
+      {
+        "canonical_value": "Mapusa",
+        "case_note": "outlets.outlet_name stores 'Mapusa' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "mapusa east": [
+      {
+        "canonical_value": "Mapusa East",
+        "case_note": "outlets.outlet_name stores 'Mapusa East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "mapusa junction": [
+      {
+        "canonical_value": "Mapusa Junction",
+        "case_note": "outlets.outlet_name stores 'Mapusa Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "medak": [
+      {
+        "canonical_value": "Medak",
+        "case_note": "outlets.outlet_name stores 'Medak' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "medak junction": [
+      {
+        "canonical_value": "Medak Junction",
+        "case_note": "outlets.outlet_name stores 'Medak Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "medak west": [
+      {
+        "canonical_value": "Medak West",
+        "case_note": "outlets.outlet_name stores 'Medak West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "member withdrew": [
+      {
+        "canonical_value": "Member withdrew",
+        "case_note": "group_loans.reject_reason stores 'Member withdrew' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "nandyal": [
+      {
+        "canonical_value": "Nandyal",
+        "case_note": "outlets.outlet_name stores 'Nandyal' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "nirmal": [
+      {
+        "canonical_value": "Nirmal",
+        "case_note": "outlets.outlet_name stores 'Nirmal' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "nirmal market": [
+      {
+        "canonical_value": "Nirmal Market",
+        "case_note": "outlets.outlet_name stores 'Nirmal Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "nj": [
+      {
+        "canonical_value": "NJ",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('NJ').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "ntb": [
+      {
+        "canonical_value": "NTB",
+        "case_note": "individual_loans.customer_segment stores values in UPPER CASE ('NTB').",
+        "case_style": "upper",
+        "column": "customer_segment",
+        "table": "individual_loans"
+      }
+    ],
+    "odisha": [
+      {
+        "canonical_value": "Odisha",
+        "case_note": "outlets.state_name stores 'Odisha' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "oh": [
+      {
+        "canonical_value": "OH",
+        "case_note": "staff.position stores values in UPPER CASE ('OH').",
+        "case_style": "upper",
+        "column": "position",
+        "table": "staff"
+      }
+    ],
+    "on hold": [
+      {
+        "canonical_value": "On Hold",
+        "case_note": "group_loans.stage_status stores 'On Hold' (title).",
+        "case_style": "title",
+        "column": "stage_status",
+        "table": "group_loans"
+      }
+    ],
+    "ongole": [
+      {
+        "canonical_value": "Ongole",
+        "case_note": "outlets.outlet_name stores 'Ongole' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ongole east": [
+      {
+        "canonical_value": "Ongole East",
+        "case_note": "outlets.outlet_name stores 'Ongole East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ongole market": [
+      {
+        "canonical_value": "Ongole Market",
+        "case_note": "outlets.outlet_name stores 'Ongole Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ops check": [
+      {
+        "canonical_value": "OPS CHECK",
+        "case_note": "individual_loans.stage stores values in UPPER CASE ('OPS CHECK').",
+        "case_style": "upper",
+        "column": "stage",
+        "table": "individual_loans"
+      }
+    ],
+    "ottapalam": [
+      {
+        "canonical_value": "Ottapalam",
+        "case_note": "outlets.outlet_name stores 'Ottapalam' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "overdue with another lender": [
+      {
+        "canonical_value": "Overdue with another lender",
+        "case_note": "group_loans.reject_reason stores 'Overdue with another lender' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "payout": [
+      {
+        "canonical_value": "Payout",
+        "case_note": "group_loans.stage stores 'Payout' (title); other columns use different casing for this value.",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      },
+      {
+        "canonical_value": "PAYOUT",
+        "case_note": "individual_loans.stage stores 'PAYOUT' (upper); other columns use different casing for this value.",
+        "case_style": "upper",
+        "column": "stage",
+        "table": "individual_loans"
+      }
+    ],
+    "pernem": [
+      {
+        "canonical_value": "Pernem",
+        "case_note": "outlets.outlet_name stores 'Pernem' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "pernem market": [
+      {
+        "canonical_value": "Pernem Market",
+        "case_note": "outlets.outlet_name stores 'Pernem Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "perumbavoor": [
+      {
+        "canonical_value": "Perumbavoor",
+        "case_note": "outlets.outlet_name stores 'Perumbavoor' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ph": [
+      {
+        "canonical_value": "PH",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('PH').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "ph/pr": [
+      {
+        "canonical_value": "PH/PR",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('PH/PR').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "ponda": [
+      {
+        "canonical_value": "Ponda",
+        "case_note": "outlets.outlet_name stores 'Ponda' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "ponda east": [
+      {
+        "canonical_value": "Ponda East",
+        "case_note": "outlets.outlet_name stores 'Ponda East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "pr": [
+      {
+        "canonical_value": "PR",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('PR').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "pre-approved": [
+      {
+        "canonical_value": "Pre-Approved",
+        "case_note": "group_loans.origin_type stores 'Pre-Approved' (title).",
+        "case_style": "title",
+        "column": "origin_type",
+        "table": "group_loans"
+      }
+    ],
+    "quepem": [
+      {
+        "canonical_value": "Quepem",
+        "case_note": "outlets.outlet_name stores 'Quepem' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "rajnandgaon": [
+      {
+        "canonical_value": "Rajnandgaon",
+        "case_note": "outlets.outlet_name stores 'Rajnandgaon' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "rajnandgaon east": [
+      {
+        "canonical_value": "Rajnandgaon East",
+        "case_note": "outlets.outlet_name stores 'Rajnandgaon East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "rajnandgaon west": [
+      {
+        "canonical_value": "Rajnandgaon West",
+        "case_note": "outlets.outlet_name stores 'Rajnandgaon West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "rayagada": [
+      {
+        "canonical_value": "Rayagada",
+        "case_note": "outlets.outlet_name stores 'Rayagada' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "re-entry": [
+      {
+        "canonical_value": "Re-entry",
+        "case_note": "group_loans.origin_type stores 'Re-entry' (mixed).",
+        "case_style": "mixed",
+        "column": "origin_type",
+        "table": "group_loans"
+      }
+    ],
+    "ready": [
+      {
+        "canonical_value": "Ready",
+        "case_note": "group_loans.stage stores 'Ready' (title).",
+        "case_style": "title",
+        "column": "stage",
+        "table": "group_loans"
+      }
+    ],
+    "repeat group": [
+      {
+        "canonical_value": "Repeat Group",
+        "case_note": "group_loans.origin_type stores 'Repeat Group' (title).",
+        "case_style": "title",
+        "column": "origin_type",
+        "table": "group_loans"
+      }
+    ],
+    "residence not verified": [
+      {
+        "canonical_value": "Residence not verified",
+        "case_note": "group_loans.reject_reason stores 'Residence not verified' (mixed).",
+        "case_style": "mixed",
+        "column": "reject_reason",
+        "table": "group_loans"
+      }
+    ],
+    "rjct": [
+      {
+        "canonical_value": "RJCT",
+        "case_note": "individual_loans.file_status stores values in UPPER CASE ('RJCT').",
+        "case_style": "upper",
+        "column": "file_status",
+        "table": "individual_loans"
+      }
+    ],
+    "roorkee": [
+      {
+        "canonical_value": "Roorkee",
+        "case_note": "outlets.outlet_name stores 'Roorkee' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "roorkee east": [
+      {
+        "canonical_value": "Roorkee East",
+        "case_note": "outlets.outlet_name stores 'Roorkee East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "roorkee market": [
+      {
+        "canonical_value": "Roorkee Market",
+        "case_note": "outlets.outlet_name stores 'Roorkee Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "rpt": [
+      {
+        "canonical_value": "RPT",
+        "case_note": "individual_loans.customer_segment stores values in UPPER CASE ('RPT').",
+        "case_style": "upper",
+        "column": "customer_segment",
+        "table": "individual_loans"
+      }
+    ],
+    "rudrapur": [
+      {
+        "canonical_value": "Rudrapur",
+        "case_note": "outlets.outlet_name stores 'Rudrapur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "separated": [
+      {
+        "canonical_value": "Separated",
+        "case_note": "staff.staff_status stores 'Separated' (title).",
+        "case_style": "title",
+        "column": "staff_status",
+        "table": "staff"
+      }
+    ],
+    "settled": [
+      {
+        "canonical_value": "Settled",
+        "case_note": "group_loans.stage_status stores 'Settled' (title).",
+        "case_style": "title",
+        "column": "stage_status",
+        "table": "group_loans"
+      }
+    ],
+    "shivpuri": [
+      {
+        "canonical_value": "Shivpuri",
+        "case_note": "outlets.outlet_name stores 'Shivpuri' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "siddipet": [
+      {
+        "canonical_value": "Siddipet",
+        "case_note": "outlets.outlet_name stores 'Siddipet' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "siddipet market": [
+      {
+        "canonical_value": "Siddipet Market",
+        "case_note": "outlets.outlet_name stores 'Siddipet Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "sl": [
+      {
+        "canonical_value": "SL",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('SL').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "t1": [
+      {
+        "canonical_value": "T1",
+        "case_note": "outlets.tier stores values in UPPER CASE ('T1').",
+        "case_style": "upper",
+        "column": "tier",
+        "table": "outlets"
+      }
+    ],
+    "t2": [
+      {
+        "canonical_value": "T2",
+        "case_note": "outlets.tier stores values in UPPER CASE ('T2').",
+        "case_style": "upper",
+        "column": "tier",
+        "table": "outlets"
+      }
+    ],
+    "t3": [
+      {
+        "canonical_value": "T3",
+        "case_note": "outlets.tier stores values in UPPER CASE ('T3').",
+        "case_style": "upper",
+        "column": "tier",
+        "table": "outlets"
+      }
+    ],
+    "telangana": [
+      {
+        "canonical_value": "Telangana",
+        "case_note": "outlets.state_name stores 'Telangana' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "tezpur": [
+      {
+        "canonical_value": "Tezpur",
+        "case_note": "outlets.outlet_name stores 'Tezpur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "tezpur west": [
+      {
+        "canonical_value": "Tezpur West",
+        "case_note": "outlets.outlet_name stores 'Tezpur West' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "tirur": [
+      {
+        "canonical_value": "Tirur",
+        "case_note": "outlets.outlet_name stores 'Tirur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "tirur east": [
+      {
+        "canonical_value": "Tirur East",
+        "case_note": "outlets.outlet_name stores 'Tirur East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "top-up": [
+      {
+        "canonical_value": "Top-Up",
+        "case_note": "group_loans.origin_type stores 'Top-Up' (title).",
+        "case_style": "title",
+        "column": "origin_type",
+        "table": "group_loans"
+      }
+    ],
+    "tripura": [
+      {
+        "canonical_value": "Tripura",
+        "case_note": "outlets.state_name stores 'Tripura' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "udaipur": [
+      {
+        "canonical_value": "Udaipur",
+        "case_note": "outlets.outlet_name stores 'Udaipur' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "udaipur east": [
+      {
+        "canonical_value": "Udaipur East",
+        "case_note": "outlets.outlet_name stores 'Udaipur East' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "udaipur junction": [
+      {
+        "canonical_value": "Udaipur Junction",
+        "case_note": "outlets.outlet_name stores 'Udaipur Junction' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "udaipur market": [
+      {
+        "canonical_value": "Udaipur Market",
+        "case_note": "outlets.outlet_name stores 'Udaipur Market' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "underwriting": [
+      {
+        "canonical_value": "UNDERWRITING",
+        "case_note": "individual_loans.stage stores values in UPPER CASE ('UNDERWRITING').",
+        "case_style": "upper",
+        "column": "stage",
+        "table": "individual_loans"
+      }
+    ],
+    "uttar pradesh": [
+      {
+        "canonical_value": "Uttar Pradesh",
+        "case_note": "outlets.state_name stores 'Uttar Pradesh' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "uttarakhand": [
+      {
+        "canonical_value": "Uttarakhand",
+        "case_note": "outlets.state_name stores 'Uttarakhand' (title).",
+        "case_style": "title",
+        "column": "state_name",
+        "table": "outlets"
+      }
+    ],
+    "wanaparthy": [
+      {
+        "canonical_value": "Wanaparthy",
+        "case_note": "outlets.outlet_name stores 'Wanaparthy' (title).",
+        "case_style": "title",
+        "column": "outlet_name",
+        "table": "outlets"
+      }
+    ],
+    "wip": [
+      {
+        "canonical_value": "WIP",
+        "case_note": "individual_loans.file_status stores values in UPPER CASE ('WIP').",
+        "case_style": "upper",
+        "column": "file_status",
+        "table": "individual_loans"
+      }
+    ],
+    "wo": [
+      {
+        "canonical_value": "WO",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('WO').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "wo/pr": [
+      {
+        "canonical_value": "WO/PR",
+        "case_note": "staff_attendance.attendance_code stores values in UPPER CASE ('WO/PR').",
+        "case_style": "upper",
+        "column": "attendance_code",
+        "table": "staff_attendance"
+      }
+    ],
+    "zh": [
+      {
+        "canonical_value": "ZH",
+        "case_note": "staff.position stores values in UPPER CASE ('ZH').",
+        "case_style": "upper",
+        "column": "position",
+        "table": "staff"
+      }
+    ]
+  }
+}
