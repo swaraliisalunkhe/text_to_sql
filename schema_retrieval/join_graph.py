@@ -132,3 +132,33 @@ def find_join_paths_for_tables(
                 seen_keys.add(key)
                 collected.append(hint)
     return collected
+
+
+def expand_tables_with_bridges(
+    tables: list[str],
+    graph: dict[str, Any] | None = None,
+) -> tuple[list[str], list[str], list[JoinHint]]:
+    """Expand selected tables with intermediate bridge tables and return matching join hints.
+
+    Returns:
+        Tuple of (final_sorted_tables, bridge_tables_added, join_hints_within_final_tables).
+    """
+    data = graph if graph is not None else load_join_graph()
+    initial_set = sorted(dict.fromkeys(tables))
+    if not initial_set:
+        return [], [], []
+
+    expanded_set: set[str] = set(initial_set)
+    if len(initial_set) > 1:
+        for hint in find_join_paths_for_tables(initial_set, graph=data):
+            expanded_set.add(hint.from_table)
+            expanded_set.add(hint.to_table)
+
+    final_tables = sorted(expanded_set)
+    bridge_tables = sorted(expanded_set - set(initial_set))
+    relevant_hints = [
+        hint
+        for hint in list_join_hints(graph=data, primary_only=False)
+        if hint.from_table in expanded_set and hint.to_table in expanded_set
+    ]
+    return final_tables, bridge_tables, relevant_hints

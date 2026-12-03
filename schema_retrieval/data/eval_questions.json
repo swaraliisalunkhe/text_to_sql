@@ -1,0 +1,907 @@
+{
+  "description": "46 evaluation questions across sample (10), dev (18), and held_out (18) splits covering all 7 tables, difficulties, paraphrases, abbreviations, typos, and multi-table joins.",
+  "questions": [
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_01",
+      "is_sample": true,
+      "question": "How many group loans were paid out in June 2026?",
+      "question_type": "single_table",
+      "split": "sample"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_02",
+      "is_sample": true,
+      "question": "Total individual-loan payout in July 2026 in crore?",
+      "question_type": "single_table",
+      "split": "sample"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "id": "q_03",
+      "is_sample": true,
+      "question": "Total payouts across both loan types by month?",
+      "question_type": "cross_loan_type",
+      "split": "sample"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_joins_outlet_id",
+        "rule_attendance_credit_and_pct",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_04",
+      "is_sample": true,
+      "question": "Attendance % by cluster in June?",
+      "question_type": "multi_table_join",
+      "split": "sample"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_individual_zone_and_summary_status",
+        "rule_event_timestamps_over_stage",
+        "rule_rejection_rate_formula"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_05",
+      "is_sample": true,
+      "question": "Rejection rate by individual-loan product for June applications?",
+      "question_type": "single_table",
+      "split": "sample"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_stage_workflows",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_06",
+      "is_sample": true,
+      "question": "How many group files became ready in July?",
+      "question_type": "single_table",
+      "split": "sample"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_07",
+      "is_sample": true,
+      "question": "Each zone's achievement against target in July?",
+      "question_type": "cross_loan_type",
+      "split": "sample"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Deccan",
+          "column": "zone_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_08",
+      "is_sample": true,
+      "question": "Deccan's month-to-date group-loan achievement as of 15 July?",
+      "question_type": "value_entity_link",
+      "split": "sample"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_09",
+      "is_sample": true,
+      "question": "Which outlets had overdue rate above 1.5% at end of July?",
+      "question_type": "geo_aggregation",
+      "split": "sample"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [
+        {
+          "canonical_value": "IO",
+          "column": "position",
+          "table": "staff"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "id": "q_10",
+      "is_sample": true,
+      "question": "How many IO officers were on roll all of July but had fewer than 10 payouts?",
+      "question_type": "multi_table_join",
+      "split": "sample"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_11",
+      "is_sample": false,
+      "question": "How much money was disbursed in JLG loans during May?",
+      "question_type": "paraphrase_synonym",
+      "split": "dev"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [
+        {
+          "canonical_value": "RPT",
+          "column": "customer_segment",
+          "table": "individual_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_12",
+      "is_sample": false,
+      "question": "Total rupee amount sanctioned for RPT customers in individual loans in June?",
+      "question_type": "value_entity_link",
+      "split": "dev"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Telangana",
+          "column": "state_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_13",
+      "is_sample": false,
+      "question": "How many outlets exist in Telangana by tier?",
+      "question_type": "value_entity_link",
+      "split": "dev"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_14",
+      "is_sample": false,
+      "question": "Count active employees by position.",
+      "question_type": "single_table",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_attendance_credit_and_pct"
+      ],
+      "gold_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_15",
+      "is_sample": false,
+      "question": "What share of staff were present on 27 May 2026?",
+      "question_type": "paraphrase_synonym",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "id": "q_16",
+      "is_sample": false,
+      "question": "Compare JLG and IND payouts in June in crores.",
+      "question_type": "cross_loan_type",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_17",
+      "is_sample": false,
+      "question": "List top-up group loans paid out in July by scheme.",
+      "question_type": "paraphrase_synonym",
+      "split": "dev"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [
+        {
+          "canonical_value": "COASTAL",
+          "column": "zone",
+          "table": "individual_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_18",
+      "is_sample": false,
+      "question": "Monthly target vs actual individual payout in Coastal zone for June?",
+      "question_type": "value_entity_link",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Coastal-2",
+          "column": "cluster_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_19",
+      "is_sample": false,
+      "question": "Show daily dues and cured accounts for overdue_daily in Coastal-2 cluster on 30 June.",
+      "question_type": "value_entity_link",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_attendance_credit_and_pct",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_20",
+      "is_sample": false,
+      "question": "Which loan officers had the highest attendance percentage in July?",
+      "question_type": "multi_table_join",
+      "split": "dev"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_21",
+      "is_sample": false,
+      "question": "How many staff members resigned or separated in June 2026?",
+      "question_type": "paraphrase_synonym",
+      "split": "dev"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_joins_outlet_id",
+        "rule_attendance_credit_and_pct"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_22",
+      "is_sample": false,
+      "question": "Show attndance % by state in May 2026.",
+      "question_type": "typo_or_abbrev",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "DECCAN",
+          "column": "zone",
+          "table": "individual_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_23",
+      "is_sample": false,
+      "question": "What is the Deccn individual loan payout in July?",
+      "question_type": "typo_or_abbrev",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_rejected_by_format",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_24",
+      "is_sample": false,
+      "question": "How many applications were rejected by SYSTEM vs individual staff in June?",
+      "question_type": "single_table",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "T1",
+          "column": "tier",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_25",
+      "is_sample": false,
+      "question": "Which cluster has the highest group_portfolio and indiv_portfolio in T1 branches?",
+      "question_type": "value_entity_link",
+      "split": "dev"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_26",
+      "is_sample": false,
+      "question": "Breakdown of overdue accounts by DPD buckets 1-30, 31-60, 61-90, and 90+ across zones on 15 July.",
+      "question_type": "multi_table_join",
+      "split": "dev"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_stage_workflows"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_27",
+      "is_sample": false,
+      "question": "Which group loan schemes had the most Bureau Check or Group Validation rejections?",
+      "question_type": "single_table",
+      "split": "dev"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_28",
+      "is_sample": false,
+      "question": "Give me an overall summary of July performance.",
+      "question_type": "vague_or_ambiguous",
+      "split": "dev"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_29",
+      "is_sample": false,
+      "question": "Total loan volume disbursed to graduated borrowers in July?",
+      "question_type": "paraphrase_synonym",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Eastern",
+          "column": "zone_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_30",
+      "is_sample": false,
+      "question": "How many branches opened before 2024 in Eastern zone?",
+      "question_type": "value_entity_link",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [
+        {
+          "canonical_value": "On Hold",
+          "column": "stage_status",
+          "table": "group_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_stage_workflows"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_31",
+      "is_sample": false,
+      "question": "Count group loans stuck On Hold during Credit Review.",
+      "question_type": "value_entity_link",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "GO",
+          "column": "position",
+          "table": "staff"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "staff"
+      ],
+      "id": "q_32",
+      "is_sample": false,
+      "question": "Which GO officers disbursed more than 20 group loans in June?",
+      "question_type": "multi_table_join",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "CH",
+          "column": "position",
+          "table": "staff"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_33",
+      "is_sample": false,
+      "question": "How many employees report directly to each CH manager?",
+      "question_type": "paraphrase_synonym",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_joins_outlet_id",
+        "rule_attendance_credit_and_pct"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_34",
+      "is_sample": false,
+      "question": "Share of scheduled days marked as half day or LWP by zone in July?",
+      "question_type": "multi_table_join",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Gangetic",
+          "column": "zone_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_35",
+      "is_sample": false,
+      "question": "What was the MTD group and individual target across Gangetic outlets up to 10 June?",
+      "question_type": "value_entity_link",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "NTB",
+          "column": "customer_segment",
+          "table": "individual_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage",
+        "rule_rejection_rate_formula"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_36",
+      "is_sample": false,
+      "question": "Compare rejection rate between NTB and RPT segments in individual loans for May.",
+      "question_type": "value_entity_link",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_37",
+      "is_sample": false,
+      "question": "Which clusters achieved over 90% of their combined target in May 2026?",
+      "question_type": "cross_loan_type",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Uttar Pradesh",
+          "column": "state_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_38",
+      "is_sample": false,
+      "question": "List all outlets in Uttar Pradesh with IND delinquency rate above 2% on 31 July.",
+      "question_type": "value_entity_link",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Central-1",
+          "column": "cluster_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlets"
+      ],
+      "id": "q_39",
+      "is_sample": false,
+      "question": "What is the averge group loan disbursal in Central-1 during Apr-Jul?",
+      "question_type": "typo_or_abbrev",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_stage_workflows",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_40",
+      "is_sample": false,
+      "question": "How many indivdual applications reached ready_at in June?",
+      "question_type": "typo_or_abbrev",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_41",
+      "is_sample": false,
+      "question": "Top 5 branches by ovredue accounts on 15 June 2026?",
+      "question_type": "typo_or_abbrev",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_42",
+      "is_sample": false,
+      "question": "How many top-up INT products were disbursed in May vs June?",
+      "question_type": "paraphrase_synonym",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "staff"
+      ],
+      "id": "q_43",
+      "is_sample": false,
+      "question": "Find zonal heads who oversaw both group and individual payouts in July.",
+      "question_type": "cross_loan_type",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlets"
+      ],
+      "id": "q_44",
+      "is_sample": false,
+      "question": "Total payouts by state for May 2026 across all loan types.",
+      "question_type": "cross_loan_type",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_joins_outlet_id",
+        "rule_attendance_credit_and_pct",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_45",
+      "is_sample": false,
+      "question": "Which cluster has the highest staff headcount and lowest absenteeism in July?",
+      "question_type": "multi_table_join",
+      "split": "held_out"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_46",
+      "is_sample": false,
+      "question": "Show me branch numbers for last month.",
+      "question_type": "vague_or_ambiguous",
+      "split": "held_out"
+    }
+  ]
+}

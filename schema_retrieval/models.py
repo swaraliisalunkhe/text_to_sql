@@ -84,6 +84,13 @@ class RetrievalDebug(BaseModel):
     example_count: int
     value_hint_count: int
     join_hint_count: int
+    table_scores: dict[str, float] = Field(default_factory=dict)
+    selected_tables_before_join: list[str] = Field(default_factory=list)
+    bridge_tables_added: list[str] = Field(default_factory=list)
+    intent_flags: list[str] = Field(default_factory=list)
+    fallback_reason: str | None = None
+    column_prune_enabled: bool = False
+    normalized_question: str = ""
 
 
 class RetrievalContext(BaseModel):
@@ -97,3 +104,4 @@ class RetrievalContext(BaseModel):
     examples: list[ExampleSpec]
     confidence: float = Field(ge=0.0, le=1.0)
     debug: RetrievalDebug
+    scores: dict[str, float] = Field(default_factory=dict)

@@ -1,0 +1,2336 @@
+{
+  "ablations": {
+    "baseline_all": {
+      "all": {
+        "avg_approx_tokens": 11633.43,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 46,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2609,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 0.9375,
+        "zero_miss_table_rate": 1.0
+      },
+      "held_out": {
+        "avg_approx_tokens": 11637.9,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 18,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2699,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 11630.55,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 28,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2551,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 0.875,
+        "zero_miss_table_rate": 1.0
+      }
+    },
+    "full_day2_column_prune_off": {
+      "all": {
+        "avg_approx_tokens": 3736.59,
+        "avg_tables_returned": 2.0217,
+        "context_reduction_pct": 67.88,
+        "count": 46,
+        "exact_set_match": 0.8261,
+        "rule_recall": 0.9837,
+        "table_precision": 0.9345,
+        "table_recall": 0.9928,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9783
+      },
+      "held_out": {
+        "avg_approx_tokens": 3916.71,
+        "avg_tables_returned": 2.1111,
+        "context_reduction_pct": 66.35,
+        "count": 18,
+        "exact_set_match": 0.7222,
+        "rule_recall": 0.9583,
+        "table_precision": 0.912,
+        "table_recall": 0.9815,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9444
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 3620.8,
+        "avg_tables_returned": 1.9643,
+        "context_reduction_pct": 68.87,
+        "count": 28,
+        "exact_set_match": 0.8929,
+        "rule_recall": 1.0,
+        "table_precision": 0.949,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      }
+    },
+    "full_day2_column_prune_on": {
+      "all": {
+        "avg_approx_tokens": 3519.05,
+        "avg_tables_returned": 2.0217,
+        "context_reduction_pct": 69.75,
+        "count": 46,
+        "exact_set_match": 0.8261,
+        "rule_recall": 0.9837,
+        "table_precision": 0.9345,
+        "table_recall": 0.9928,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9783
+      },
+      "held_out": {
+        "avg_approx_tokens": 3665.88,
+        "avg_tables_returned": 2.1111,
+        "context_reduction_pct": 68.5,
+        "count": 18,
+        "exact_set_match": 0.7222,
+        "rule_recall": 0.9583,
+        "table_precision": 0.912,
+        "table_recall": 0.9815,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9444
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 3424.66,
+        "avg_tables_returned": 1.9643,
+        "context_reduction_pct": 70.55,
+        "count": 28,
+        "exact_set_match": 0.8929,
+        "rule_recall": 1.0,
+        "table_precision": 0.949,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      }
+    },
+    "keyword_only": {
+      "all": {
+        "avg_approx_tokens": 5190.14,
+        "avg_tables_returned": 1.7609,
+        "context_reduction_pct": 55.39,
+        "count": 46,
+        "exact_set_match": 0.4783,
+        "rule_recall": 1.0,
+        "table_precision": 0.8424,
+        "table_recall": 0.8696,
+        "value_hint_hit_rate": 0.0,
+        "zero_miss_table_rate": 0.7391
+      },
+      "held_out": {
+        "avg_approx_tokens": 5468.64,
+        "avg_tables_returned": 1.9444,
+        "context_reduction_pct": 53.01,
+        "count": 18,
+        "exact_set_match": 0.5,
+        "rule_recall": 1.0,
+        "table_precision": 0.8426,
+        "table_recall": 0.8889,
+        "value_hint_hit_rate": 0.0,
+        "zero_miss_table_rate": 0.7778
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 5011.1,
+        "avg_tables_returned": 1.6429,
+        "context_reduction_pct": 56.91,
+        "count": 28,
+        "exact_set_match": 0.4643,
+        "rule_recall": 1.0,
+        "table_precision": 0.8423,
+        "table_recall": 0.8571,
+        "value_hint_hit_rate": 0.0,
+        "zero_miss_table_rate": 0.7143
+      }
+    },
+    "keyword_plus_value": {
+      "all": {
+        "avg_approx_tokens": 5335.4,
+        "avg_tables_returned": 1.8261,
+        "context_reduction_pct": 54.14,
+        "count": 46,
+        "exact_set_match": 0.5,
+        "rule_recall": 1.0,
+        "table_precision": 0.8315,
+        "table_recall": 0.8913,
+        "value_hint_hit_rate": 0.875,
+        "zero_miss_table_rate": 0.7826
+      },
+      "held_out": {
+        "avg_approx_tokens": 5530.9,
+        "avg_tables_returned": 1.9444,
+        "context_reduction_pct": 52.48,
+        "count": 18,
+        "exact_set_match": 0.5,
+        "rule_recall": 1.0,
+        "table_precision": 0.8426,
+        "table_recall": 0.8889,
+        "value_hint_hit_rate": 0.875,
+        "zero_miss_table_rate": 0.7778
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 5209.72,
+        "avg_tables_returned": 1.75,
+        "context_reduction_pct": 55.21,
+        "count": 28,
+        "exact_set_match": 0.5,
+        "rule_recall": 1.0,
+        "table_precision": 0.8244,
+        "table_recall": 0.8929,
+        "value_hint_hit_rate": 0.875,
+        "zero_miss_table_rate": 0.7857
+      }
+    },
+    "keyword_value_join_plus_rules_intent": {
+      "all": {
+        "avg_approx_tokens": 3545.12,
+        "avg_tables_returned": 1.8696,
+        "context_reduction_pct": 69.53,
+        "count": 46,
+        "exact_set_match": 0.8261,
+        "rule_recall": 0.962,
+        "table_precision": 0.9221,
+        "table_recall": 0.971,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9565
+      },
+      "held_out": {
+        "avg_approx_tokens": 3916.71,
+        "avg_tables_returned": 2.1111,
+        "context_reduction_pct": 66.35,
+        "count": 18,
+        "exact_set_match": 0.7222,
+        "rule_recall": 0.9583,
+        "table_precision": 0.912,
+        "table_recall": 0.9815,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9444
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 3306.24,
+        "avg_tables_returned": 1.7143,
+        "context_reduction_pct": 71.57,
+        "count": 28,
+        "exact_set_match": 0.8929,
+        "rule_recall": 0.9643,
+        "table_precision": 0.9286,
+        "table_recall": 0.9643,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9643
+      }
+    },
+    "keyword_value_plus_join": {
+      "all": {
+        "avg_approx_tokens": 5429.35,
+        "avg_tables_returned": 1.9348,
+        "context_reduction_pct": 53.33,
+        "count": 46,
+        "exact_set_match": 0.5435,
+        "rule_recall": 1.0,
+        "table_precision": 0.8243,
+        "table_recall": 0.913,
+        "value_hint_hit_rate": 0.9375,
+        "zero_miss_table_rate": 0.8478
+      },
+      "held_out": {
+        "avg_approx_tokens": 5595.29,
+        "avg_tables_returned": 2.0,
+        "context_reduction_pct": 51.92,
+        "count": 18,
+        "exact_set_match": 0.4444,
+        "rule_recall": 1.0,
+        "table_precision": 0.8287,
+        "table_recall": 0.8889,
+        "value_hint_hit_rate": 0.875,
+        "zero_miss_table_rate": 0.7778
+      },
+      "sample_plus_dev": {
+        "avg_approx_tokens": 5322.68,
+        "avg_tables_returned": 1.8929,
+        "context_reduction_pct": 54.24,
+        "count": 28,
+        "exact_set_match": 0.6071,
+        "rule_recall": 1.0,
+        "table_precision": 0.8214,
+        "table_recall": 0.9286,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.8929
+      }
+    }
+  },
+  "by_question_type": {
+    "cross_loan_type": {
+      "avg_approx_tokens": 5832.08,
+      "avg_tables_returned": 3.1667,
+      "context_reduction_pct": 49.68,
+      "count": 6,
+      "exact_set_match": 0.8333,
+      "rule_recall": 1.0,
+      "table_precision": 0.9583,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": null,
+      "zero_miss_table_rate": 1.0
+    },
+    "geo_aggregation": {
+      "avg_approx_tokens": 3089.5,
+      "avg_tables_returned": 2.0,
+      "context_reduction_pct": 73.31,
+      "count": 1,
+      "exact_set_match": 1.0,
+      "rule_recall": 1.0,
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": null,
+      "zero_miss_table_rate": 1.0
+    },
+    "multi_table_join": {
+      "avg_approx_tokens": 3513.61,
+      "avg_tables_returned": 2.2857,
+      "context_reduction_pct": 69.71,
+      "count": 7,
+      "exact_set_match": 0.8571,
+      "rule_recall": 0.9643,
+      "table_precision": 1.0,
+      "table_recall": 0.9524,
+      "value_hint_hit_rate": 1.0,
+      "zero_miss_table_rate": 0.8571
+    },
+    "paraphrase_synonym": {
+      "avg_approx_tokens": 2590.5,
+      "avg_tables_returned": 1.1429,
+      "context_reduction_pct": 77.68,
+      "count": 7,
+      "exact_set_match": 1.0,
+      "rule_recall": 1.0,
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": 1.0,
+      "zero_miss_table_rate": 1.0
+    },
+    "single_table": {
+      "avg_approx_tokens": 2898.11,
+      "avg_tables_returned": 1.1429,
+      "context_reduction_pct": 75.06,
+      "count": 7,
+      "exact_set_match": 0.8571,
+      "rule_recall": 1.0,
+      "table_precision": 0.9286,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": null,
+      "zero_miss_table_rate": 1.0
+    },
+    "typo_or_abbrev": {
+      "avg_approx_tokens": 3802.3,
+      "avg_tables_returned": 2.2,
+      "context_reduction_pct": 67.34,
+      "count": 5,
+      "exact_set_match": 0.6,
+      "rule_recall": 0.9,
+      "table_precision": 0.8,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": 1.0,
+      "zero_miss_table_rate": 1.0
+    },
+    "vague_or_ambiguous": {
+      "avg_approx_tokens": 5878.88,
+      "avg_tables_returned": 4.0,
+      "context_reduction_pct": 49.17,
+      "count": 2,
+      "exact_set_match": 0.5,
+      "rule_recall": 1.0,
+      "table_precision": 0.7857,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": null,
+      "zero_miss_table_rate": 1.0
+    },
+    "value_entity_link": {
+      "avg_approx_tokens": 3637.86,
+      "avg_tables_returned": 1.9091,
+      "context_reduction_pct": 68.96,
+      "count": 11,
+      "exact_set_match": 0.8182,
+      "rule_recall": 1.0,
+      "table_precision": 0.9242,
+      "table_recall": 1.0,
+      "value_hint_hit_rate": 1.0,
+      "zero_miss_table_rate": 1.0
+    }
+  },
+  "failure_breakdown": {
+    "ambiguous term": 0,
+    "join bridge missing": 0,
+    "missing synonym": 1,
+    "other": 1,
+    "value not linked": 0,
+    "wrong intent flag": 0
+  },
+  "failures": [
+    {
+      "cause": "other",
+      "id": "q_40",
+      "missed_rules": [
+        "rule_stage_workflows"
+      ],
+      "missed_tables": [],
+      "question": "How many indivdual applications reached ready_at in June?",
+      "question_type": "typo_or_abbrev",
+      "split": "held_out"
+    },
+    {
+      "cause": "missing synonym",
+      "id": "q_45",
+      "missed_rules": [
+        "rule_attendance_credit_and_pct"
+      ],
+      "missed_tables": [
+        "staff_attendance"
+      ],
+      "question": "Which cluster has the highest staff headcount and lowest absenteeism in July?",
+      "question_type": "multi_table_join",
+      "split": "held_out"
+    }
+  ],
+  "optimism_caveat": "Evaluation questions are self-written from domain rules; results are optimistic compared to the 19 unseen hidden grading questions.",
+  "per_question_final": [
+    {
+      "approx_tokens": 2582.25,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_01",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "pred_tables": [
+        "group_loans"
+      ],
+      "question": "How many group loans were paid out in June 2026?",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3274.25,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_02",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "individual_loans"
+      ],
+      "question": "Total individual-loan payout in July 2026 in crore?",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 4543.75,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "id": "q_03",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "question": "Total payouts across both loan types by month?",
+      "question_type": "cross_loan_type",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3516.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_04",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_date_coverage",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "question": "Attendance % by cluster in June?",
+      "question_type": "multi_table_join",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3083.5,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_rejection_rate_formula"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_05",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments",
+        "rule_rejection_rate_formula"
+      ],
+      "pred_tables": [
+        "individual_loans"
+      ],
+      "question": "Rejection rate by individual-loan product for June applications?",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2534.25,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_stage_workflows"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_06",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans"
+      ],
+      "question": "How many group files became ready in July?",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 6313.25,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_07",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "question": "Each zone's achievement against target in July?",
+      "question_type": "cross_loan_type",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 4,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 4758.75,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_08",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "question": "Deccan's month-to-date group-loan achievement as of 15 July?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3089.5,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_09",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "pred_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "question": "Which outlets had overdue rate above 1.5% at end of July?",
+      "question_type": "geo_aggregation",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 4543.5,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "id": "q_10",
+      "is_sample": true,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_staff_positions_and_dirty_data",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "question": "How many IO officers were on roll all of July but had fewer than 10 payouts?",
+      "question_type": "multi_table_join",
+      "rule_recall": 1.0,
+      "split": "sample",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 2584.25,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_11",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "pred_tables": [
+        "group_loans"
+      ],
+      "question": "How much money was disbursed in JLG loans during May?",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3128.25,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_12",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments"
+      ],
+      "pred_tables": [
+        "individual_loans"
+      ],
+      "question": "Total rupee amount sanctioned for RPT customers in individual loans in June?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 1906.75,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_13",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_joins_outlet_id"
+      ],
+      "pred_tables": [
+        "outlets"
+      ],
+      "question": "How many outlets exist in Telangana by tier?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 1869.5,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_14",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "staff"
+      ],
+      "question": "Count active employees by position.",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2558.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_joins_staff_and_snapshots"
+      ],
+      "gold_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_15",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_date_coverage",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "question": "What share of staff were present on 27 May 2026?",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 4543.75,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "id": "q_16",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "question": "Compare JLG and IND payouts in June in crores.",
+      "question_type": "cross_loan_type",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2781.5,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_17",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments"
+      ],
+      "pred_tables": [
+        "group_loans"
+      ],
+      "question": "List top-up group loans paid out in July by scheme.",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 5220.25,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_18",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_stage_workflows",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "question": "Monthly target vs actual individual payout in Coastal zone for June?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3428.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_19",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "question": "Show daily dues and cured accounts for overdue_daily in Coastal-2 cluster on 30 June.",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 2596.75,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_20",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_date_coverage",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "question": "Which loan officers had the highest attendance percentage in July?",
+      "question_type": "multi_table_join",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 1944.0,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_21",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "staff"
+      ],
+      "question": "How many staff members resigned or separated in June 2026?",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3515.5,
+      "confidence": 0.9847,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_22",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_date_coverage",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "question": "Show attndance % by state in May 2026.",
+      "question_type": "typo_or_abbrev",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 4458.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 0.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_23",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "individual_loans",
+        "outlets"
+      ],
+      "question": "What is the Deccn individual loan payout in July?",
+      "question_type": "typo_or_abbrev",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 0.5,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 4248.25,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 0.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_rejected_by_format"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_24",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_staff_and_snapshots",
+        "rule_rejected_by_format",
+        "rule_rejection_rate_formula",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "question": "How many applications were rejected by SYSTEM vs individual staff in June?",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 0.5,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2093.25,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_25",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_joins_outlet_id"
+      ],
+      "pred_tables": [
+        "outlets"
+      ],
+      "question": "Which cluster has the highest group_portfolio and indiv_portfolio in T1 branches?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3518.75,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_26",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "pred_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "question": "Breakdown of overdue accounts by DPD buckets 1-30, 31-60, 61-90, and 90+ across zones on 15 July.",
+      "question_type": "multi_table_join",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2694.75,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_stage_workflows"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_27",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_product_codes_and_segments",
+        "rule_rejection_rate_formula",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans"
+      ],
+      "question": "Which group loan schemes had the most Bureau Check or Group Validation rejections?",
+      "question_type": "single_table",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 10054.0,
+      "confidence": 0.0,
+      "difficulty": "hard",
+      "exact_set_match": 0.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_28",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "fallback_full_schema",
+      "pred_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_overdue_daily_stock_and_rate",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments",
+        "rule_rejected_by_format",
+        "rule_rejection_rate_formula",
+        "rule_staff_positions_and_dirty_data",
+        "rule_stage_workflows",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets",
+        "overdue_daily",
+        "staff",
+        "staff_attendance"
+      ],
+      "question": "Give me an overall summary of July performance.",
+      "question_type": "vague_or_ambiguous",
+      "rule_recall": 1.0,
+      "split": "dev",
+      "table_precision": 0.5714,
+      "table_recall": 1.0,
+      "tables_returned": 7,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3173.25,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_29",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments"
+      ],
+      "pred_tables": [
+        "individual_loans"
+      ],
+      "question": "Total loan volume disbursed to graduated borrowers in July?",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2262.75,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_30",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id"
+      ],
+      "pred_tables": [
+        "outlets"
+      ],
+      "question": "How many branches opened before 2024 in Eastern zone?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 2336.75,
+      "confidence": 1.0,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_stage_workflows"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "id": "q_31",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans"
+      ],
+      "question": "Count group loans stuck On Hold during Credit Review.",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3827.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "staff"
+      ],
+      "id": "q_32",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "staff"
+      ],
+      "question": "Which GO officers disbursed more than 20 group loans in June?",
+      "question_type": "multi_table_join",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 1918.75,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_33",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "staff"
+      ],
+      "question": "How many employees report directly to each CH manager?",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3723.25,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_34",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_date_coverage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "question": "Share of scheduled days marked as half day or LWP by zone in July?",
+      "question_type": "multi_table_join",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 6517.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 0.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_joins_outlet_id",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_35",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "question": "What was the MTD group and individual target across Gangetic outlets up to 10 June?",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 0.5,
+      "table_recall": 1.0,
+      "tables_returned": 4,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3200.5,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments",
+        "rule_rejection_rate_formula"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_36",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_product_codes_and_segments",
+        "rule_rejection_rate_formula"
+      ],
+      "pred_tables": [
+        "individual_loans"
+      ],
+      "question": "Compare rejection rate between NTB and RPT segments in individual loans for May.",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 6325.5,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_37",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_targets_daily_and_achievement"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "question": "Which clusters achieved over 90% of their combined target in May 2026?",
+      "question_type": "cross_loan_type",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 4,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 5164.25,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 0.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_38",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "pred_tables": [
+        "individual_loans",
+        "outlets",
+        "overdue_daily"
+      ],
+      "question": "List all outlets in Uttar Pradesh with IND delinquency rate above 2% on 31 July.",
+      "question_type": "value_entity_link",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 0.6667,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 4056.0,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlets"
+      ],
+      "id": "q_39",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "outlets"
+      ],
+      "question": "What is the averge group loan disbursal in Central-1 during Apr-Jul?",
+      "question_type": "typo_or_abbrev",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": 1.0
+    },
+    {
+      "approx_tokens": 3899.5,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 0.0,
+      "failure_cause": "other",
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_stage_workflows"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_40",
+      "is_sample": false,
+      "missed_rules": [
+        "rule_stage_workflows"
+      ],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "question": "How many indivdual applications reached ready_at in June?",
+      "question_type": "typo_or_abbrev",
+      "rule_recall": 0.5,
+      "split": "held_out",
+      "table_precision": 0.5,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3082.5,
+      "confidence": 0.9847,
+      "difficulty": "easy",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_41",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_date_coverage",
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "pred_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "question": "Top 5 branches by ovredue accounts on 15 June 2026?",
+      "question_type": "typo_or_abbrev",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 3173.75,
+      "confidence": 1.0,
+      "difficulty": "medium",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_42",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments"
+      ],
+      "pred_tables": [
+        "individual_loans"
+      ],
+      "question": "How many top-up INT products were disbursed in May vs June?",
+      "question_type": "paraphrase_synonym",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 7439.75,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 0.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_event_timestamps_over_stage",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "staff"
+      ],
+      "id": "q_43",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_staff_positions_and_dirty_data",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlets",
+        "staff"
+      ],
+      "question": "Find zonal heads who oversaw both group and individual payouts in July.",
+      "question_type": "cross_loan_type",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 0.75,
+      "table_recall": 1.0,
+      "tables_returned": 4,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 5826.5,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlets"
+      ],
+      "id": "q_44",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage",
+        "rule_event_timestamps_over_stage",
+        "rule_individual_zone_and_summary_status",
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_stage_workflows"
+      ],
+      "pred_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlets"
+      ],
+      "question": "Total payouts by state for May 2026 across all loan types.",
+      "question_type": "cross_loan_type",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 3,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 2870.0,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 0.0,
+      "failure_cause": "missing synonym",
+      "gold_rules": [
+        "rule_attendance_credit_and_pct",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_45",
+      "is_sample": false,
+      "missed_rules": [
+        "rule_attendance_credit_and_pct"
+      ],
+      "missed_tables": [
+        "staff_attendance"
+      ],
+      "mode": "scored_retrieval",
+      "pred_rules": [
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "pred_tables": [
+        "outlets",
+        "staff"
+      ],
+      "question": "Which cluster has the highest staff headcount and lowest absenteeism in July?",
+      "question_type": "multi_table_join",
+      "rule_recall": 0.75,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 0.6667,
+      "tables_returned": 2,
+      "value_hint_hit": null
+    },
+    {
+      "approx_tokens": 1703.75,
+      "confidence": 1.0,
+      "difficulty": "hard",
+      "exact_set_match": 1.0,
+      "failure_cause": null,
+      "gold_rules": [],
+      "gold_tables": [
+        "outlets"
+      ],
+      "id": "q_46",
+      "is_sample": false,
+      "missed_rules": [],
+      "missed_tables": [],
+      "mode": "scored_retrieval",
+      "pred_rules": [],
+      "pred_tables": [
+        "outlets"
+      ],
+      "question": "Show me branch numbers for last month.",
+      "question_type": "vague_or_ambiguous",
+      "rule_recall": 1.0,
+      "split": "held_out",
+      "table_precision": 1.0,
+      "table_recall": 1.0,
+      "tables_returned": 1,
+      "value_hint_hit": null
+    }
+  ],
+  "question_counts": {
+    "dev": 18,
+    "held_out": 18,
+    "sample": 10,
+    "total": 46
+  },
+  "splits": {
+    "all": {
+      "baseline": {
+        "avg_approx_tokens": 11633.43,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 46,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2609,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 0.9375,
+        "zero_miss_table_rate": 1.0
+      },
+      "final": {
+        "avg_approx_tokens": 3736.59,
+        "avg_tables_returned": 2.0217,
+        "context_reduction_pct": 67.88,
+        "count": 46,
+        "exact_set_match": 0.8261,
+        "rule_recall": 0.9837,
+        "table_precision": 0.9345,
+        "table_recall": 0.9928,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9783
+      }
+    },
+    "dev": {
+      "baseline": {
+        "avg_approx_tokens": 11642.1,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 18,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2381,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 0.8333,
+        "zero_miss_table_rate": 1.0
+      },
+      "final": {
+        "avg_approx_tokens": 3507.97,
+        "avg_tables_returned": 1.9444,
+        "context_reduction_pct": 69.87,
+        "count": 18,
+        "exact_set_match": 0.8333,
+        "rule_recall": 1.0,
+        "table_precision": 0.9206,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      }
+    },
+    "held_out": {
+      "baseline": {
+        "avg_approx_tokens": 11637.9,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 18,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2699,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      },
+      "final": {
+        "avg_approx_tokens": 3916.71,
+        "avg_tables_returned": 2.1111,
+        "context_reduction_pct": 66.35,
+        "count": 18,
+        "exact_set_match": 0.7222,
+        "rule_recall": 0.9583,
+        "table_precision": 0.912,
+        "table_recall": 0.9815,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 0.9444
+      }
+    },
+    "sample": {
+      "baseline": {
+        "avg_approx_tokens": 11609.77,
+        "avg_tables_returned": 7.0,
+        "context_reduction_pct": 0.0,
+        "count": 10,
+        "exact_set_match": 0.0,
+        "rule_recall": 1.0,
+        "table_precision": 0.2857,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      },
+      "final": {
+        "avg_approx_tokens": 3823.9,
+        "avg_tables_returned": 2.0,
+        "context_reduction_pct": 67.06,
+        "count": 10,
+        "exact_set_match": 1.0,
+        "rule_recall": 1.0,
+        "table_precision": 1.0,
+        "table_recall": 1.0,
+        "value_hint_hit_rate": 1.0,
+        "zero_miss_table_rate": 1.0
+      }
+    }
+  },
+  "token_approximation_note": "Approximate token counts are computed deterministically as len(json) / 4."
+}
