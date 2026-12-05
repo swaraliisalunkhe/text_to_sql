@@ -53,8 +53,10 @@ def call_with_retry(
         except Exception as exc:
             if attempt == tries - 1 or not is_transient(exc):
                 raise
-            delay = base_delay * 2**attempt
             hint = retry_hint_seconds(exc)
+            if hint is not None and hint > MAX_WAIT_S:
+                raise  # daily quota used up: waiting a couple of minutes will not help
+            delay = base_delay * 2**attempt
             if hint is not None:
                 delay = min(max(delay, hint + 1.0), MAX_WAIT_S)
             logger.warning("Transient LLM error (%s); retrying in %.1fs", exc, delay)

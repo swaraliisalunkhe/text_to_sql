@@ -231,6 +231,11 @@ def run(args: argparse.Namespace) -> dict:
         full_schema_fn = without_own_example(retrieve_full_schema)
     rows: list[dict] = []
     cached: dict[str, dict] = {}
+    out_path = Path(args.out)
+    if out_path.exists() and not args.resume:
+        backup = out_path.with_name(out_path.stem + '.prev' + out_path.suffix)
+        out_path.replace(backup)
+        print(f'Existing {out_path.name} kept as {backup.name}')
     if args.resume and Path(args.out).exists():
         prev = json.loads(Path(args.out).read_text(encoding="utf-8"))
         cached = {r["id"]: r for r in prev.get("results", []) if r.get("success")}
