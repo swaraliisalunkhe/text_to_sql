@@ -1,0 +1,5 @@
+google-genai
+sqlglot
+python-dotenv
+pytest
+# also needs schema_retrieval/requirements.txt (psycopg2-binary, pydantic)

@@ -1,0 +1,337 @@
+{
+  "dry_run": false,
+  "summary": {
+    "questions": 10,
+    "execution_success_rate": 1.0,
+    "first_try_success_rate": 1.0,
+    "recovered_by_correction": 0,
+    "escalated_to_full_schema": 0,
+    "avg_retries": 0.0,
+    "avg_tokens": 2998,
+    "avg_latency_s": 1948.56,
+    "reference_match_rate": 1.0,
+    "reference_match_n": 10,
+    "by_split": {
+      "sample": {
+        "n": 10,
+        "success_rate": 1.0
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 2,
+        "success_rate": 1.0
+      },
+      "medium": {
+        "n": 3,
+        "success_rate": 1.0
+      },
+      "hard": {
+        "n": 5,
+        "success_rate": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q_01",
+      "split": "sample",
+      "difficulty": "easy",
+      "question_type": "single_table",
+      "question": "How many group loans were paid out in June 2026?",
+      "success": true,
+      "sql": "SELECT COUNT(*) AS paid_group_loans\nFROM group_loans\nWHERE stage = 'Payout'\n  AND stage_status = 'Settled'\n  AND paid_at >= TIMESTAMP '2026-06-01 00:00:00'\n  AND paid_at < TIMESTAMP '2026-07-01 00:00:00'",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1794,
+      "output_tokens": 95,
+      "latency_s": 4.026,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 1
+    },
+    {
+      "id": "q_02",
+      "split": "sample",
+      "difficulty": "easy",
+      "question_type": "single_table",
+      "question": "Total individual-loan payout in July 2026 in crore?",
+      "success": true,
+      "sql": "SELECT ROUND((COALESCE(SUM(payout_amt), 0) / 10000000.0)::numeric, 4) AS total_payout_crore\nFROM individual_loans\nWHERE stage = 'PAYOUT'\n  AND file_status = 'DONE'\n  AND payout_at >= TIMESTAMP '2026-07-01 00:00:00'\n  AND payout_at < TIMESTAMP '2026-08-01 00:00:00'",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2230,
+      "output_tokens": 130,
+      "latency_s": 2.467,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "individual_loans"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 1
+    },
+    {
+      "id": "q_03",
+      "split": "sample",
+      "difficulty": "medium",
+      "question_type": "cross_loan_type",
+      "question": "Total payouts across both loan types by month?",
+      "success": true,
+      "sql": "WITH combined_payouts AS (\n  SELECT\n    DATE_TRUNC('month', paid_at)::date AS payout_month,\n    'JLG'::text AS loan_type,\n    paid_amt AS amount_rupees\n  FROM group_loans\n  WHERE stage = 'Payout'\n    AND stage_status = 'Settled'\n    AND paid_at IS NOT NULL\n  UNION ALL\n  SELECT\n    DATE_TRUNC('month', payout_at)::date AS payout_month,\n    'IND'::text AS loan_type,\n    payout_amt AS amount_rupees\n  FROM individual_loans\n  WHERE stage = 'PAYOUT'\n    AND file_status = 'DONE'\n    AND payout_at IS NOT NULL\n)\nSELECT\n  payout_month,\n  COUNT(*) AS total_payout_count,\n  ROUND((COALESCE(SUM(amount_rupees), 0) / 10000000.0)::numeric, 4) AS total_payout_crore\nFROM combined_payouts\nGROUP BY payout_month\nORDER BY payout_month",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2934,
+      "output_tokens": 265,
+      "latency_s": 5.211,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 3
+    },
+    {
+      "id": "q_04",
+      "split": "sample",
+      "difficulty": "medium",
+      "question_type": "multi_table_join",
+      "question": "Attendance % by cluster in June?",
+      "success": true,
+      "sql": "SELECT\n  o.cluster_name,\n  ROUND(\n    (\n      SUM(\n        CASE\n          WHEN sa.attendance_code IN ('PR', 'WO/PR', 'PH/PR') THEN 1.0\n          WHEN sa.attendance_code IN ('HD', 'HD/CL') THEN 0.5\n          ELSE 0.0\n        END\n      )\n      / NULLIF(\n        COUNT(*) FILTER (WHERE sa.attendance_code NOT IN ('WO', 'PH', 'NJ', 'EXT')),\n        0\n      )\n      * 100.0\n    )::numeric,\n    2\n  ) AS attendance_pct\nFROM staff_attendance sa\nJOIN staff s ON sa.staff_no = s.staff_no\nJOIN outlets o ON s.outlet_code = o.outlet_code\nWHERE sa.attendance_date >= DATE '2026-06-01'\n  AND sa.attendance_date < DATE '2026-07-01'\nGROUP BY o.cluster_name\nORDER BY o.cluster_name",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2707,
+      "output_tokens": 251,
+      "latency_s": 4.713,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 20
+    },
+    {
+      "id": "q_05",
+      "split": "sample",
+      "difficulty": "medium",
+      "question_type": "single_table",
+      "question": "Rejection rate by individual-loan product for June applications?",
+      "success": true,
+      "sql": "SELECT\n  loan_product,\n  COUNT(*) AS total_applications,\n  COUNT(*) FILTER (WHERE file_status = 'RJCT') AS rejected_applications,\n  ROUND(\n    (\n      COUNT(*) FILTER (WHERE file_status = 'RJCT')::numeric\n      / NULLIF(COUNT(*), 0)\n      * 100.0\n    ),\n    2\n  ) AS rejection_rate_pct\nFROM individual_loans\nWHERE applied_at >= TIMESTAMP '2026-06-01 00:00:00'\n  AND applied_at < TIMESTAMP '2026-07-01 00:00:00'\nGROUP BY loan_product\nORDER BY loan_product",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2096,
+      "output_tokens": 176,
+      "latency_s": 2.953,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "individual_loans"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 9
+    },
+    {
+      "id": "q_06",
+      "split": "sample",
+      "difficulty": "hard",
+      "question_type": "single_table",
+      "question": "How many group files became ready in July?",
+      "success": true,
+      "sql": "SELECT COUNT(*) AS group_files_ready_july\nFROM group_loans\nWHERE ready_at >= TIMESTAMP '2026-07-01 00:00:00'\n  AND ready_at < TIMESTAMP '2026-08-01 00:00:00'",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1710,
+      "output_tokens": 79,
+      "latency_s": 152.491,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 1
+    },
+    {
+      "id": "q_07",
+      "split": "sample",
+      "difficulty": "hard",
+      "question_type": "cross_loan_type",
+      "question": "Each zone's achievement against target in July?",
+      "success": true,
+      "sql": "WITH zone_targets AS (\n  SELECT\n    o.zone_name,\n    SUM(COALESCE(t.group_target, 0) + COALESCE(t.indiv_target, 0)) AS target_crore\n  FROM outlet_targets t\n  JOIN outlets o ON t.outlet_code = o.outlet_code\n  WHERE t.target_day >= DATE '2026-07-01'\n    AND t.target_day < DATE '2026-08-01'\n  GROUP BY o.zone_name\n),\nzone_group_payout AS (\n  SELECT\n    o.zone_name,\n    SUM(COALESCE(g.paid_amt, 0)) / 10000000.0 AS group_payout_crore\n  FROM group_loans g\n  JOIN outlets o ON g.outlet_code = o.outlet_code\n  WHERE g.stage = 'Payout'\n    AND g.stage_status = 'Settled'\n    AND g.paid_at >= TIMESTAMP '2026-07-01 00:00:00'\n    AND g.paid_at < TIMESTAMP '2026-08-01 00:00:00'\n  GROUP BY o.zone_name\n),\nzone_indiv_payout AS (\n  SELECT\n    o.zone_name,\n    SUM(COALESCE(i.payout_amt, 0)) / 10000000.0 AS indiv_payout_crore\n  FROM individual_loans i\n  JOIN outlets o ON i.outlet_id = o.outlet_code\n  WHERE i.stage = 'PAYOUT'\n    AND i.file_status = 'DONE'\n    AND i.payout_at >= TIMESTAMP '2026-07-01 00:00:00'\n    AND i.payout_at < TIMESTAMP '2026-08-01 00:00:00'\n  GROUP BY o.zone_name\n)\nSELECT\n  zt.zone_name,\n  ROUND((COALESCE(zg.group_payout_crore, 0) + COALESCE(zi.indiv_payout_crore, 0))::numeric, 4) AS total_payout_crore,\n  ROUND(zt.target_crore::numeric, 4) AS target_crore,\n  ROUND(\n    (\n      (COALESCE(zg.group_payout_crore, 0) + COALESCE(zi.indiv_payout_crore, 0))\n      / NULLIF(zt.target_crore, 0)\n      * 100.0\n    )::numeric,\n    2\n  ) AS achievement_pct\nFROM zone_targets zt\nLEFT JOIN zone_group_payout zg ON zt.zone_name = zg.zone_name\nLEFT JOIN zone_indiv_payout zi ON zt.zone_name = zi.zone_name\nORDER BY zt.zone_name",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 4596,
+      "output_tokens": 734,
+      "latency_s": 19284.764,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 5
+    },
+    {
+      "id": "q_08",
+      "split": "sample",
+      "difficulty": "hard",
+      "question_type": "value_entity_link",
+      "question": "Deccan's month-to-date group-loan achievement as of 15 July?",
+      "success": true,
+      "sql": "WITH mtd_target AS (\n  SELECT SUM(COALESCE(t.group_target, 0)) AS target_crore\n  FROM outlet_targets t\n  JOIN outlets o ON t.outlet_code = o.outlet_code\n  WHERE o.zone_name = 'Deccan'\n    AND t.target_day >= DATE '2026-07-01'\n    AND t.target_day <= DATE '2026-07-15'\n),\nmtd_payout AS (\n  SELECT SUM(COALESCE(g.paid_amt, 0)) / 10000000.0 AS payout_crore\n  FROM group_loans g\n  JOIN outlets o ON g.outlet_code = o.outlet_code\n  WHERE o.zone_name = 'Deccan'\n    AND g.stage = 'Payout'\n    AND g.stage_status = 'Settled'\n    AND g.paid_at >= TIMESTAMP '2026-07-01 00:00:00'\n    AND g.paid_at < TIMESTAMP '2026-07-16 00:00:00'\n)\nSELECT\n  ROUND(p.payout_crore::numeric, 4) AS mtd_group_payout_crore,\n  ROUND(t.target_crore::numeric, 4) AS mtd_group_target_crore,\n  ROUND((p.payout_crore / NULLIF(t.target_crore, 0) * 100.0)::numeric, 2) AS achievement_pct\nFROM mtd_payout p\nCROSS JOIN mtd_target t",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 3672,
+      "output_tokens": 401,
+      "latency_s": 16.718,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 1
+    },
+    {
+      "id": "q_09",
+      "split": "sample",
+      "difficulty": "hard",
+      "question_type": "geo_aggregation",
+      "question": "Which outlets had overdue rate above 1.5% at end of July?",
+      "success": true,
+      "sql": "WITH end_of_july AS (\n  SELECT MAX(as_of_date) AS snap_date\n  FROM overdue_daily\n  WHERE as_of_date >= DATE '2026-07-01'\n    AND as_of_date < DATE '2026-08-01'\n)\nSELECT\n  o.outlet_code,\n  o.outlet_name,\n  d.as_of_date,\n  SUM(d.overdue_accounts) AS total_overdue_accounts,\n  SUM(d.opening_current) AS total_opening_current,\n  ROUND(\n    (\n      SUM(d.overdue_accounts)::numeric\n      / NULLIF(SUM(d.opening_current), 0)\n      * 100.0\n    ),\n    2\n  ) AS overdue_rate_pct\nFROM overdue_daily d\nJOIN end_of_july e ON d.as_of_date = e.snap_date\nJOIN outlets o ON d.outlet_code = o.outlet_code\nGROUP BY o.outlet_code, o.outlet_name, d.as_of_date\nHAVING SUM(d.opening_current) > 0\n   AND (SUM(d.overdue_accounts)::numeric / SUM(d.opening_current)) > 0.015\nORDER BY overdue_rate_pct DESC, o.outlet_code",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2414,
+      "output_tokens": 334,
+      "latency_s": 7.877,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 26
+    },
+    {
+      "id": "q_10",
+      "split": "sample",
+      "difficulty": "hard",
+      "question_type": "multi_table_join",
+      "question": "How many IO officers were on roll all of July but had fewer than 10 payouts?",
+      "success": true,
+      "sql": "WITH july_io_staff AS (\n  SELECT s.staff_no\n  FROM staff s\n  WHERE s.position = 'IO'\n    AND s.joined_on <= DATE '2026-07-01'\n    AND (s.exit_date IS NULL OR s.exit_date > DATE '2026-07-31')\n),\njuly_io_payouts AS (\n  SELECT\n    j.staff_no,\n    COUNT(i.app_no) AS payout_count\n  FROM july_io_staff j\n  LEFT JOIN individual_loans i\n    ON i.officer_id = j.staff_no\n   AND i.stage = 'PAYOUT'\n   AND i.file_status = 'DONE'\n   AND i.payout_at >= TIMESTAMP '2026-07-01 00:00:00'\n   AND i.payout_at < TIMESTAMP '2026-08-01 00:00:00'\n  GROUP BY j.staff_no\n  HAVING COUNT(i.app_no) < 10\n)\nSELECT COUNT(*) AS io_officers_under_10_payouts\nFROM july_io_payouts",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 3066,
+      "output_tokens": 301,
+      "latency_s": 4.408,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "individual_loans",
+        "staff"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": true,
+      "row_count": 1
+    }
+  ]
+}
