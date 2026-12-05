@@ -9,7 +9,17 @@ Rules:
 - Use the exact categorical values from the value hints, with the exact casing shown.
 - Use the join conditions given in the context.
 - Never use columns marked IGNORE.
-- Use NULLIF to avoid divide-by-zero. Add a sensible LIMIT for non-aggregate queries.
+- Use NULLIF to avoid divide-by-zero.
+- Do NOT add a LIMIT unless the question asks for a top-N. 'Which ...' questions need the full list.
+- Return only the columns the question asks for, plus an identifying name or code for each row.
+  Do not add extra breakdown, helper or count columns.
+- Answer at the level the question asks. If it is about outlets, zones or clusters, return one row
+  per outlet, zone or cluster. Some tables hold several rows per entity and date (for example
+  overdue_daily has one JLG row and one IND row per outlet per date). Add those rows up first and
+  compute any ratio from the summed numerator and denominator, unless the question names a loan type.
+- Return month columns as DATE_TRUNC('month', ...)::date, not as formatted text.
+- For 'end of <month>' use the latest date that exists in that month (MAX of the date column),
+  because not every calendar date has data.
 - Output only the SQL inside a ```sql code block. No explanation."""
 
 

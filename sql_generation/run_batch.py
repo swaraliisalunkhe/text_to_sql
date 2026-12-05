@@ -238,7 +238,11 @@ def run(args: argparse.Namespace) -> dict:
         print(f'Existing {out_path.name} kept as {backup.name}')
     if args.resume and Path(args.out).exists():
         prev = json.loads(Path(args.out).read_text(encoding="utf-8"))
-        cached = {r["id"]: r for r in prev.get("results", []) if r.get("success")}
+        cached = {
+            r["id"]: r
+            for r in prev.get("results", [])
+            if r.get("success") and r.get("result_matches_reference") is not False
+        }
         print(f"Resuming: keeping {len(cached)} successful result(s) from {args.out}")
     try:
         for i, q in enumerate(questions, 1):
