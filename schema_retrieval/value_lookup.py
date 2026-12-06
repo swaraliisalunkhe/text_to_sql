@@ -15,6 +15,20 @@ except ImportError:
 PACKAGE_DIR = Path(__file__).resolve().parent
 DEFAULT_VALUE_INDEX_PATH = PACKAGE_DIR / "data" / "value_index.json"
 
+# Generic prose words that match stage/status values but usually denote metrics or verbs
+# unless written in exact canonical uppercase/title-case or with explicit status context.
+AMBIGUOUS_PROSE_STATUS_TERMS: frozenset[str] = frozenset(
+    {
+        "active",
+        "done",
+        "exception",
+        "lead",
+        "payout",
+        "ready",
+        "top-up",
+    }
+)
+
 
 def load_value_index(path: Path | None = None) -> dict[str, Any]:
     """Load the generated value index JSON file from disk."""
@@ -54,6 +68,7 @@ def find_value_hints_in_question(
     question: str,
     index: dict[str, Any] | None = None,
     min_term_length: int = 3,
+    filter_ambiguous_prose: bool = False,
 ) -> list[ValueHint]:
     """Find categorical values from value_index.json mentioned in a natural-language question."""
     data = index if index is not None else load_value_index()
@@ -72,7 +87,7 @@ def find_value_hints_in_question(
                 canonical = entry["canonical_value"]
                 if len(canonical) < 2:
                     continue
-                exact_pattern = r"(?<![A-Za-z0-9_])" + re.escape(canonical) + r"(?![A-Za-z0-9_])"
+                exact_pattern = r"(?<![A-Za-z0-9_-])" + re.escape(canonical) + r"(?![A-Za-z0-9_-])"
                 if re.search(exact_pattern, question):
                     dedup_key = (entry["table"], entry["column"], canonical)
                     if dedup_key not in seen:
@@ -88,20 +103,33 @@ def find_value_hints_in_question(
                             )
                         )
             continue
-        pattern = r"(?<![a-z0-9_])" + re.escape(norm_val) + r"(?![a-z0-9_])"
+
+        pattern = r"(?<![a-z0-9_-])" + re.escape(norm_val) + r"(?![a-z0-9_-])"
         if re.search(pattern, lowered_question):
             for entry in value_map[norm_val]:
-                dedup_key = (entry["table"], entry["column"], entry["canonical_value"])
+                canonical = entry["canonical_value"]
+                col = entry["column"]
+                if (
+                    filter_ambiguous_prose
+                    and norm_val in AMBIGUOUS_PROSE_STATUS_TERMS
+                    and col in {"stage", "stage_status", "file_status", "origin_type"}
+                ):
+                    # Require exact canonical match (e.g. 'PAYOUT', 'LEAD', 'Top-Up')
+                    # rather than generic lowercase prose ('payout', 'ready', 'active').
+                    exact_pat = r"(?<![A-Za-z0-9_-])" + re.escape(canonical) + r"(?![A-Za-z0-9_-])"
+                    if not re.search(exact_pat, question):
+                        continue
+                dedup_key = (entry["table"], col, canonical)
                 if dedup_key in seen:
                     continue
                 seen.add(dedup_key)
                 hints.append(
                     ValueHint(
                         query_term=norm_val,
-                        matched_value=entry["canonical_value"],
+                        matched_value=canonical,
                         table=entry["table"],
-                        column=entry["column"],
-                        canonical_value=entry["canonical_value"],
+                        column=col,
+                        canonical_value=canonical,
                         case_note=entry.get("case_note", ""),
                     )
                 )

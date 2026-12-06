@@ -48,6 +48,8 @@ class RuleSpec(BaseModel):
     trigger_keywords: list[str] = Field(min_length=1)
     related_tables: list[str] = Field(min_length=1)
     formula_template: str | None = None
+    always_relevant_tables: list[str] = Field(default_factory=list)
+    weight: float = Field(default=1.0, ge=0.0)
 
 
 class ValueHint(BaseModel):
@@ -91,6 +93,7 @@ class RetrievalDebug(BaseModel):
     fallback_reason: str | None = None
     column_prune_enabled: bool = False
     normalized_question: str = ""
+    low_weight_rules_dropped: int = 0
 
 
 class RetrievalContext(BaseModel):

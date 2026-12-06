@@ -23,6 +23,8 @@ DEFAULT_EVAL_PATH = PACKAGE_DIR / "data" / "eval_questions.json"
 DEFAULT_RESULTS_JSON = PACKAGE_DIR / "eval" / "results.json"
 DEFAULT_RESULTS_MD = PACKAGE_DIR / "eval" / "results.md"
 
+SPLIT_ORDER: tuple[str, ...] = ("sample", "dev", "tuned", "held_out", "held_out_2")
+
 FAILURE_CATEGORIES: tuple[str, ...] = (
     "missing synonym",
     "ambiguous term",
@@ -31,6 +33,65 @@ FAILURE_CATEGORIES: tuple[str, ...] = (
     "wrong intent flag",
     "other",
 )
+
+# Recorded Day 2 ("before") snapshot across the original 46 questions before Day 3 refinements.
+DAY2_BEFORE_SNAPSHOT: dict[str, dict[str, Any]] = {
+    "sample": {
+        "count": 10,
+        "table_recall": 1.0,
+        "table_precision": 1.0,
+        "exact_set_match": 1.0,
+        "rule_recall": 1.0,
+        "rule_precision": 0.6162,
+        "value_hint_hit_rate": 1.0,
+        "value_hint_precision": 0.2,
+        "avg_approx_tokens": 3823.9,
+    },
+    "dev": {
+        "count": 18,
+        "table_recall": 1.0,
+        "table_precision": 0.9206,
+        "exact_set_match": 0.8333,
+        "rule_recall": 1.0,
+        "rule_precision": 0.5398,
+        "value_hint_hit_rate": 1.0,
+        "value_hint_precision": 0.4167,
+        "avg_approx_tokens": 3508.0,
+    },
+    "tuned": {
+        "count": 2,
+        "table_recall": 0.8333,
+        "table_precision": 0.75,
+        "exact_set_match": 0.0,
+        "rule_recall": 0.625,
+        "rule_precision": 0.6667,
+        "value_hint_hit_rate": None,
+        "value_hint_precision": None,
+        "avg_approx_tokens": 3384.8,
+    },
+    "held_out": {
+        "count": 16,
+        "table_recall": 1.0,
+        "table_precision": 0.9323,
+        "exact_set_match": 0.8125,
+        "rule_recall": 1.0,
+        "rule_precision": 0.628,
+        "value_hint_hit_rate": 1.0,
+        "value_hint_precision": 0.4697,
+        "avg_approx_tokens": 3983.2,
+    },
+    "all_original_46": {
+        "count": 46,
+        "table_recall": 0.9928,
+        "table_precision": 0.9345,
+        "exact_set_match": 0.8261,
+        "rule_recall": 0.9837,
+        "rule_precision": 0.5926,
+        "value_hint_hit_rate": 1.0,
+        "value_hint_precision": 0.3974,
+        "avg_approx_tokens": 3736.6,
+    },
+}
 
 ABLATIONS: tuple[tuple[str, SelectorConfig], ...] = (
     ("baseline_all", SelectorConfig(use_baseline=True)),
@@ -65,8 +126,8 @@ ABLATIONS: tuple[tuple[str, SelectorConfig], ...] = (
         "keyword_value_join_plus_rules_intent",
         SelectorConfig(use_confidence_fallback=False),
     ),
-    ("full_day2_column_prune_off", SelectorConfig(column_prune=False)),
-    ("full_day2_column_prune_on", SelectorConfig(column_prune=True)),
+    ("full_day3_column_prune_off", SelectorConfig(column_prune=False)),
+    ("full_day3_column_prune_on", SelectorConfig(column_prune=True)),
 )
 
 
@@ -130,19 +191,29 @@ def _evaluate_single(
     pred_rules = {r["id"] for r in result["rules"]}
     gold_rules = set(item["gold_rules"])
     rule_recall = len(pred_rules & gold_rules) / len(gold_rules) if gold_rules else 1.0
+    rule_precision = (
+        len(pred_rules & gold_rules) / len(pred_rules)
+        if pred_rules
+        else (1.0 if not gold_rules else 0.0)
+    )
 
     expected_entities = item.get("expected_value_entities", [])
+    expected_pairs = {
+        (ent["table"], ent["column"], ent["canonical_value"]) for ent in expected_entities
+    }
+    found_pairs = {
+        (vh["table"], vh["column"], vh["canonical_value"]) for vh in result["value_hints"]
+    }
+
     value_hit: float | None = None
-    if expected_entities:
-        found_pairs = {
-            (vh["table"], vh["column"], vh["canonical_value"]) for vh in result["value_hints"]
-        }
-        hits = sum(
-            1
-            for ent in expected_entities
-            if (ent["table"], ent["column"], ent["canonical_value"]) in found_pairs
-        )
-        value_hit = hits / len(expected_entities)
+    if expected_pairs:
+        value_hit = len(expected_pairs & found_pairs) / len(expected_pairs)
+
+    value_precision: float | None = None
+    if found_pairs:
+        value_precision = len(expected_pairs & found_pairs) / len(found_pairs)
+    elif expected_pairs:
+        value_precision = 0.0
 
     missed_tables = sorted(gold_tables - pred_tables)
     missed_rules = sorted(gold_rules - pred_rules)
@@ -166,12 +237,17 @@ def _evaluate_single(
         "gold_rules": sorted(gold_rules),
         "pred_rules": sorted(pred_rules),
         "missed_rules": missed_rules,
+        "extra_rules": sorted(pred_rules - gold_rules),
         "table_recall": round(table_recall, 4),
         "table_precision": round(table_precision, 4),
         "exact_set_match": exact_match,
         "rule_recall": round(rule_recall, 4),
+        "rule_precision": round(rule_precision, 4),
         "value_hint_hit": value_hit,
+        "value_hint_precision": value_precision,
         "tables_returned": len(pred_tables),
+        "rules_returned": len(pred_rules),
+        "value_hints_returned": len(found_pairs),
         "approx_tokens": round(_approx_tokens(result), 2),
         "mode": result["debug"]["mode"],
         "confidence": result["confidence"],
@@ -187,7 +263,10 @@ def _aggregate_metrics(
     n = len(records)
     if n == 0:
         return {"count": 0}
-    value_records = [r["value_hint_hit"] for r in records if r["value_hint_hit"] is not None]
+    value_hits = [r["value_hint_hit"] for r in records if r["value_hint_hit"] is not None]
+    value_precs = [
+        r["value_hint_precision"] for r in records if r["value_hint_precision"] is not None
+    ]
     avg_tokens = sum(r["approx_tokens"] for r in records) / n
     reduction_pct = (
         (1.0 - (avg_tokens / baseline_avg_tokens)) * 100.0 if baseline_avg_tokens > 0 else 0.0
@@ -199,10 +278,15 @@ def _aggregate_metrics(
         "table_precision": round(sum(r["table_precision"] for r in records) / n, 4),
         "exact_set_match": round(sum(r["exact_set_match"] for r in records) / n, 4),
         "rule_recall": round(sum(r["rule_recall"] for r in records) / n, 4),
+        "rule_precision": round(sum(r["rule_precision"] for r in records) / n, 4),
         "value_hint_hit_rate": (
-            round(sum(value_records) / len(value_records), 4) if value_records else None
+            round(sum(value_hits) / len(value_hits), 4) if value_hits else None
+        ),
+        "value_hint_precision": (
+            round(sum(value_precs) / len(value_precs), 4) if value_precs else None
         ),
         "avg_tables_returned": round(sum(r["tables_returned"] for r in records) / n, 4),
+        "avg_rules_returned": round(sum(r["rules_returned"] for r in records) / n, 4),
         "avg_approx_tokens": round(avg_tokens, 2),
         "context_reduction_pct": round(reduction_pct, 2),
     }
@@ -214,7 +298,7 @@ def run_evaluation(
     results_md_path: Path = DEFAULT_RESULTS_MD,
     data_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Run baseline, full Day 2 retriever, and ablations across all splits and emit reports."""
+    """Run baseline, full Day 3 retriever, and ablations across all splits and emit reports."""
     resolved_data_dir = data_dir or (PACKAGE_DIR / "data")
     eval_payload = json.loads(eval_path.read_text(encoding="utf-8"))
     questions: list[dict[str, Any]] = eval_payload["questions"]
@@ -230,7 +314,7 @@ def run_evaluation(
         baseline_records
     )
     baseline_tokens_by_split: dict[str, float] = {}
-    for split_name in ("sample", "dev", "held_out"):
+    for split_name in SPLIT_ORDER:
         split_recs = [r for r in baseline_records if r["split"] == split_name]
         baseline_tokens_by_split[split_name] = (
             sum(r["approx_tokens"] for r in split_recs) / len(split_recs)
@@ -238,9 +322,9 @@ def run_evaluation(
             else baseline_avg_tokens_all
         )
 
-    final_records = ablation_records["full_day2_column_prune_off"]
+    final_records = ablation_records["full_day3_column_prune_off"]
 
-    split_summary = {
+    split_summary: dict[str, Any] = {
         split_name: {
             "baseline": _aggregate_metrics(
                 [r for r in baseline_records if r["split"] == split_name],
@@ -251,7 +335,16 @@ def run_evaluation(
                 baseline_tokens_by_split[split_name],
             ),
         }
-        for split_name in ("sample", "dev", "held_out")
+        for split_name in SPLIT_ORDER
+    }
+
+    orig_46_ids = {f"q_{i:02d}" for i in range(1, 47)}
+    base_46 = [r for r in baseline_records if r["id"] in orig_46_ids]
+    final_46 = [r for r in final_records if r["id"] in orig_46_ids]
+    base_tok_46 = sum(r["approx_tokens"] for r in base_46) / len(base_46)
+    split_summary["all_original_46"] = {
+        "baseline": _aggregate_metrics(base_46, base_tok_46),
+        "final": _aggregate_metrics(final_46, base_tok_46),
     }
     split_summary["all"] = {
         "baseline": _aggregate_metrics(baseline_records, baseline_avg_tokens_all),
@@ -275,10 +368,18 @@ def run_evaluation(
                 [r for r in recs if r["split"] == "held_out"],
                 baseline_tokens_by_split["held_out"],
             ),
+            "held_out_2": _aggregate_metrics(
+                [r for r in recs if r["split"] == "held_out_2"],
+                baseline_tokens_by_split["held_out_2"],
+            ),
             "sample_plus_dev": _aggregate_metrics(
-                [r for r in recs if r["split"] in {"sample", "dev"}],
-                sum(r["approx_tokens"] for r in baseline_records if r["split"] in {"sample", "dev"})
-                / sum(1 for r in baseline_records if r["split"] in {"sample", "dev"}),
+                [r for r in recs if r["split"] in {"sample", "dev", "tuned"}],
+                sum(
+                    r["approx_tokens"]
+                    for r in baseline_records
+                    if r["split"] in {"sample", "dev", "tuned"}
+                )
+                / sum(1 for r in baseline_records if r["split"] in {"sample", "dev", "tuned"}),
             ),
         }
 
@@ -308,10 +409,9 @@ def run_evaluation(
         ),
         "question_counts": {
             "total": len(questions),
-            "sample": sum(1 for q in questions if q["split"] == "sample"),
-            "dev": sum(1 for q in questions if q["split"] == "dev"),
-            "held_out": sum(1 for q in questions if q["split"] == "held_out"),
+            **{sp: sum(1 for q in questions if q["split"] == sp) for sp in SPLIT_ORDER},
         },
+        "before_day2": DAY2_BEFORE_SNAPSHOT,
         "splits": split_summary,
         "by_question_type": by_type_summary,
         "ablations": ablation_summary,
@@ -336,7 +436,7 @@ def run_evaluation(
 
 
 def _fmt_pct(val: float | None) -> str:
-    """Format a 0..1 ratio or percentage cleanly."""
+    """Format a 0..1 ratio cleanly as percentage."""
     if val is None:
         return "N/A"
     return f"{val * 100:.1f}%"
@@ -346,7 +446,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
     """Render deterministic Markdown evaluation report."""
     counts = report["question_counts"]
     lines = [
-        "# Schema Retrieval Day 2 Evaluation Results",
+        "# Schema Retrieval Evaluation Results",
         "",
         f"> **Caveat**: {report['optimism_caveat']}",
         f"> **Token note**: {report['token_approximation_note']}",
@@ -354,69 +454,104 @@ def _render_markdown(report: dict[str, Any]) -> str:
         (
             f"Evaluated **{counts['total']}** questions: "
             f"`sample` ({counts['sample']}), `dev` ({counts['dev']}), "
-            f"`held_out` ({counts['held_out']})."
+            f"`tuned` ({counts['tuned']}), `held_out` ({counts['held_out']}), "
+            f"`held_out_2` ({counts['held_out_2']})."
         ),
         "",
-        "## Split Summary: Baseline vs Day 2 Final (`column_prune=False`)",
+        "## Before (Day 2) vs After (Day 3 Precision + Recall Improvements)",
         "",
-        "| Split | Config | Count | Table Recall | Table Precision | Exact Set | "
-        "Rule Recall | Value Hit Rate | Avg Tables | Approx Tokens (`chars/4`) | Reduction |",
+        "| Split | Stage | Count | Table Recall | Table Prec | Exact Set | "
+        "Rule Recall | Rule Prec | Value Hit | Value Prec | Approx Tokens (`chars/4`) |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for split_name in ("sample", "dev", "held_out", "all"):
+    for sp in ("sample", "dev", "tuned", "held_out", "all_original_46"):
+        b = report["before_day2"][sp]
+        a = report["splits"][sp]["final"]
+        lines.append(
+            f"| `{sp}` | `before` | {b['count']} | {_fmt_pct(b['table_recall'])} | "
+            f"{_fmt_pct(b['table_precision'])} | {_fmt_pct(b['exact_set_match'])} | "
+            f"{_fmt_pct(b['rule_recall'])} | {_fmt_pct(b['rule_precision'])} | "
+            f"{_fmt_pct(b['value_hint_hit_rate'])} | {_fmt_pct(b['value_hint_precision'])} | "
+            f"{b['avg_approx_tokens']:.0f} |"
+        )
+        lines.append(
+            f"| `{sp}` | `after` | {a['count']} | {_fmt_pct(a['table_recall'])} | "
+            f"{_fmt_pct(a['table_precision'])} | {_fmt_pct(a['exact_set_match'])} | "
+            f"{_fmt_pct(a['rule_recall'])} | {_fmt_pct(a['rule_precision'])} | "
+            f"{_fmt_pct(a['value_hint_hit_rate'])} | {_fmt_pct(a['value_hint_precision'])} | "
+            f"{a['avg_approx_tokens']:.0f} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Split Summary: Baseline vs Final (`column_prune=False`)",
+            "",
+            "| Split | Config | Count | Table Recall | Table Prec | Exact Set | "
+            "Rule Recall | Rule Prec | Value Hit | Value Prec | Avg Tables | "
+            "Approx Tokens (`chars/4`) | Reduction |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | "
+            "---: | ---: | ---: | ---: |",
+        ]
+    )
+    for split_name in (*SPLIT_ORDER, "all"):
         for mode_name in ("baseline", "final"):
             m = report["splits"][split_name][mode_name]
             lines.append(
                 f"| `{split_name}` | `{mode_name}` | {m['count']} | "
                 f"{_fmt_pct(m['table_recall'])} | {_fmt_pct(m['table_precision'])} | "
                 f"{_fmt_pct(m['exact_set_match'])} | {_fmt_pct(m['rule_recall'])} | "
-                f"{_fmt_pct(m['value_hint_hit_rate'])} | {m['avg_tables_returned']:.2f} | "
+                f"{_fmt_pct(m['rule_precision'])} | {_fmt_pct(m['value_hint_hit_rate'])} | "
+                f"{_fmt_pct(m['value_hint_precision'])} | {m['avg_tables_returned']:.2f} | "
                 f"{m['avg_approx_tokens']:.0f} | {m['context_reduction_pct']:.1f}% |"
             )
 
     lines.extend(
         [
             "",
-            "## Metrics by Question Type (Day 2 Final)",
+            "## Metrics by Question Type (Final)",
             "",
-            "| Question Type | Count | Table Recall | Table Precision | Exact Set | "
-            "Rule Recall | Avg Tables | Approx Tokens (`chars/4`) | Reduction |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| Question Type | Count | Table Recall | Table Prec | Exact Set | "
+            "Rule Recall | Rule Prec | Avg Tables | Approx Tokens (`chars/4`) | Reduction |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for qtype, m in sorted(report["by_question_type"].items()):
         lines.append(
             f"| `{qtype}` | {m['count']} | {_fmt_pct(m['table_recall'])} | "
             f"{_fmt_pct(m['table_precision'])} | {_fmt_pct(m['exact_set_match'])} | "
-            f"{_fmt_pct(m['rule_recall'])} | {m['avg_tables_returned']:.2f} | "
-            f"{m['avg_approx_tokens']:.0f} | {m['context_reduction_pct']:.1f}% |"
+            f"{_fmt_pct(m['rule_recall'])} | {_fmt_pct(m['rule_precision'])} | "
+            f"{m['avg_tables_returned']:.2f} | {m['avg_approx_tokens']:.0f} | "
+            f"{m['context_reduction_pct']:.1f}% |"
         )
 
     lines.extend(
         [
             "",
-            "## Ablations (All Questions & Held-Out)",
+            "## Ablations (All, Held-Out, and Held-Out 2)",
             "",
-            "| Ablation | All Table Recall | All Precision | All Rule Recall | "
-            "Held-Out Table Recall | Held-Out Rule Recall | Avg Tables | "
+            "| Ablation | All Table Recall | All Table Prec | All Rule Recall | All Rule Prec | "
+            "Held-Out Recall | Held-Out 2 Recall | Avg Tables | "
             "Approx Tokens (`chars/4`) | Reduction |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for name, _ in ABLATIONS:
         a = report["ablations"][name]["all"]
-        h = report["ablations"][name]["held_out"]
+        h1 = report["ablations"][name]["held_out"]
+        h2 = report["ablations"][name]["held_out_2"]
         lines.append(
             f"| `{name}` | {_fmt_pct(a['table_recall'])} | {_fmt_pct(a['table_precision'])} | "
-            f"{_fmt_pct(a['rule_recall'])} | {_fmt_pct(h['table_recall'])} | "
-            f"{_fmt_pct(h['rule_recall'])} | {a['avg_tables_returned']:.2f} | "
-            f"{a['avg_approx_tokens']:.0f} | {a['context_reduction_pct']:.1f}% |"
+            f"{_fmt_pct(a['rule_recall'])} | {_fmt_pct(a['rule_precision'])} | "
+            f"{_fmt_pct(h1['table_recall'])} | {_fmt_pct(h2['table_recall'])} | "
+            f"{a['avg_tables_returned']:.2f} | {a['avg_approx_tokens']:.0f} | "
+            f"{a['context_reduction_pct']:.1f}% |"
         )
 
     lines.extend(
         [
             "",
-            "## Failure Breakdown by Cause (Day 2 Final)",
+            "## Failure Breakdown by Cause (Final)",
             "",
             "| Cause Category | Count |",
             "| --- | ---: |",
@@ -443,7 +578,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
                 f"{mt} | {mr} | {fail['question']} |"
             )
     else:
-        lines.extend(["", "No missed tables or rules in Day 2 Final across the evaluation set."])
+        lines.extend(["", "No missed tables or rules in Final across the evaluation set."])
 
     lines.append("")
     return "\n".join(lines)

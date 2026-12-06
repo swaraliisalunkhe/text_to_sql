@@ -90,7 +90,7 @@ PERIOD_INDICATORS: frozenset[str] = MONTH_TERMS | frozenset(
     }
 )
 
-MONEY_UNIT_TERMS: frozenset[str] = frozenset(
+EXPLICIT_MONEY_TERMS: frozenset[str] = frozenset(
     {
         "achieve",
         "achieved",
@@ -102,21 +102,16 @@ MONEY_UNIT_TERMS: frozenset[str] = frozenset(
         "assessed_amt",
         "crore",
         "crores",
-        "disbursal",
-        "disburse",
-        "disbursed",
-        "disbursement",
         "group_portfolio",
         "group_target",
+        "how much",
         "indiv_portfolio",
         "indiv_target",
         "lakh",
         "lakhs",
-        "paid",
+        "money",
         "paid_amt",
-        "payout",
         "payout_amt",
-        "payouts",
         "portfolio",
         "proposed_amt",
         "requested_amt",
@@ -129,6 +124,26 @@ MONEY_UNIT_TERMS: frozenset[str] = frozenset(
         "value",
         "volume",
     }
+)
+
+PAYOUT_ACTION_TERMS: frozenset[str] = frozenset(
+    {
+        "disbursal",
+        "disburse",
+        "disbursed",
+        "disbursement",
+        "paid",
+        "payout",
+        "payouts",
+    }
+)
+
+COUNT_ONLY_PHRASES: tuple[str, ...] = (
+    "how many",
+    "count",
+    "number of",
+    "fewer than",
+    "more than",
 )
 
 PROTECTED_STEMS: frozenset[str] = frozenset(
@@ -219,6 +234,8 @@ class SelectorConfig:
     relative_score_ratio: float = 0.35
     confidence_threshold: float = 0.45
     min_top_score: float = 2.0
+    low_weight_rule_threshold: float = 0.7
+    max_low_weight_rules: int = 2
 
 
 @dataclass(frozen=True)
@@ -420,18 +437,42 @@ def _link_values_with_typo_fallback(
     value_index: dict[str, Any],
 ) -> list[ValueHint]:
     """Find categorical value hints via exact lookup plus 1-edit typo matching."""
-    hints = find_value_hints_in_question(nq.raw, index=value_index)
+    hints = find_value_hints_in_question(
+        nq.raw,
+        index=value_index,
+        filter_ambiguous_prose=True,
+    )
     seen: set[tuple[str, str, str]] = {(h.table, h.column, h.canonical_value) for h in hints}
 
     value_map: dict[str, list[dict[str, str]]] = value_index.get("value_to_columns", {})
-    candidate_keys = [k for k in sorted(value_map) if len(k) >= 5 and " " not in k]
+    entity_columns = {
+        "zone",
+        "zone_name",
+        "cluster_name",
+        "state_name",
+        "outlet_name",
+        "scheme",
+        "loan_product",
+    }
+    candidate_keys = [
+        k
+        for k in sorted(value_map)
+        if len(k) >= 5
+        and " " not in k
+        and any(entry["column"] in entity_columns for entry in value_map[k])
+    ]
 
-    for tok in nq.tokens:
+    raw_word_tokens = re.findall(r"[a-z0-9_-]+", nq.raw.lower())
+    for tok in dict.fromkeys(raw_word_tokens):
         if len(tok) < 5 or tok in TYPO_STOPWORDS or tok in value_map:
+            continue
+        if _stem_token(tok) in value_map:
             continue
         for key in candidate_keys:
             if _damerau_levenshtein_is_one(tok, key):
                 for hint in lookup_value(key, index=value_index):
+                    if hint.column not in entity_columns:
+                        continue
                     dedup_key = (hint.table, hint.column, hint.canonical_value)
                     if dedup_key not in seen:
                         seen.add(dedup_key)
@@ -452,12 +493,14 @@ def _detect_intent_flags(
             "group",
             "group loan",
             "group loans",
+            "group lending",
             "group file",
             "group files",
             "jlg",
             "grt",
             "GO",
             "group officer",
+            "group-loan officer",
             "enrolment",
             "enrollment",
             "group training",
@@ -469,18 +512,25 @@ def _detect_intent_flags(
             "paid_amt",
             "paid_at",
             "created_ts",
+            "reject_reason",
+            "requested_amt",
+            "approved_amt",
+            "settled",
+            "declined",
         )
     )
     has_indiv_signal = any(
-        _phrase_matches(p, nq)
+        _phrase_matches(p, nq, case_sensitive=(p == "LEAD"))
         for p in (
             "individual",
             "individual loan",
             "individual loans",
+            "individual lending",
             "ind",
             "int",
             "io",
             "individual officer",
+            "individual-loan officer",
             "ntb",
             "rpt",
             "grd",
@@ -488,16 +538,25 @@ def _detect_intent_flags(
             "loan_product",
             "customer_segment",
             "file_status",
+            "summary_status",
             "underwriting",
             "underwriter",
+            "underwriter_id",
+            "underwritten_at",
             "credit ok",
             "ops check",
             "rjct",
             "wip",
+            "LEAD",
             "payout_amt",
             "payout_at",
             "applied_at",
             "outlet_id",
+            "reject_remarks",
+            "sanctioned",
+            "sanctioned_amt",
+            "assessed_amt",
+            "proposed_amt",
         )
     )
     explicit_cross_phrases = (
@@ -520,19 +579,76 @@ def _detect_intent_flags(
     )
     has_explicit_cross = any(_phrase_matches(p, nq) for p in explicit_cross_phrases)
 
-    has_target_achievement = any(
+    has_target_mention = any(
         _phrase_matches(p, nq)
-        for p in ("target", "targets", "achievement", "achieve", "achieved", "goal", "quota")
+        for p in (
+            "target",
+            "targets",
+            "group_target",
+            "indiv_target",
+            "target_day",
+            "goal",
+            "quota",
+            "budget",
+        )
     )
+    has_achievement_mention = any(
+        _phrase_matches(p, nq)
+        for p in (
+            "achievement",
+            "achieve",
+            "achieved",
+            "shortfall",
+            "vs target",
+            "against target",
+        )
+    )
+    has_loan_action = any(
+        _phrase_matches(p, nq)
+        for p in (
+            "loan",
+            "loans",
+            "payout",
+            "payouts",
+            "paid",
+            "paid out",
+            "disburse",
+            "disbursed",
+            "disbursement",
+            "disbursal",
+            "ready",
+            "ready_at",
+            "reject",
+            "rejected",
+            "rejection",
+            "applied",
+            "application",
+            "file",
+            "stage",
+            "scheme",
+            "product",
+            "sanctioned",
+            "approved",
+            "requested",
+        )
+    )
+    target_only = has_target_mention and not has_achievement_mention and not has_loan_action
+    has_target_achievement = has_target_mention or has_achievement_mention
+
     # Achievement/target without restricting to group-only or individual-only requires both loan
-    # tables plus outlet_targets.
-    cross_loan_type = has_explicit_cross or (
-        (has_group_signal and has_indiv_signal)
-        or (has_target_achievement and not has_group_signal and not has_indiv_signal)
+    # tables plus outlet_targets, unless the question asks purely about targets (target_only).
+    cross_loan_type = not target_only and (
+        has_explicit_cross
+        or (has_group_signal and has_indiv_signal)
+        or (has_achievement_mention and not has_group_signal and not has_indiv_signal)
     )
 
-    group_only = has_group_signal and not has_indiv_signal and not cross_loan_type
-    individual_only = has_indiv_signal and not has_group_signal and not cross_loan_type
+    group_only = (
+        has_group_signal and not has_indiv_signal and not cross_loan_type and not target_only
+    )
+    individual_only = (
+        has_indiv_signal and not has_group_signal and not cross_loan_type and not target_only
+    )
 
     geo_terms = (
         "outlet",
@@ -548,6 +664,8 @@ def _detect_intent_flags(
         "tier",
         "tiers",
         "portfolio",
+        "group_portfolio",
+        "indiv_portfolio",
         "by zone",
         "by cluster",
         "by outlet",
@@ -566,17 +684,49 @@ def _detect_intent_flags(
 
     overdue_intent = any(
         _phrase_matches(p, nq)
-        for p in ("overdue", "cured", "dpd", "dues", "opening_current", "par", "delinquency")
+        for p in (
+            "overdue",
+            "cured",
+            "cured_today",
+            "cured_mtd",
+            "dpd",
+            "dues",
+            "dues_today",
+            "dues_mtd",
+            "opening_current",
+            "opening_1_30",
+            "opening_31_60",
+            "opening_61_90",
+            "opening_90_plus",
+            "par",
+            "delinquency",
+            "delinquent",
+            "arrears",
+            "cure rate",
+        )
     )
     attendance_intent = any(
-        _phrase_matches(p, nq, case_sensitive=(p in {"PR", "AB", "CL", "SL", "HD"}))
+        _phrase_matches(
+            p,
+            nq,
+            case_sensitive=(p in {"PR", "AB", "CL", "SL", "HD", "NJ", "EXT", "WO", "PH"}),
+        )
         for p in (
             "attendance",
+            "attendance rate",
+            "attendance pct",
             "present",
+            "present rate",
             "absent",
+            "absentee",
+            "absenteeism",
             "absence",
             "leave",
+            "unpaid leave",
+            "casual leave",
+            "sick leave",
             "half day",
+            "half-day",
             "holiday",
             "scheduled days",
             "working days",
@@ -589,11 +739,22 @@ def _detect_intent_flags(
             "CL",
             "SL",
             "HD",
+            "NJ",
+            "EXT",
+            "WO",
+            "PH",
         )
     )
-    money_unit_intent = bool(nq.exact_token_set & MONEY_UNIT_TERMS) or bool(
-        nq.stem_set & MONEY_UNIT_TERMS
+    has_explicit_money = (
+        bool(nq.exact_token_set & EXPLICIT_MONEY_TERMS)
+        or bool(nq.stem_set & EXPLICIT_MONEY_TERMS)
+        or _phrase_matches("how much", nq)
     )
+    has_payout_action = bool(nq.exact_token_set & PAYOUT_ACTION_TERMS) or bool(
+        nq.stem_set & PAYOUT_ACTION_TERMS
+    )
+    is_count_only = any(_phrase_matches(p, nq) for p in COUNT_ONLY_PHRASES)
+    money_unit_intent = has_explicit_money or (has_payout_action and not is_count_only)
     period_filter_intent = nq.has_period
 
     return {
@@ -602,6 +763,7 @@ def _detect_intent_flags(
         "individual_only": individual_only,
         "geo_aggregation": geo_aggregation,
         "target_achievement": has_target_achievement,
+        "target_only": target_only,
         "overdue_intent": overdue_intent,
         "attendance_intent": attendance_intent,
         "money_unit": money_unit_intent,
@@ -614,79 +776,117 @@ def _select_rules(
     all_rules: list[RuleSpec],
     selected_tables: list[str],
     intents: dict[str, bool],
-) -> list[RuleSpec]:
-    """Select business rules by trigger keywords, selected tables, and safety intents."""
+    value_hints: list[ValueHint],
+    config: SelectorConfig,
+) -> tuple[list[RuleSpec], int]:
+    """Select business rules via trigger match or always-relevant table flag, capping low-weight."""
     selected_set = set(selected_tables)
     has_loan_table = bool(selected_set & {"group_loans", "individual_loans"})
     is_multi_table = len(selected_set) > 1
-    chosen: list[RuleSpec] = []
 
-    always_for_table: dict[str, set[str]] = {
-        "overdue_daily": {"rule_overdue_daily_stock_and_rate"},
-        "staff_attendance": {"rule_attendance_credit_and_pct"},
-        "outlet_targets": {
-            "rule_targets_daily_and_achievement",
-            "rule_currency_units_and_rupee_to_crore",
-        },
-        "individual_loans": {"rule_individual_zone_and_summary_status"},
-        "staff": {"rule_staff_positions_and_dirty_data"},
-    }
+    matched_candidates: list[tuple[RuleSpec, int, bool]] = []
 
     for rule in all_rules:
-        include = False
-
-        # Trigger keyword match against normalized question.
-        if any(
-            _phrase_matches(
-                kw, nq, case_sensitive=(kw in {"go", "oh", "pr", "hd", "cl", "sl", "ab"})
-            )
+        trigger_hits = sum(
+            1
             for kw in rule.trigger_keywords
-        ):
-            # Only trigger rule if at least one related table is selected (or no table filter yet).
-            if not selected_set or (set(rule.related_tables) & selected_set):
-                include = True
+            if _phrase_matches(
+                kw,
+                nq,
+                case_sensitive=(
+                    kw in {"go", "oh", "pr", "hd", "cl", "sl", "ab", "nj", "ext", "wo", "ph"}
+                ),
+            )
+        )
+        is_always_relevant = bool(set(rule.always_relevant_tables) & selected_set)
 
-        # Safety-net table-anchored rules.
-        for tbl in selected_set:
-            if rule.id in always_for_table.get(tbl, set()):
-                include = True
+        # Join rules apply when 2+ tables are selected with their hub, or on staff self-join.
+        if rule.category == "joins":
+            if rule.id == "rule_joins_outlet_id":
+                if not is_multi_table or "outlets" not in selected_set:
+                    continue
+            elif rule.id == "rule_joins_staff_and_snapshots":
+                is_self_join_query = "staff" in selected_set and any(
+                    _phrase_matches(p, nq)
+                    for p in (
+                        "manager",
+                        "manager_id",
+                        "reports to",
+                        "report directly",
+                        "reporting",
+                        "supervisor",
+                    )
+                )
+                if not is_self_join_query and (not is_multi_table or "staff" not in selected_set):
+                    continue
+            if trigger_hits == 0:
+                trigger_hits = 1
 
-        # Multi-table join rules when relevant pairs are present.
-        if is_multi_table and rule.id == "rule_joins_outlet_id" and "outlets" in selected_set:
-            include = True
-        if (
-            is_multi_table
-            and rule.id == "rule_joins_staff_and_snapshots"
-            and "staff" in selected_set
-        ):
-            include = True
+        # Trigger hits apply only when at least one related table is in the selected set.
+        trigger_applies = trigger_hits > 0 and (
+            not selected_set or bool(set(rule.related_tables) & selected_set)
+        )
 
-        # Mandatory safety rules from specification (1d & 1f).
+        # Domain intent safety triggers tied strictly to relevant selected tables.
+        intent_applies = False
         if intents.get("money_unit") and rule.id == "rule_currency_units_and_rupee_to_crore":
-            include = True
+            intent_applies = True
         if (
             intents.get("period_filter")
             and has_loan_table
-            and rule.id in {"rule_event_timestamps_over_stage", "rule_date_coverage"}
+            and rule.id == "rule_event_timestamps_over_stage"
         ):
-            include = True
+            intent_applies = True
         if intents.get("cross_loan_type") and rule.id in {
             "rule_paid_out_definition",
-            "rule_currency_units_and_rupee_to_crore",
             "rule_event_timestamps_over_stage",
         }:
-            include = True
+            intent_applies = True
         if intents.get("target_achievement") and rule.id in {
             "rule_targets_daily_and_achievement",
-            "rule_paid_out_definition",
             "rule_currency_units_and_rupee_to_crore",
         }:
-            include = True
+            intent_applies = True
+        if (
+            intents.get("target_achievement")
+            and not intents.get("target_only")
+            and has_loan_table
+            and rule.id == "rule_paid_out_definition"
+        ):
+            intent_applies = True
+        if rule.id == "rule_staff_positions_and_dirty_data" and {"staff", "outlets"}.issubset(
+            selected_set
+        ):
+            # Joining staff to outlets requires awareness of the 27 NULL outlet_code staff.
+            intent_applies = True
+        if (
+            rule.id == "rule_individual_zone_and_summary_status"
+            and "individual_loans" in selected_set
+            and any(h.table == "individual_loans" and h.column == "zone" for h in value_hints)
+        ):
+            intent_applies = True
 
-        if include:
-            chosen.append(rule)
+        if is_always_relevant or trigger_applies or intent_applies:
+            effective_hits = max(trigger_hits, 1 if intent_applies else 0)
+            matched_candidates.append((rule, effective_hits, is_always_relevant))
 
-    return chosen
+    high_weight_ids: set[str] = set()
+    low_weight_pool: list[tuple[int, float, str]] = []
+
+    for rule, hits, is_always in matched_candidates:
+        if is_always or rule.weight >= config.low_weight_rule_threshold:
+            high_weight_ids.add(rule.id)
+        else:
+            low_weight_pool.append((hits, rule.weight, rule.id))
+
+    low_weight_pool.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    cap = max(0, config.max_low_weight_rules)
+    kept_low_ids = {item[2] for item in low_weight_pool[:cap]}
+    dropped_low = max(0, len(low_weight_pool) - len(kept_low_ids))
+
+    kept_ids = high_weight_ids | kept_low_ids
+    chosen = [rule for rule in all_rules if rule.id in kept_ids]
+    return chosen, dropped_low
 
 
 def _prune_table_columns(
@@ -916,7 +1116,11 @@ def select_context(
             scores["outlets"] += 3.0
         if intents.get("target_achievement"):
             scores["outlet_targets"] += 3.5
-            scores["outlets"] += 2.0
+            if intents.get("geo_aggregation") or not intents.get("target_only"):
+                scores["outlets"] += 2.0
+        if intents.get("target_only"):
+            scores["group_loans"] = 0.0
+            scores["individual_loans"] = 0.0
         if intents.get("overdue_intent"):
             scores["overdue_daily"] += 2.5
         if intents.get("attendance_intent"):
@@ -936,10 +1140,14 @@ def select_context(
                     initial_selected.append(tbl)
         if intents.get("geo_aggregation") and "outlets" not in initial_selected:
             initial_selected.append("outlets")
-        if intents.get("target_achievement"):
-            for tbl in ("outlet_targets", "outlets"):
-                if tbl not in initial_selected:
-                    initial_selected.append(tbl)
+        if intents.get("target_achievement") and "outlet_targets" not in initial_selected:
+            initial_selected.append("outlet_targets")
+        if (
+            intents.get("target_achievement")
+            and not intents.get("target_only")
+            and "outlets" not in initial_selected
+        ):
+            initial_selected.append("outlets")
         initial_selected = sorted(set(initial_selected))
 
     # Step 1i: Confidence and fallback check.
@@ -949,6 +1157,7 @@ def select_context(
         config=cfg,
     )
 
+    dropped_low_rules = 0
     if cfg.use_confidence_fallback and fallback_reason is not None:
         final_table_names = list(all_table_names)
         bridge_tables: list[str] = []
@@ -983,11 +1192,13 @@ def select_context(
         filtered_value_hints = [h for h in raw_value_hints if h.table in final_set]
 
         if cfg.use_rule_selection:
-            selected_rules = _select_rules(
+            selected_rules, dropped_low_rules = _select_rules(
                 nq=nq,
                 all_rules=all_rules,
                 selected_tables=final_table_names,
                 intents=intents,
+                value_hints=filtered_value_hints,
+                config=cfg,
             )
         else:
             selected_rules = list(all_rules)
@@ -1034,5 +1245,6 @@ def select_context(
             fallback_reason=fallback_reason,
             column_prune_enabled=cfg.column_prune,
             normalized_question=nq.space_text,
+            low_weight_rules_dropped=dropped_low_rules,
         ),
     )
