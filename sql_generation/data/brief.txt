@@ -1,0 +1,46 @@
+The database is PostgreSQL `lending_sample`: three months (May-Jul 2026) of operations at a fictional
+microfinance lender. Data is synthetic but deliberately like real operational data: units aren't labelled,
+status is split across two columns, and the two loan tables follow slightly different conventions.
+
+Tables
+outlets: one row per outlet.
+  outlet_code, outlet_name, state_name, cluster_name, zone_name
+  tier: T1 is the strongest
+  opened_on
+  group_portfolio / indiv_portfolio: principal outstanding, in crores
+staff: one row per employee, keyed by staff_no.
+  position is GO (group-loan officer), IO (individual-loan officer), OH (outlet head), CH (cluster head) or ZH (zonal head).
+  manager_id is the manager's staff_no.
+  joined_on / exit_date; staff_status is In Service or Separated.
+group_loans: one row per group-loan application.
+  stage (Enrolment > Bureau Check > Group Training > Group Validation > Credit Review > Ready > Payout), with stage_status alongside it (Active / On Hold / Settled / Declined / Exception).
+  Dates: created_ts, ready_at, paid_at (amount paid_amt).
+  Rejections: rejected_at / reject_reason, and rejected_by as E-<staff_no> text.
+  scheme as CODE-Name; GRT codes are top-ups.
+individual_loans: one row per individual-loan application.
+  Outlet is outlet_id, not outlet_code. Zone is in zone, upper case.
+  stage (LEAD > UNDERWRITING > CREDIT OK > OPS CHECK > PAYOUT), with file_status alongside it (WIP / DONE / RJCT).
+  Dates: applied_at, ready_at, payout_at (amount payout_amt).
+  loan_product as CODE-Name; INT codes are top-ups. customer_segment is NTB (new), RPT (repeat) or GRD (graduated from group lending).
+  Rejections: rejected_by is E<staff_no> or SYSTEM.
+  Ignore summary_status: it has NULLs.
+Both loan tables have officer_id / officer_name and the hierarchy snapshot outlet_head_id / cluster_head_id / zonal_head_id.
+outlet_targets: daily payout targets per outlet, group_target / indiv_target, in crores (target_day).
+staff_attendance: attendance_code per employee per attendance_date.
+  Present = 1: PR, WO/PR, PH/PR. Half day = 0.5: HD, HD/CL. Zero: CL, SL, LWP, AB.
+  Not scheduled, so leave them out: WO, PH, NJ (not yet joined), EXT (already left).
+overdue_daily: daily overdue tracking per outlet, loan_type JLG (group) or IND (individual), dated as_of_date.
+  opening_current = accounts current at the start of the month.
+  overdue_accounts = overdue accounts outstanding that day. It's a stock, so never sum it across days.
+  new_overdue, cured_today / cured_mtd, dues_today / dues_mtd.
+  Opening buckets by days overdue: opening_1_30 ... opening_90_plus.
+  outlet_head as E-<staff_no> / NAME.
+
+Key rules
+Paid out: group stage = 'Payout' AND stage_status = 'Settled'; individual stage = 'PAYOUT' AND file_status = 'DONE'.
+To count events in a period, filter on the event timestamp, not the current stage. A file can become ready and later be declined.
+Loan amounts are in rupees; targets and portfolio are in crores (1 crore = 1e7, 1 lakh = 1e5).
+Targets are daily: a monthly target is the sum over the month, and month-to-date is the sum up to the date.
+Overdue rate = overdue_accounts / opening_current on a single date.
+Attendance % = credit / scheduled days.
+Working days are Mon-Sat; 27 May 2026 is a holiday.
