@@ -1,0 +1,1729 @@
+{
+  "member1": {
+    "metadata": {
+      "name": "member1_database",
+      "member": "member1",
+      "version": "unknown",
+      "capabilities": [
+        "offline_schema",
+        "live_read_only"
+      ]
+    },
+    "availability": "not_available",
+    "status": "skipped",
+    "cases": [],
+    "metrics": [],
+    "diagnostics": [
+      "missing Member1 artifacts: schema_columns.csv, table_row_counts.csv, Member1_Validation_Queries.sql"
+    ],
+    "duration_ms": null
+  },
+  "member2": {
+    "metadata": {
+      "name": "member2_text_to_sql",
+      "member": "member2",
+      "version": "unknown",
+      "capabilities": [
+        "sql_generation",
+        "semantic_execution",
+        "security"
+      ]
+    },
+    "availability": "not_available",
+    "status": "skipped",
+    "cases": [],
+    "metrics": [],
+    "diagnostics": [
+      "configure member2_plugin as module.path:factory_name"
+    ],
+    "duration_ms": null
+  },
+  "member3": {
+    "metadata": {
+      "name": "member3_retrieval",
+      "member": "member3",
+      "version": "unknown",
+      "capabilities": [
+        "retrieval_benchmark",
+        "latency",
+        "categorical_metrics"
+      ]
+    },
+    "availability": "available",
+    "status": "completed",
+    "cases": [
+      {
+        "case_id": "q_01",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "easy",
+          "question_type": "single_table",
+          "split": "sample",
+          "selected_tables": 1,
+          "context_tokens_approx": 2582.25
+        },
+        "duration_ms": 94.18780001578853
+      },
+      {
+        "case_id": "q_02",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "easy",
+          "question_type": "single_table",
+          "split": "sample",
+          "selected_tables": 1,
+          "context_tokens_approx": 3274.25
+        },
+        "duration_ms": 14.37460002489388
+      },
+      {
+        "case_id": "q_03",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "medium",
+          "question_type": "cross_loan_type",
+          "split": "sample",
+          "selected_tables": 2,
+          "context_tokens_approx": 4543.75
+        },
+        "duration_ms": 15.977200004272163
+      },
+      {
+        "case_id": "q_04",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888888888888889,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "medium",
+          "question_type": "multi_table_join",
+          "split": "sample",
+          "selected_tables": 3,
+          "context_tokens_approx": 3516.0
+        },
+        "duration_ms": 13.70479998877272
+      },
+      {
+        "case_id": "q_05",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.7499999999999999,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "single_table",
+          "split": "sample",
+          "selected_tables": 1,
+          "context_tokens_approx": 3083.5
+        },
+        "duration_ms": 15.225899987854064
+      },
+      {
+        "case_id": "q_06",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "hard",
+          "question_type": "single_table",
+          "split": "sample",
+          "selected_tables": 1,
+          "context_tokens_approx": 2534.25
+        },
+        "duration_ms": 14.601400005631149
+      },
+      {
+        "case_id": "q_07",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333333,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "hard",
+          "question_type": "cross_loan_type",
+          "split": "sample",
+          "selected_tables": 4,
+          "context_tokens_approx": 6313.25
+        },
+        "duration_ms": 14.973899989854544
+      },
+      {
+        "case_id": "q_08",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333333,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "hard",
+          "question_type": "value_entity_link",
+          "split": "sample",
+          "selected_tables": 3,
+          "context_tokens_approx": 4758.75,
+          "value_entity": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          }
+        },
+        "duration_ms": 19.858899991959333
+      },
+      {
+        "case_id": "q_09",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "hard",
+          "question_type": "geo_aggregation",
+          "split": "sample",
+          "selected_tables": 2,
+          "context_tokens_approx": 3089.5
+        },
+        "duration_ms": 13.858499994967133
+      },
+      {
+        "case_id": "q_10",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 4
+          },
+          "difficulty": "hard",
+          "question_type": "multi_table_join",
+          "split": "sample",
+          "selected_tables": 2,
+          "context_tokens_approx": 4543.5,
+          "value_entity": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          }
+        },
+        "duration_ms": 16.136499994900078
+      },
+      {
+        "case_id": "q_11",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "easy",
+          "question_type": "paraphrase_synonym",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 2584.25
+        },
+        "duration_ms": 12.733699986711144
+      },
+      {
+        "case_id": "q_12",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888888888888889,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "easy",
+          "question_type": "value_entity_link",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 3128.25,
+          "value_entity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          }
+        },
+        "duration_ms": 15.326900000218302
+      },
+      {
+        "case_id": "q_13",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "easy",
+          "question_type": "value_entity_link",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 1906.75,
+          "value_entity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          }
+        },
+        "duration_ms": 13.253300043288618
+      },
+      {
+        "case_id": "q_14",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "difficulty": "easy",
+          "question_type": "single_table",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 1869.5
+        },
+        "duration_ms": 12.399200000800192
+      },
+      {
+        "case_id": "q_15",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "paraphrase_synonym",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 2558.0
+        },
+        "duration_ms": 15.298699960112572
+      },
+      {
+        "case_id": "q_16",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "medium",
+          "question_type": "cross_loan_type",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 4543.75
+        },
+        "duration_ms": 12.634299986530095
+      },
+      {
+        "case_id": "q_17",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.7499999999999999,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "paraphrase_synonym",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 2781.5
+        },
+        "duration_ms": 15.442200005054474
+      },
+      {
+        "case_id": "q_18",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "hard",
+          "question_type": "value_entity_link",
+          "split": "dev",
+          "selected_tables": 3,
+          "context_tokens_approx": 5220.25,
+          "value_entity": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          }
+        },
+        "duration_ms": 14.850699983071536
+      },
+      {
+        "case_id": "q_19",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "value_entity_link",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 3428.0,
+          "value_entity": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          }
+        },
+        "duration_ms": 17.84889999544248
+      },
+      {
+        "case_id": "q_20",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "medium",
+          "question_type": "multi_table_join",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 2596.75
+        },
+        "duration_ms": 13.6884999810718
+      },
+      {
+        "case_id": "q_21",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "easy",
+          "question_type": "paraphrase_synonym",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 1944.0
+        },
+        "duration_ms": 13.925099978223443
+      },
+      {
+        "case_id": "q_22",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.7499999999999999,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "hard",
+          "question_type": "typo_or_abbrev",
+          "split": "dev",
+          "selected_tables": 3,
+          "context_tokens_approx": 3515.5
+        },
+        "duration_ms": 14.440900005865842
+      },
+      {
+        "case_id": "q_23",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "rule": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "medium",
+          "question_type": "typo_or_abbrev",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 4458.0,
+          "value_entity": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          }
+        },
+        "duration_ms": 13.460799993481487
+      },
+      {
+        "case_id": "q_24",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "rule": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0,
+            "f1": 0.6,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 4
+          },
+          "difficulty": "medium",
+          "question_type": "single_table",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 4248.25
+        },
+        "duration_ms": 16.603800002485514
+      },
+      {
+        "case_id": "q_25",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "medium",
+          "question_type": "value_entity_link",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 2093.25,
+          "value_entity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          }
+        },
+        "duration_ms": 14.555100002326071
+      },
+      {
+        "case_id": "q_26",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "hard",
+          "question_type": "multi_table_join",
+          "split": "dev",
+          "selected_tables": 2,
+          "context_tokens_approx": 3518.75
+        },
+        "duration_ms": 22.431100020185113
+      },
+      {
+        "case_id": "q_27",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "single_table",
+          "split": "dev",
+          "selected_tables": 1,
+          "context_tokens_approx": 2694.75
+        },
+        "duration_ms": 13.668900006450713
+      },
+      {
+        "case_id": "q_28",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "rule": {
+            "precision": 0.13333333333333333,
+            "recall": 1.0,
+            "f1": 0.23529411764705882,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 13
+          },
+          "difficulty": "hard",
+          "question_type": "vague_or_ambiguous",
+          "split": "dev",
+          "selected_tables": 7,
+          "context_tokens_approx": 10054.0
+        },
+        "duration_ms": 15.510700002778322
+      },
+      {
+        "case_id": "q_29",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "easy",
+          "question_type": "paraphrase_synonym",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 3173.25
+        },
+        "duration_ms": 14.336600026581436
+      },
+      {
+        "case_id": "q_30",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "easy",
+          "question_type": "value_entity_link",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 2262.75,
+          "value_entity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          }
+        },
+        "duration_ms": 15.155800036154687
+      },
+      {
+        "case_id": "q_31",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "difficulty": "easy",
+          "question_type": "value_entity_link",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 2336.75,
+          "value_entity": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          }
+        },
+        "duration_ms": 13.061600038781762
+      },
+      {
+        "case_id": "q_32",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "multi_table_join",
+          "split": "held_out",
+          "selected_tables": 2,
+          "context_tokens_approx": 3827.0,
+          "value_entity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          }
+        },
+        "duration_ms": 13.031500042416155
+      },
+      {
+        "case_id": "q_33",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "difficulty": "medium",
+          "question_type": "paraphrase_synonym",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 1918.75,
+          "value_entity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          }
+        },
+        "duration_ms": 14.786300016567111
+      },
+      {
+        "case_id": "q_34",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "hard",
+          "question_type": "multi_table_join",
+          "split": "held_out",
+          "selected_tables": 3,
+          "context_tokens_approx": 3723.25
+        },
+        "duration_ms": 15.53470001090318
+      },
+      {
+        "case_id": "q_35",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "rule": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0,
+            "f1": 0.6,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 4
+          },
+          "difficulty": "medium",
+          "question_type": "value_entity_link",
+          "split": "held_out",
+          "selected_tables": 4,
+          "context_tokens_approx": 6517.0,
+          "value_entity": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          }
+        },
+        "duration_ms": 16.559500014409423
+      },
+      {
+        "case_id": "q_36",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888888888888889,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "medium",
+          "question_type": "value_entity_link",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 3200.5,
+          "value_entity": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          }
+        },
+        "duration_ms": 15.316299977712333
+      },
+      {
+        "case_id": "q_37",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333333,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          },
+          "difficulty": "hard",
+          "question_type": "cross_loan_type",
+          "split": "held_out",
+          "selected_tables": 4,
+          "context_tokens_approx": 6325.5
+        },
+        "duration_ms": 15.907199995126575
+      },
+      {
+        "case_id": "q_38",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "rule": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285715,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "hard",
+          "question_type": "value_entity_link",
+          "split": "held_out",
+          "selected_tables": 3,
+          "context_tokens_approx": 5164.25,
+          "value_entity": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          }
+        },
+        "duration_ms": 15.841600019484758
+      },
+      {
+        "case_id": "q_39",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888888888888889,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "medium",
+          "question_type": "typo_or_abbrev",
+          "split": "held_out",
+          "selected_tables": 2,
+          "context_tokens_approx": 4056.0,
+          "value_entity": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 2
+          }
+        },
+        "duration_ms": 17.200600006617606
+      },
+      {
+        "case_id": "q_40",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "rule": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "exact_match": 0.0,
+            "missing": 1,
+            "unnecessary": 2
+          },
+          "difficulty": "medium",
+          "question_type": "typo_or_abbrev",
+          "split": "held_out",
+          "selected_tables": 2,
+          "context_tokens_approx": 3899.5
+        },
+        "duration_ms": 13.850299990735948
+      },
+      {
+        "case_id": "q_41",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "difficulty": "easy",
+          "question_type": "typo_or_abbrev",
+          "split": "held_out",
+          "selected_tables": 2,
+          "context_tokens_approx": 3082.5
+        },
+        "duration_ms": 12.594600033480674
+      },
+      {
+        "case_id": "q_42",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "medium",
+          "question_type": "paraphrase_synonym",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 3173.75
+        },
+        "duration_ms": 16.846099984832108
+      },
+      {
+        "case_id": "q_43",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 1
+          },
+          "rule": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 6
+          },
+          "difficulty": "hard",
+          "question_type": "cross_loan_type",
+          "split": "held_out",
+          "selected_tables": 4,
+          "context_tokens_approx": 7439.75
+        },
+        "duration_ms": 13.505399983841926
+      },
+      {
+        "case_id": "q_44",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "exact_match": 0.0,
+            "missing": 0,
+            "unnecessary": 3
+          },
+          "difficulty": "hard",
+          "question_type": "cross_loan_type",
+          "split": "held_out",
+          "selected_tables": 3,
+          "context_tokens_approx": 5826.5
+        },
+        "duration_ms": 16.098299995064735
+      },
+      {
+        "case_id": "q_45",
+        "status": "fail",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "exact_match": 0.0,
+            "missing": 1,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0,
+            "missing": 1,
+            "unnecessary": 0
+          },
+          "difficulty": "hard",
+          "question_type": "multi_table_join",
+          "split": "held_out",
+          "selected_tables": 2,
+          "context_tokens_approx": 2870.0
+        },
+        "duration_ms": 15.605299966409802
+      },
+      {
+        "case_id": "q_46",
+        "status": "pass",
+        "message": "",
+        "severity": "info",
+        "evidence": {
+          "table": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "rule": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0,
+            "unnecessary": 0
+          },
+          "difficulty": "hard",
+          "question_type": "vague_or_ambiguous",
+          "split": "held_out",
+          "selected_tables": 1,
+          "context_tokens_approx": 1703.75
+        },
+        "duration_ms": 16.222699952777475
+      }
+    ],
+    "metrics": [
+      {
+        "name": "retrieval_tables",
+        "values": {
+          "precision": 0.9345238095238095,
+          "recall": 0.9927536231884058,
+          "f1": 0.9532843967626576,
+          "exact_match": 0.8260869565217391,
+          "missing": 0.021739130434782608,
+          "unnecessary": 0.21739130434782608,
+          "mean_ms": 16.791884783584543,
+          "median_ms": 15.064850013004616,
+          "p90_ms": 16.846099984832108,
+          "p95_ms": 17.84889999544248,
+          "p99_ms": 22.431100020185113,
+          "min_ms": 12.399200000800192,
+          "max_ms": 94.18780001578853,
+          "context_tokens_approximation_note": "len(serialized_context)/4 is only an approximation; tokenizer output was not measured"
+        }
+      },
+      {
+        "name": "retrieval_rules",
+        "values": {
+          "precision": 0.5925983436853002,
+          "recall": 0.9836956521739131,
+          "f1": 0.7085955462553928,
+          "exact_match": 0.08695652173913043,
+          "missing": 0.043478260869565216,
+          "unnecessary": 2.152173913043478
+        }
+      },
+      {
+        "name": "retrieval_value_entities",
+        "values": {
+          "precision": 0.6458333333333334,
+          "recall": 1.0,
+          "f1": 0.75,
+          "exact_match": 0.375,
+          "missing": 0.0,
+          "unnecessary": 0.875
+        }
+      },
+      {
+        "name": "retrieval_categories",
+        "values": {
+          "split:dev": {
+            "precision": 0.9206349206349207,
+            "recall": 1.0,
+            "f1": 0.9478114478114479,
+            "exact_match": 0.8333333333333334,
+            "missing": 0.0,
+            "unnecessary": 0.2777777777777778
+          },
+          "split:held_out": {
+            "precision": 0.9120370370370371,
+            "recall": 0.9814814814814815,
+            "f1": 0.9328042328042329,
+            "exact_match": 0.7222222222222222,
+            "missing": 0.05555555555555555,
+            "unnecessary": 0.2777777777777778
+          },
+          "split:sample": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0.0,
+            "unnecessary": 0.0
+          },
+          "difficulty:easy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0.0,
+            "unnecessary": 0.0
+          },
+          "difficulty:hard": {
+            "precision": 0.9367559523809523,
+            "recall": 0.9791666666666666,
+            "f1": 0.949025974025974,
+            "exact_match": 0.75,
+            "missing": 0.0625,
+            "unnecessary": 0.3125
+          },
+          "difficulty:medium": {
+            "precision": 0.8947368421052632,
+            "recall": 1.0,
+            "f1": 0.9298245614035089,
+            "exact_match": 0.7894736842105263,
+            "missing": 0.0,
+            "unnecessary": 0.2631578947368421
+          },
+          "question_type:cross_loan_type": {
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "f1": 0.9761904761904762,
+            "exact_match": 0.8333333333333334,
+            "missing": 0.0,
+            "unnecessary": 0.16666666666666666
+          },
+          "question_type:geo_aggregation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0.0,
+            "unnecessary": 0.0
+          },
+          "question_type:multi_table_join": {
+            "precision": 1.0,
+            "recall": 0.9523809523809524,
+            "f1": 0.9714285714285714,
+            "exact_match": 0.8571428571428571,
+            "missing": 0.14285714285714285,
+            "unnecessary": 0.0
+          },
+          "question_type:paraphrase_synonym": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "missing": 0.0,
+            "unnecessary": 0.0
+          },
+          "question_type:single_table": {
+            "precision": 0.9285714285714286,
+            "recall": 1.0,
+            "f1": 0.9523809523809524,
+            "exact_match": 0.8571428571428571,
+            "missing": 0.0,
+            "unnecessary": 0.14285714285714285
+          },
+          "question_type:typo_or_abbrev": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8666666666666666,
+            "exact_match": 0.6,
+            "missing": 0.0,
+            "unnecessary": 0.4
+          },
+          "question_type:vague_or_ambiguous": {
+            "precision": 0.7857142857142857,
+            "recall": 1.0,
+            "f1": 0.8636363636363636,
+            "exact_match": 0.5,
+            "missing": 0.0,
+            "unnecessary": 1.5
+          },
+          "question_type:value_entity_link": {
+            "precision": 0.9242424242424242,
+            "recall": 1.0,
+            "f1": 0.9515151515151515,
+            "exact_match": 0.8181818181818182,
+            "missing": 0.0,
+            "unnecessary": 0.2727272727272727
+          }
+        }
+      }
+    ],
+    "diagnostics": [
+      "Benchmark labels are domain-authored and are not external independent validation."
+    ],
+    "duration_ms": 1330.8962999726646
+  }
+}

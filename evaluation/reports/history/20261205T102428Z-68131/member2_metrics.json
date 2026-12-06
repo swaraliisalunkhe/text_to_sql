@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "name": "member2_text_to_sql",
+    "member": "member2",
+    "version": "unknown",
+    "capabilities": [
+      "sql_generation",
+      "semantic_execution",
+      "security"
+    ]
+  },
+  "availability": "not_available",
+  "status": "skipped",
+  "cases": [],
+  "metrics": [],
+  "diagnostics": [
+    "configure member2_plugin as module.path:factory_name"
+  ],
+  "duration_ms": null
+}

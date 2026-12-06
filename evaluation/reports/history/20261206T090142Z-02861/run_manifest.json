@@ -1,0 +1,23 @@
+{
+  "run_id": "20261206T090142Z-02861",
+  "components": [
+    "member1",
+    "member2",
+    "member3",
+    "integrated"
+  ],
+  "metadata": {
+    "commit": "93c7377dd299740bbd5a8e6e330efecab26c7338",
+    "branch": "main",
+    "mode": "offline",
+    "run_id": "20261206T090142Z-02861",
+    "config": {
+      "split": null,
+      "rpm": null,
+      "enable_live_sql_generation": false
+    },
+    "generated_at": "2026-12-06T09:01:45.441912+00:00",
+    "python": "3.14.2",
+    "secrets_redacted": true
+  }
+}

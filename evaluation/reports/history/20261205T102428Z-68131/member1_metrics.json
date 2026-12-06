@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "name": "member1_database",
+    "member": "member1",
+    "version": "unknown",
+    "capabilities": [
+      "offline_schema",
+      "live_read_only"
+    ]
+  },
+  "availability": "not_available",
+  "status": "skipped",
+  "cases": [],
+  "metrics": [],
+  "diagnostics": [
+    "missing Member1 artifacts: schema_columns.csv, table_row_counts.csv, Member1_Validation_Queries.sql"
+  ],
+  "duration_ms": null
+}
