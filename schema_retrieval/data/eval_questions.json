@@ -1173,6 +1173,282 @@
       "question": "How are branches doing in June?",
       "question_type": "vague_or_ambiguous",
       "split": "held_out_2"
+    },
+    {
+      "difficulty": "easy",
+      "expected_value_entities": [
+        {
+          "canonical_value": "In Service",
+          "column": "staff_status",
+          "table": "staff"
+        }
+      ],
+      "gold_rules": [
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_61",
+      "is_sample": false,
+      "question": "List employees who joined before January 2025 and remain in service.",
+      "question_type": "single_table",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Kerala",
+          "column": "state_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_joins_outlet_id",
+        "rule_attendance_credit_and_pct"
+      ],
+      "gold_tables": [
+        "outlets",
+        "staff",
+        "staff_attendance"
+      ],
+      "id": "q_62",
+      "is_sample": false,
+      "question": "Compare average work attndence across Kerala outltes in June 2026.",
+      "question_type": "typo_or_abbrev",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "id": "q_63",
+      "is_sample": false,
+      "question": "What is the ratio of proposed_amt to assessed_amt handled per officer_name for individual applications in May?",
+      "question_type": "column_mention",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Eastern",
+          "column": "zone_name",
+          "table": "group_loans"
+        },
+        {
+          "canonical_value": "Eastern",
+          "column": "zone_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlets",
+        "staff"
+      ],
+      "id": "q_64",
+      "is_sample": false,
+      "question": "Which cluster head oversaw the highest count of settled group loans in Eastern branches during June?",
+      "question_type": "multi_table_join",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Chhattisgarh",
+          "column": "state_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "outlets",
+        "overdue_daily"
+      ],
+      "id": "q_65",
+      "is_sample": false,
+      "question": "Show overdu delinquency ratio by tier across Chattisgrh branches on 30 June 2026.",
+      "question_type": "typo_or_abbrev",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_66",
+      "is_sample": false,
+      "question": "Rank zones by total attainment vs budget across both group and individual lending in May.",
+      "question_type": "cross_loan_type",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "OPS CHECK",
+          "column": "stage",
+          "table": "individual_loans"
+        },
+        {
+          "canonical_value": "WIP",
+          "column": "file_status",
+          "table": "individual_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_stage_workflows",
+        "rule_event_timestamps_over_stage"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "id": "q_67",
+      "is_sample": false,
+      "question": "How many WIP individual files in Ops Check had payout_amt missing as of July?",
+      "question_type": "column_mention",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [
+        {
+          "canonical_value": "Andhra Pradesh",
+          "column": "state_name",
+          "table": "outlets"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_outlet_id",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_date_coverage"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "outlets"
+      ],
+      "id": "q_68",
+      "is_sample": false,
+      "question": "Breakdown of top-up JLG money disbursed in crores across Andhra Pradesh outlets during Apr-Jul.",
+      "question_type": "paraphrase_synonym",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_staff_positions_and_dirty_data"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "id": "q_69",
+      "is_sample": false,
+      "question": "How many subordinates work under each reporting supervisor currently in service?",
+      "question_type": "paraphrase_synonym",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_overdue_daily_stock_and_rate"
+      ],
+      "gold_tables": [
+        "overdue_daily"
+      ],
+      "id": "q_70",
+      "is_sample": false,
+      "question": "Track daily slippage into new_overdue compared with cured_mtd per loan_type on 20 July.",
+      "question_type": "column_mention",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "medium",
+      "expected_value_entities": [
+        {
+          "canonical_value": "DECCAN",
+          "column": "zone",
+          "table": "individual_loans"
+        },
+        {
+          "canonical_value": "GRD",
+          "column": "customer_segment",
+          "table": "individual_loans"
+        }
+      ],
+      "gold_rules": [
+        "rule_joins_staff_and_snapshots",
+        "rule_individual_zone_and_summary_status",
+        "rule_paid_out_definition",
+        "rule_product_codes_and_segments",
+        "rule_event_timestamps_over_stage",
+        "rule_currency_units_and_rupee_to_crore"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "staff"
+      ],
+      "id": "q_71",
+      "is_sample": false,
+      "question": "Compare June payout count and average sanctioned loan size across GRD borrowers for Deccan IO staff.",
+      "question_type": "value_entity_link",
+      "split": "held_out_3"
+    },
+    {
+      "difficulty": "hard",
+      "expected_value_entities": [],
+      "gold_rules": [
+        "rule_currency_units_and_rupee_to_crore",
+        "rule_targets_daily_and_achievement"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "id": "q_72",
+      "is_sample": false,
+      "question": "How is the lending business performing overall this quarter?",
+      "question_type": "vague_or_ambiguous",
+      "split": "held_out_3"
     }
   ]
 }

@@ -240,3 +240,98 @@ def test_staff_self_join_retains_join_rule() -> None:
     res = retrieve("How many employees report directly to each CH manager?")
     assert {t["name"] for t in res["tables"]} == {"staff"}
     assert "rule_joins_staff_and_snapshots" in {r["id"] for r in res["rules"]}
+
+
+@pytest.mark.parametrize(
+    ("typo_question", "expected_table"),
+    [
+        ("Which clustr had the most opening_90_plus overdue accounts on 31 July?", "outlets"),
+        ("Total indivdual loan payout in June 2026?", "individual_loans"),
+        ("Which outlte had the highest target in July?", "outlets"),
+        ("What was the attendence % across clusters in June?", "staff_attendance"),
+        ("Show overdu rate by loan_type on 30 June 2026.", "overdue_daily"),
+        ("Show attndence percentage across clusters in May.", "staff_attendance"),
+        ("Count overdu accounts in Chattisgrh branches on 30 June.", "overdue_daily"),
+    ],
+)
+def test_typo_tolerance_handles_1edit_2edit_and_entities(
+    typo_question: str,
+    expected_table: str,
+) -> None:
+    """Fuzzy matching recovers 1-edit (5+) and 2-edit (9+) typos across glossary and entities."""
+    res = retrieve(typo_question)
+    tables = {t["name"] for t in res["tables"]}
+    assert expected_table in tables
+
+
+def test_fuzzy_matching_guards_against_common_english_words() -> None:
+    """Common English words near domain terms do not falsely match glossary or entity words."""
+    res = retrieve("What is the trailing status execution quote to prevent normal reads?")
+    assert res["debug"]["mode"] == "fallback_full_schema"
+    assert res["debug"]["fallback_reason"] == "no_table_matched"
+    assert all(score == 0.0 for score in res["scores"].values())
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Which officer_id had the highest total payout_amt in July?",
+        "Show payouts by officer_name in June.",
+        "Which officer closed the most applications in May?",
+        "Total payouts per IO in June.",
+        "Total payouts per GO in June.",
+        "Who oversaw the most disbursements in Deccan?",
+        "Which head led the top zone in July?",
+        "Count loans under each manager in May.",
+        "Which zonal head led group payouts in July?",
+        "Which cluster head had the top attendance in June?",
+    ],
+)
+def test_officer_and_role_words_trigger_staff_and_join_rule(question: str) -> None:
+    """All officer and leadership role phrases include staff and snapshot join guidance."""
+    res = retrieve(question)
+    tables = {t["name"] for t in res["tables"]}
+    rules = {r["id"] for r in res["rules"]}
+    assert "staff" in tables
+    assert "rule_joins_staff_and_snapshots" in rules
+
+
+@pytest.mark.parametrize(
+    ("column_name", "expected_table"),
+    [
+        ("proposed_amt", "individual_loans"),
+        ("assessed_amt", "individual_loans"),
+        ("sanctioned_amt", "individual_loans"),
+        ("opening_current", "overdue_daily"),
+        ("dues_mtd", "overdue_daily"),
+        ("cured_today", "overdue_daily"),
+        ("attendance_code", "staff_attendance"),
+        ("target_day", "outlet_targets"),
+        ("exit_date", "staff"),
+        ("group_portfolio", "outlets"),
+    ],
+)
+def test_schema_column_names_trigger_owning_table(
+    column_name: str,
+    expected_table: str,
+) -> None:
+    """Any snake_case schema column mention reliably selects its owning table."""
+    res = retrieve(f"Show breakdown by {column_name} in June.")
+    tables = {t["name"] for t in res["tables"]}
+    assert expected_table in tables
+
+
+def test_loosened_rule_gates_include_stage_workflows_and_join_rules() -> None:
+    """Related table + stage/status/date/officer concepts pull stage workflows and join rules."""
+    rej = retrieve("Break down rejected group loans in July by reject_reason and rejected_at date.")
+    rej_rules = {r["id"] for r in rej["rules"]}
+    assert {"rule_stage_workflows", "rule_event_timestamps_over_stage"}.issubset(rej_rules)
+
+    loan = retrieve("How many individual applications were approved in May?")
+    loan_rules = {r["id"] for r in loan["rules"]}
+    assert {
+        "rule_stage_workflows",
+        "rule_event_timestamps_over_stage",
+        "rule_joins_outlet_id",
+        "rule_joins_staff_and_snapshots",
+    }.issubset(loan_rules)

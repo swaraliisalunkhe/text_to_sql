@@ -26,19 +26,20 @@ ctx = retrieve("How many group loans were paid out in June 2026?")
 
 ## Running the Evaluation & Ablations
 
-Run the deterministic evaluation harness across all 60 questions (`sample`, `dev`, `tuned`, `held_out`, `held_out_2`) and generate `eval/results.json` and `eval/results.md`:
+Run the deterministic evaluation harness across all 72 questions (`sample`, `dev`, `tuned`, `held_out`, `held_out_2 (mostly unseen)`, `held_out_3`) and generate `eval/results.json` and `eval/results.md`:
 
 ```powershell
 .\.venv\Scripts\python eval\run_eval.py
 ```
 
 Latest measured summary (`eval/results.md`):
-- **`sample` (10)**: `100.0%` table recall, `100.0%` table precision, `100.0%` rule recall, `98.3%` rule precision, `69.8%` approx token reduction (`chars/4`).
-- **`dev` (18)**: `100.0%` table recall, `92.1%` table precision, `100.0%` rule recall, `87.1%` rule precision, `71.8%` approx token reduction.
-- **`tuned` (2)**: `100.0%` table recall, `100.0%` rule recall, `100.0%` rule precision.
-- **`held_out` (16)**: `100.0%` table recall, `96.4%` table precision, `100.0%` rule recall, `93.2%` rule precision, `69.8%` approx token reduction.
-- **`held_out_2` (14, unseen new split)**: `92.9%` table recall, `100.0%` table precision, `90.5%` rule recall, `96.2%` rule precision, `74.1%` approx token reduction.
-- **All (60)**: `98.3%` table recall vs `100.0%` baseline, `95.8%` table precision vs `26.2%`, `97.8%` rule recall, `93.2%` rule precision, `71.4%` approx token reduction (`3431` vs `12003` tokens).
+- **`sample` (10)**: `100.0%` table recall, `100.0%` table precision, `100.0%` rule recall, `64.1%` rule precision, `66.7%` approx token reduction (`chars/4`).
+- **`dev` (18)**: `100.0%` table recall, `92.1%` table precision, `100.0%` rule recall, `53.0%` rule precision, `69.3%` approx token reduction.
+- **`tuned` (2)**: `100.0%` table recall, `100.0%` table precision, `100.0%` rule recall, `75.0%` rule precision.
+- **`held_out` (16)**: `100.0%` table recall, `96.4%` table precision, `100.0%` rule recall, `55.9%` rule precision, `67.5%` approx token reduction.
+- **`held_out_2 (mostly unseen)` (14)**: `100.0%` table recall, `100.0%` table precision, `100.0%` rule recall, `67.1%` rule precision, `71.5%` approx token reduction.
+- **`held_out_3` (12, unseen)**: `95.8%` table recall, `93.7%` table precision, `95.3%` rule recall, `60.2%` rule precision, `64.8%` approx token reduction.
+- **All (72)**: `99.3%` table recall vs `100.0%` baseline, `96.2%` table precision vs `27.0%`, `99.2%` rule recall, `59.7%` rule precision vs `18.8%`, `68.3%` approx token reduction (`3804` vs `12012` tokens).
 
 ## Regenerating Data Artifacts (Requires PostgreSQL `.env`)
 
@@ -77,8 +78,8 @@ copy .env.example .env
 
 ## Known Limitations / Assumptions
 
-- **Self-written evaluation set**: The 60 questions in `data/eval_questions.json` were constructed from the domain rules, so metrics are optimistic compared to the 19 hidden grading questions.
-- **Unseen `held_out_2` misses**: Three un-tuned misses remain documented in `eval/results.md` (`q_50` missed `rule_stage_workflows`, `q_52` missed `staff` on `officer_id`, and `q_55` missed `outlets` on `"clustr"`).
+- **Self-written evaluation set**: The 72 questions in `data/eval_questions.json` were constructed from the domain rules, so metrics are optimistic compared to the 19 hidden grading questions.
+- **Unseen `held_out_3` misses**: Two un-tuned misses remain documented in `eval/results.md` (`q_66` missed loan tables due to `"budget"`/`target_only` vs `"attainment"`; `q_68` missed `rule_date_coverage` on `"Apr-Jul"`).
 - **No declared DB constraints**: PostgreSQL defines no primary/foreign keys; all joins in `data/join_graph.json` come from documented domain rules.
 - **Answers not ground-truthed**: All 10 queries in `data/examples.json` are `execution_verified: true`, while `answers_verified` is `false`.
 - **Approximate token metric**: Context reduction in `eval/results.md` uses `len(json.dumps(...)) / 4`, not a model-specific tokenizer.
