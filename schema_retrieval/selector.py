@@ -177,42 +177,248 @@ TYPO_STOPWORDS: frozenset[str] = frozenset(
         "across",
         "after",
         "against",
+        "almost",
+        "along",
+        "already",
+        "always",
         "among",
+        "another",
+        "anything",
+        "around",
+        "average",
+        "because",
         "before",
         "being",
         "below",
         "between",
+        "broken",
+        "close",
+        "closed",
+        "common",
+        "compare",
+        "complete",
         "could",
         "count",
+        "detail",
+        "details",
         "during",
+        "earliest",
+        "either",
+        "empty",
+        "ended",
+        "ending",
+        "entire",
         "every",
+        "everything",
+        "example",
+        "exceptions",
+        "execution",
+        "extra",
         "fewer",
+        "figure",
+        "figures",
+        "filter",
+        "final",
         "first",
+        "following",
+        "format",
+        "further",
+        "general",
+        "getting",
+        "gives",
+        "giving",
+        "greater",
+        "happening",
         "having",
+        "header",
         "higher",
+        "highest",
+        "history",
+        "however",
+        "ignore",
+        "include",
+        "including",
+        "inside",
+        "instead",
+        "items",
+        "keeping",
+        "largest",
+        "lately",
+        "later",
         "latest",
+        "least",
+        "level",
+        "levels",
+        "likely",
+        "listed",
+        "little",
+        "looking",
         "lower",
+        "lowest",
+        "making",
+        "maximum",
+        "median",
+        "metric",
+        "metrics",
+        "minimum",
+        "missing",
         "month",
         "months",
+        "nearly",
+        "neither",
+        "never",
+        "newest",
+        "normal",
+        "normally",
+        "nothing",
         "number",
+        "numbers",
+        "oldest",
+        "order",
         "other",
+        "others",
+        "outside",
         "overall",
+        "overview",
+        "particular",
+        "parts",
+        "passed",
+        "percent",
+        "percentage",
+        "perform",
+        "performance",
+        "period",
+        "periods",
+        "place",
+        "places",
+        "point",
+        "points",
+        "possible",
+        "prevent",
+        "prevented",
+        "prevents",
+        "previous",
+        "prior",
+        "process",
+        "produce",
+        "produced",
+        "produces",
+        "provide",
+        "quarter",
+        "quarterly",
+        "quick",
+        "quickly",
+        "quote",
+        "quotes",
+        "range",
+        "ranges",
+        "ranked",
+        "ranking",
+        "ratio",
+        "ratios",
+        "reads",
+        "reading",
+        "recent",
+        "recently",
+        "record",
+        "records",
+        "related",
+        "remaining",
+        "report",
+        "reported",
+        "reports",
+        "require",
+        "result",
+        "results",
+        "return",
+        "returned",
+        "review",
+        "running",
+        "sample",
+        "second",
+        "section",
+        "separate",
+        "separately",
+        "separator",
+        "several",
         "share",
+        "shared",
+        "shares",
+        "short",
         "should",
+        "showing",
+        "shown",
+        "shows",
+        "similar",
+        "simple",
+        "simply",
         "since",
+        "single",
+        "small",
+        "smaller",
+        "smallest",
+        "sometimes",
+        "somewhat",
+        "sorted",
+        "specific",
+        "split",
+        "standard",
+        "started",
+        "starting",
+        "starts",
+        "stated",
+        "statement",
+        "statements",
+        "status",
         "still",
+        "stuff",
+        "summary",
+        "table",
+        "tables",
+        "taken",
+        "taking",
         "their",
         "there",
         "these",
+        "thing",
+        "things",
+        "third",
         "those",
+        "though",
+        "three",
+        "through",
+        "times",
+        "together",
         "total",
+        "totals",
+        "trailing",
+        "trend",
+        "trends",
         "under",
+        "unique",
+        "unless",
         "until",
+        "update",
+        "updated",
+        "using",
+        "usual",
+        "usually",
+        "values",
+        "various",
+        "versus",
         "where",
+        "whether",
         "which",
         "while",
         "whose",
+        "within",
+        "without",
+        "worked",
+        "working",
+        "works",
         "would",
+        "wrong",
+        "yesterday",
     }
 )
 
@@ -235,7 +441,7 @@ class SelectorConfig:
     confidence_threshold: float = 0.45
     min_top_score: float = 2.0
     low_weight_rule_threshold: float = 0.7
-    max_low_weight_rules: int = 2
+    max_low_weight_rules: int = 3
 
 
 @dataclass(frozen=True)
@@ -319,32 +525,71 @@ def normalize_question(question: str) -> NormalizedQuestion:
     )
 
 
-def _damerau_levenshtein_is_one(a: str, b: str) -> bool:
-    """Return True if two strings differ by a single edit (ins/del/sub/adjacent swap)."""
-    if a == b or abs(len(a) - len(b)) > 1:
-        return False
+def _damerau_levenshtein(a: str, b: str, max_dist: int = 2) -> int | None:
+    """Compute bounded restricted Damerau-Levenshtein distance up to max_dist."""
+    if a == b:
+        return 0
     la, lb = len(a), len(b)
-    if la == lb:
-        diffs = [i for i in range(la) if a[i] != b[i]]
-        if len(diffs) == 1:
-            return True
-        if len(diffs) == 2:
-            i, j = diffs
-            return j == i + 1 and a[i] == b[j] and a[j] == b[i]
-        return False
-    short, long = (a, b) if la < lb else (b, a)
-    i = j = 0
-    edits = 0
-    while i < len(short) and j < len(long):
-        if short[i] == long[j]:
-            i += 1
-            j += 1
-        else:
-            edits += 1
-            if edits > 1:
-                return False
-            j += 1
-    return True
+    if abs(la - lb) > max_dist:
+        return None
+    dp = [[0] * (lb + 1) for _ in range(la + 1)]
+    for i in range(la + 1):
+        dp[i][0] = i
+    for j in range(lb + 1):
+        dp[0][j] = j
+    for i in range(1, la + 1):
+        for j in range(1, lb + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            best = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                best = min(best, dp[i - 2][j - 2] + 1)
+            dp[i][j] = best
+    dist = dp[la][lb]
+    return dist if dist <= max_dist else None
+
+
+def _fuzzy_match_distance(tok: str, candidate: str) -> int | None:
+    """Conservatively match 1 edit for 5+ char words and up to 2 edits for 9+ char words."""
+    if len(tok) < 5 or len(candidate) < 5:
+        return None
+    allow_two = len(tok) >= 9 and len(candidate) >= 8 and "_" not in tok and "_" not in candidate
+    max_dist = 2 if allow_two else 1
+    dist = _damerau_levenshtein(tok, candidate, max_dist=max_dist)
+    if dist is None or dist == 0:
+        return None
+    if dist == 2:
+        same_head = tok[0] == candidate[0]
+        swapped_head = len(tok) >= 2 and len(candidate) >= 2 and tok[:2] == candidate[1::-1]
+        if not (same_head or swapped_head):
+            return None
+    return dist
+
+
+def _augment_nq_with_terms(nq: NormalizedQuestion, extra_terms: set[str]) -> NormalizedQuestion:
+    """Fold fuzzy-resolved canonical terms into NormalizedQuestion for downstream intents/rules."""
+    if not extra_terms:
+        return nq
+    ordered_extra = tuple(sorted(t for t in extra_terms if t))
+    new_tokens = tuple(dict.fromkeys([*nq.tokens, *ordered_extra]))
+    new_stems = tuple(dict.fromkeys([*nq.stems, *(_stem_token(t) for t in ordered_extra)]))
+    new_space_text = " ".join(
+        [nq.space_text, *(t.replace("-", " ") for t in ordered_extra)]
+    ).strip()
+    new_stemmed_space = " ".join(
+        [nq.stemmed_space_text, *(_stem_token(t) for t in ordered_extra)]
+    ).strip()
+    return NormalizedQuestion(
+        raw=nq.raw,
+        lowered_text=nq.lowered_text,
+        space_text=new_space_text,
+        stemmed_space_text=new_stemmed_space,
+        tokens=new_tokens,
+        stems=new_stems,
+        exact_token_set=frozenset(new_tokens),
+        stem_set=frozenset(new_stems),
+        period_tokens=nq.period_tokens,
+        has_period=nq.has_period,
+    )
 
 
 def _phrase_matches(
@@ -385,10 +630,13 @@ def _score_tables_from_glossary(
     nq: NormalizedQuestion,
     glossary: dict[str, Any],
     all_tables: list[str],
-) -> tuple[dict[str, float], set[str]]:
-    """Score tables using weighted glossary matches plus 1-edit typo fallback."""
+    all_cards: dict[str, TableContext] | None = None,
+) -> tuple[dict[str, float], set[str], set[str], set[str]]:
+    """Score tables via glossary terms, fuzzy typo matching, and explicit schema column hits."""
     scores: dict[str, float] = {tbl: 0.0 for tbl in all_tables}
     matched_tokens: set[str] = set()
+    fuzzy_resolved_terms: set[str] = set()
+    column_matched_tables: set[str] = set()
     scored_canonicals: set[str] = set()
     single_word_terms: dict[str, dict[str, float]] = {}
 
@@ -399,7 +647,13 @@ def _score_tables_from_glossary(
         if not case_sensitive and " " not in phrase and "-" not in phrase and len(phrase) >= 5:
             single_word_terms[phrase.lower()] = weights
 
-        canonical = phrase if case_sensitive else _stem_token(phrase.lower())
+        if case_sensitive:
+            canonical = phrase
+        else:
+            norm_words = phrase.lower().replace("-", " ").split()
+            canonical = (
+                " ".join(_stem_token(w) for w in norm_words) if norm_words else phrase.lower()
+            )
         if canonical in scored_canonicals:
             continue
 
@@ -412,37 +666,89 @@ def _score_tables_from_glossary(
             if not case_sensitive:
                 matched_tokens.add(canonical)
 
-    # Deterministic 1-edit misspelling fallback on unmatched tokens of length >= 5.
-    for tok in nq.tokens:
-        if len(tok) < 5 or tok in TYPO_STOPWORDS or tok in matched_tokens:
+    # Deterministic conservative fuzzy fallback: dist 1 for 5+ chars, dist 2 for 9+ chars.
+    sorted_terms = sorted(
+        single_word_terms.items(),
+        key=lambda item: (-max((float(w) for w in item[1].values()), default=0.0), item[0]),
+    )
+    for raw_tok in nq.tokens:
+        stem_tok = _stem_token(raw_tok)
+        if raw_tok in TYPO_STOPWORDS or stem_tok in TYPO_STOPWORDS:
             continue
-        if _stem_token(tok) in matched_tokens:
+        if raw_tok in matched_tokens or stem_tok in matched_tokens:
             continue
-        for term, weights in sorted(single_word_terms.items()):
-            if _damerau_levenshtein_is_one(tok, term):
-                canonical = _stem_token(term)
-                if canonical not in scored_canonicals:
-                    for tbl, weight in weights.items():
-                        if tbl in scores:
-                            scores[tbl] += float(weight) * 0.85
-                    scored_canonicals.add(canonical)
-                matched_tokens.add(term)
-                break
+        candidates_to_try = [t for t in dict.fromkeys((raw_tok, stem_tok)) if len(t) >= 5]
+        if not candidates_to_try:
+            continue
 
-    return scores, matched_tokens
+        best_match: tuple[int, float, str, dict[str, float]] | None = None
+        for probe in candidates_to_try:
+            for term, weights in sorted_terms:
+                dist = _fuzzy_match_distance(probe, term)
+                if dist is not None:
+                    top_w = max((float(w) for w in weights.values()), default=0.0)
+                    cand_tuple = (dist, -top_w, term, weights)
+                    if best_match is None or cand_tuple[:3] < best_match[:3]:
+                        best_match = cand_tuple
+        if best_match is not None:
+            dist, _, term, weights = best_match
+            penalty = 0.85 if dist == 1 else 0.70
+            canonical = _stem_token(term)
+            if canonical not in scored_canonicals:
+                for tbl, weight in weights.items():
+                    if tbl in scores:
+                        scores[tbl] += float(weight) * penalty
+                scored_canonicals.add(canonical)
+            matched_tokens.add(term)
+            fuzzy_resolved_terms.add(term)
+
+    # Generalized column-name triggers from schema_cards.json (snake_case columns).
+    if all_cards:
+        col_owners: dict[str, set[str]] = {}
+        for tbl_name, card in all_cards.items():
+            for col in card.columns:
+                cname = col.name.lower()
+                if "_" in cname:
+                    col_owners.setdefault(cname, set()).add(tbl_name)
+
+        for col_name, owners in sorted(col_owners.items()):
+            if col_name not in nq.exact_token_set:
+                continue
+            if col_name == "outlet_code":
+                target_tables = {"outlets"}
+            elif col_name in {
+                "officer_id",
+                "officer_name",
+                "outlet_head_id",
+                "cluster_head_id",
+                "zonal_head_id",
+            }:
+                target_tables = (owners & {"group_loans", "individual_loans"}) | {"staff"}
+            elif col_name == "staff_no":
+                target_tables = {"staff"}
+            else:
+                target_tables = set(owners)
+
+            for tbl in target_tables:
+                if tbl in scores:
+                    scores[tbl] = max(scores[tbl], 4.0)
+                    column_matched_tables.add(tbl)
+
+    return scores, matched_tokens, fuzzy_resolved_terms, column_matched_tables
 
 
 def _link_values_with_typo_fallback(
     nq: NormalizedQuestion,
     value_index: dict[str, Any],
-) -> list[ValueHint]:
-    """Find categorical value hints via exact lookup plus 1-edit typo matching."""
+) -> tuple[list[ValueHint], set[str]]:
+    """Find categorical value hints via exact lookup plus conservative fuzzy matching."""
     hints = find_value_hints_in_question(
         nq.raw,
         index=value_index,
         filter_ambiguous_prose=True,
     )
     seen: set[tuple[str, str, str]] = {(h.table, h.column, h.canonical_value) for h in hints}
+    fuzzy_entities: set[str] = set()
 
     value_map: dict[str, list[dict[str, str]]] = value_index.get("value_to_columns", {})
     entity_columns = {
@@ -464,22 +770,30 @@ def _link_values_with_typo_fallback(
 
     raw_word_tokens = re.findall(r"[a-z0-9_-]+", nq.raw.lower())
     for tok in dict.fromkeys(raw_word_tokens):
-        if len(tok) < 5 or tok in TYPO_STOPWORDS or tok in value_map:
+        stem_tok = _stem_token(tok)
+        if len(tok) < 5 or tok in TYPO_STOPWORDS or stem_tok in TYPO_STOPWORDS:
             continue
-        if _stem_token(tok) in value_map:
+        if tok in value_map or stem_tok in value_map:
             continue
+        best_hit: tuple[int, str] | None = None
         for key in candidate_keys:
-            if _damerau_levenshtein_is_one(tok, key):
-                for hint in lookup_value(key, index=value_index):
-                    if hint.column not in entity_columns:
-                        continue
-                    dedup_key = (hint.table, hint.column, hint.canonical_value)
-                    if dedup_key not in seen:
-                        seen.add(dedup_key)
-                        hints.append(hint.model_copy(update={"query_term": f"{tok} (~{key})"}))
-                break
+            dist = _fuzzy_match_distance(tok, key)
+            if dist is not None:
+                cand = (dist, key)
+                if best_hit is None or cand < best_hit:
+                    best_hit = cand
+        if best_hit is not None:
+            _, matched_key = best_hit
+            fuzzy_entities.add(matched_key)
+            for hint in lookup_value(matched_key, index=value_index):
+                if hint.column not in entity_columns:
+                    continue
+                dedup_key = (hint.table, hint.column, hint.canonical_value)
+                if dedup_key not in seen:
+                    seen.add(dedup_key)
+                    hints.append(hint.model_copy(update={"query_term": f"{tok} (~{matched_key})"}))
 
-    return hints
+    return hints, fuzzy_entities
 
 
 def _detect_intent_flags(
@@ -757,6 +1071,67 @@ def _detect_intent_flags(
     money_unit_intent = has_explicit_money or (has_payout_action and not is_count_only)
     period_filter_intent = nq.has_period
 
+    staff_role_intent = any(
+        _phrase_matches(p, nq, case_sensitive=(p in {"GO", "OH"}))
+        for p in (
+            "officer",
+            "officers",
+            "officer_id",
+            "officer_name",
+            "loan officer",
+            "group officer",
+            "individual officer",
+            "group-loan officer",
+            "individual-loan officer",
+            "io",
+            "GO",
+            "OH",
+            "ch",
+            "zh",
+            "oversaw",
+            "oversee",
+            "oversees",
+            "overseeing",
+            "head",
+            "heads",
+            "manager",
+            "managers",
+            "manager_id",
+            "zonal head",
+            "cluster head",
+            "outlet head",
+            "outlet_head_id",
+            "cluster_head_id",
+            "zonal_head_id",
+            "staff",
+            "staff_no",
+            "full_name",
+            "employee",
+            "employees",
+            "headcount",
+            "workforce",
+            "manpower",
+            "supervisor",
+            "subordinate",
+            "subordinates",
+            "direct report",
+            "direct reports",
+            "reports to",
+            "report directly",
+            "reporting",
+            "on roll",
+            "on-roll",
+            "onroll",
+            "in service",
+            "separated",
+            "resigned",
+            "attrition",
+            "joined_on",
+            "exit_date",
+            "staff_status",
+        )
+    )
+
     return {
         "cross_loan_type": cross_loan_type,
         "group_only": group_only,
@@ -766,6 +1141,7 @@ def _detect_intent_flags(
         "target_only": target_only,
         "overdue_intent": overdue_intent,
         "attendance_intent": attendance_intent,
+        "staff_role": staff_role_intent,
         "money_unit": money_unit_intent,
         "period_filter": period_filter_intent,
     }
@@ -779,10 +1155,99 @@ def _select_rules(
     value_hints: list[ValueHint],
     config: SelectorConfig,
 ) -> tuple[list[RuleSpec], int]:
-    """Select business rules via trigger match or always-relevant table flag, capping low-weight."""
+    """Select business rules toward high recall, keeping low-weight contextual rule cap."""
     selected_set = set(selected_tables)
     has_loan_table = bool(selected_set & {"group_loans", "individual_loans"})
     is_multi_table = len(selected_set) > 1
+
+    stage_status_terms = (
+        "stage",
+        "stage_status",
+        "file_status",
+        "status",
+        "summary_status",
+        "workflow",
+        "pipeline",
+        "settled",
+        "declined",
+        "exception",
+        "on hold",
+        "enrolment",
+        "enrollment",
+        "enrol",
+        "enrolled",
+        "bureau",
+        "bureau check",
+        "training",
+        "group training",
+        "validation",
+        "group validation",
+        "credit review",
+        "credit ok",
+        "ops check",
+        "underwriting",
+        "underwritten",
+        "lead",
+        "wip",
+        "rjct",
+        "DONE",
+        "active",
+        "ready",
+        "paid",
+        "paid out",
+        "payout",
+        "disburse",
+        "disbursed",
+        "disbursement",
+        "disbursal",
+        "approved",
+        "sanctioned",
+        "requested",
+        "assessed",
+        "proposed",
+        "applied",
+        "reject",
+        "rejected",
+        "rejection",
+        "reject_reason",
+        "reject_remarks",
+        "rejected_by",
+        "stuck",
+    )
+    has_stage_status_concept = any(
+        _phrase_matches(p, nq, case_sensitive=(p in {"DONE"})) for p in stage_status_terms
+    )
+    has_date_concept = intents.get("period_filter", False) or any(
+        _phrase_matches(p, nq)
+        for p in (
+            "created_ts",
+            "ready_at",
+            "paid_at",
+            "rejected_at",
+            "applied_at",
+            "payout_at",
+            "underwritten_at",
+            "as_of_date",
+            "target_day",
+            "attendance_date",
+            "joined_on",
+            "exit_date",
+            "opened_on",
+            "date",
+            "dates",
+            "month",
+            "week",
+            "day",
+            "year",
+            "mtd",
+            "turnaround",
+            "tat",
+        )
+    )
+    has_officer_concept = intents.get("staff_role", False) or any(
+        _phrase_matches(p, nq) for p in ("underwriter", "underwriter_id")
+    )
+    has_recall_concept = has_stage_status_concept or has_date_concept or has_officer_concept
 
     matched_candidates: list[tuple[RuleSpec, int, bool]] = []
 
@@ -799,43 +1264,35 @@ def _select_rules(
             )
         )
         is_always_relevant = bool(set(rule.always_relevant_tables) & selected_set)
-
-        # Join rules apply when 2+ tables are selected with their hub, or on staff self-join.
-        if rule.category == "joins":
-            if rule.id == "rule_joins_outlet_id":
-                if not is_multi_table or "outlets" not in selected_set:
-                    continue
-            elif rule.id == "rule_joins_staff_and_snapshots":
-                is_self_join_query = "staff" in selected_set and any(
-                    _phrase_matches(p, nq)
-                    for p in (
-                        "manager",
-                        "manager_id",
-                        "reports to",
-                        "report directly",
-                        "reporting",
-                        "supervisor",
-                    )
-                )
-                if not is_self_join_query and (not is_multi_table or "staff" not in selected_set):
-                    continue
-            if trigger_hits == 0:
-                trigger_hits = 1
+        related_selected = bool(set(rule.related_tables) & selected_set)
 
         # Trigger hits apply only when at least one related table is in the selected set.
-        trigger_applies = trigger_hits > 0 and (
-            not selected_set or bool(set(rule.related_tables) & selected_set)
-        )
+        trigger_applies = trigger_hits > 0 and (not selected_set or related_selected)
 
-        # Domain intent safety triggers tied strictly to relevant selected tables.
+        # Loosened recall gates and domain intent safety triggers.
         intent_applies = False
+        if (
+            rule.id
+            in {
+                "rule_joins_outlet_id",
+                "rule_joins_staff_and_snapshots",
+                "rule_stage_workflows",
+            }
+            and related_selected
+        ):
+            if has_recall_concept or trigger_hits > 0:
+                intent_applies = True
+            elif rule.id == "rule_joins_outlet_id" and is_multi_table and "outlets" in selected_set:
+                intent_applies = True
+            elif (
+                rule.id == "rule_joins_staff_and_snapshots"
+                and is_multi_table
+                and "staff" in selected_set
+            ):
+                intent_applies = True
         if intents.get("money_unit") and rule.id == "rule_currency_units_and_rupee_to_crore":
             intent_applies = True
-        if (
-            intents.get("period_filter")
-            and has_loan_table
-            and rule.id == "rule_event_timestamps_over_stage"
-        ):
+        if has_date_concept and has_loan_table and rule.id == "rule_event_timestamps_over_stage":
             intent_applies = True
         if intents.get("cross_loan_type") and rule.id in {
             "rule_paid_out_definition",
@@ -1068,18 +1525,21 @@ def select_context(
             ),
         )
 
-    # Step 1b: Glossary keyword scoring.
+    # Step 1b: Glossary keyword scoring, fuzzy typo resolution, and column-name hits.
     if cfg.use_keywords:
-        scores, _ = _score_tables_from_glossary(nq, glossary=glossary, all_tables=all_table_names)
+        scores, _, glossary_fuzzy, column_matched_tables = _score_tables_from_glossary(
+            nq, glossary=glossary, all_tables=all_table_names, all_cards=all_cards
+        )
     else:
         scores = {name: 0.0 for name in all_table_names}
+        glossary_fuzzy = set()
+        column_matched_tables = set()
 
     # Step 1c: Value linking + table score boost.
-    raw_value_hints = (
-        _link_values_with_typo_fallback(nq, value_index=value_index)
-        if cfg.use_value_linking
-        else []
-    )
+    if cfg.use_value_linking:
+        raw_value_hints, entity_fuzzy = _link_values_with_typo_fallback(nq, value_index=value_index)
+    else:
+        raw_value_hints, entity_fuzzy = [], set()
     if cfg.use_value_linking and raw_value_hints:
         table_boosts: dict[str, float] = {}
         for hint in raw_value_hints:
@@ -1096,8 +1556,10 @@ def select_context(
         for tbl, boost in table_boosts.items():
             scores[tbl] += boost
 
-    # Step 1f: Intent detection and loan-type / geo adjustments.
-    intents = _detect_intent_flags(nq, raw_value_hints) if cfg.use_intent_flags else {}
+    nq_effective = _augment_nq_with_terms(nq, glossary_fuzzy | entity_fuzzy)
+
+    # Step 1f: Intent detection and loan-type / geo / staff adjustments.
+    intents = _detect_intent_flags(nq_effective, raw_value_hints) if cfg.use_intent_flags else {}
     active_intent_flags = sorted(k for k, v in intents.items() if v)
 
     if cfg.use_intent_flags:
@@ -1108,9 +1570,11 @@ def select_context(
             scores["group_loans"] += 2.0
             # Suppress generic shared-loan score on individual_loans when query is group-only.
             scores["individual_loans"] = 0.0
+            column_matched_tables.discard("individual_loans")
         elif intents.get("individual_only"):
             scores["individual_loans"] += 2.0
             scores["group_loans"] = 0.0
+            column_matched_tables.discard("group_loans")
 
         if intents.get("geo_aggregation"):
             scores["outlets"] += 3.0
@@ -1121,10 +1585,14 @@ def select_context(
         if intents.get("target_only"):
             scores["group_loans"] = 0.0
             scores["individual_loans"] = 0.0
+            column_matched_tables.discard("group_loans")
+            column_matched_tables.discard("individual_loans")
         if intents.get("overdue_intent"):
             scores["overdue_daily"] += 2.5
         if intents.get("attendance_intent"):
             scores["staff_attendance"] += 2.5
+        if intents.get("staff_role"):
+            scores["staff"] += 3.0
 
     top_score = max(scores.values(), default=0.0)
     cutoff = max(cfg.min_table_score, top_score * cfg.relative_score_ratio)
@@ -1132,12 +1600,20 @@ def select_context(
         name for name in all_table_names if top_score > 0.0 and scores[name] >= cutoff
     ]
 
-    # Force mandatory tables for detected intents before join expansion.
+    # Include non-suppressed column-matched and mandatory intent tables before join expansion.
+    if cfg.use_keywords and column_matched_tables and initial_selected:
+        for tbl in sorted(column_matched_tables):
+            if tbl not in initial_selected and scores.get(tbl, 0.0) > 0.0:
+                initial_selected.append(tbl)
     if cfg.use_intent_flags and initial_selected:
         if intents.get("cross_loan_type"):
             for tbl in ("group_loans", "individual_loans"):
                 if tbl not in initial_selected:
                     initial_selected.append(tbl)
+        elif intents.get("group_only") and "group_loans" not in initial_selected:
+            initial_selected.append("group_loans")
+        elif intents.get("individual_only") and "individual_loans" not in initial_selected:
+            initial_selected.append("individual_loans")
         if intents.get("geo_aggregation") and "outlets" not in initial_selected:
             initial_selected.append("outlets")
         if intents.get("target_achievement") and "outlet_targets" not in initial_selected:
@@ -1148,6 +1624,12 @@ def select_context(
             and "outlets" not in initial_selected
         ):
             initial_selected.append("outlets")
+        if intents.get("overdue_intent") and "overdue_daily" not in initial_selected:
+            initial_selected.append("overdue_daily")
+        if intents.get("attendance_intent") and "staff_attendance" not in initial_selected:
+            initial_selected.append("staff_attendance")
+        if intents.get("staff_role") and "staff" not in initial_selected:
+            initial_selected.append("staff")
         initial_selected = sorted(set(initial_selected))
 
     # Step 1i: Confidence and fallback check.
@@ -1193,7 +1675,7 @@ def select_context(
 
         if cfg.use_rule_selection:
             selected_rules, dropped_low_rules = _select_rules(
-                nq=nq,
+                nq=nq_effective,
                 all_rules=all_rules,
                 selected_tables=final_table_names,
                 intents=intents,
@@ -1208,13 +1690,13 @@ def select_context(
     for name in final_table_names:
         card = all_cards[name]
         if cfg.column_prune:
-            card = _prune_table_columns(card, nq=nq, value_hints=filtered_value_hints)
+            card = _prune_table_columns(card, nq=nq_effective, value_hints=filtered_value_hints)
         selected_tables.append(card)
 
     # Step 1h: Top 2-3 few-shot examples.
     selected_rule_ids = {r.id for r in selected_rules}
     selected_examples = _select_top_examples(
-        nq=nq,
+        nq=nq_effective,
         all_examples=all_examples,
         selected_tables=final_table_names,
         selected_rule_ids=selected_rule_ids,

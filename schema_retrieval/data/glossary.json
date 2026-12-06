@@ -55,8 +55,29 @@
     {
       "phrase": "loan",
       "tables": {
-        "group_loans": 1.4,
-        "individual_loans": 1.4
+        "group_loans": 2.0,
+        "individual_loans": 2.0
+      }
+    },
+    {
+      "phrase": "approval",
+      "tables": {
+        "group_loans": 2.5,
+        "individual_loans": 2.5
+      }
+    },
+    {
+      "phrase": "approved",
+      "tables": {
+        "group_loans": 2.5,
+        "individual_loans": 2.5
+      }
+    },
+    {
+      "phrase": "closed",
+      "tables": {
+        "group_loans": 1.8,
+        "individual_loans": 1.8
       }
     },
     {
@@ -189,7 +210,8 @@
       "phrase": "officer_name",
       "tables": {
         "group_loans": 2.2,
-        "individual_loans": 2.2
+        "individual_loans": 2.2,
+        "staff": 2.8
       }
     },
     {
@@ -662,6 +684,66 @@
       "phrase": "summary_status",
       "tables": {
         "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "proposed_amt",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "assessed_amt",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "sanctioned_amt",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "turnaround",
+      "tables": {
+        "individual_loans": 2.4
+      }
+    },
+    {
+      "phrase": "tat",
+      "tables": {
+        "individual_loans": 2.4
+      }
+    },
+    {
+      "phrase": "application number",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "file status",
+      "tables": {
+        "individual_loans": 3.6
+      }
+    },
+    {
+      "phrase": "loan ref",
+      "tables": {
+        "group_loans": 3.6
+      }
+    },
+    {
+      "phrase": "enrol",
+      "tables": {
+        "group_loans": 3.0
+      }
+    },
+    {
+      "phrase": "enrolled",
+      "tables": {
+        "group_loans": 3.0
       }
     },
     {
@@ -1695,6 +1777,172 @@
       "phrase": "manager - business mis",
       "tables": {
         "staff": 3.8
+      }
+    },
+    {
+      "phrase": "oversaw",
+      "tables": {
+        "group_loans": 1.2,
+        "individual_loans": 1.2,
+        "staff": 2.8
+      }
+    },
+    {
+      "phrase": "oversee",
+      "tables": {
+        "group_loans": 1.2,
+        "individual_loans": 1.2,
+        "staff": 2.8
+      }
+    },
+    {
+      "phrase": "supervise",
+      "tables": {
+        "staff": 3.0
+      }
+    },
+    {
+      "phrase": "managed",
+      "tables": {
+        "staff": 2.6
+      }
+    },
+    {
+      "phrase": "subordinate",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "direct report",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "direct reports",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "designation",
+      "tables": {
+        "staff": 3.2
+      }
+    },
+    {
+      "phrase": "employee id",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "hired",
+      "tables": {
+        "staff": 3.2
+      }
+    },
+    {
+      "phrase": "onroll",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "opening date",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "established",
+      "tables": {
+        "outlets": 2.8
+      }
+    },
+    {
+      "phrase": "geography",
+      "tables": {
+        "outlets": 3.0
+      }
+    },
+    {
+      "phrase": "region",
+      "tables": {
+        "outlets": 2.8
+      }
+    },
+    {
+      "phrase": "target achievement",
+      "tables": {
+        "outlet_targets": 4.0
+      }
+    },
+    {
+      "phrase": "target vs actual",
+      "tables": {
+        "outlet_targets": 4.0
+      }
+    },
+    {
+      "phrase": "actual vs target",
+      "tables": {
+        "outlet_targets": 4.0
+      }
+    },
+    {
+      "phrase": "attainment",
+      "tables": {
+        "outlet_targets": 3.4
+      }
+    },
+    {
+      "phrase": "slippage",
+      "tables": {
+        "overdue_daily": 3.6
+      }
+    },
+    {
+      "phrase": "non-performing",
+      "tables": {
+        "overdue_daily": 3.4
+      }
+    },
+    {
+      "phrase": "90 plus",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "weekly off",
+      "tables": {
+        "staff_attendance": 3.4
+      }
+    },
+    {
+      "phrase": "absences",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "absentees",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "roster",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "phrase": "muster",
+      "tables": {
+        "staff_attendance": 3.2
       }
     }
   ]
