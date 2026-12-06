@@ -178,6 +178,52 @@
       }
     },
     {
+      "phrase": "officer_id",
+      "tables": {
+        "group_loans": 2.2,
+        "individual_loans": 2.2,
+        "staff": 2.8
+      }
+    },
+    {
+      "phrase": "officer_name",
+      "tables": {
+        "group_loans": 2.2,
+        "individual_loans": 2.2
+      }
+    },
+    {
+      "phrase": "outlet_head_id",
+      "tables": {
+        "group_loans": 2.2,
+        "individual_loans": 2.2,
+        "staff": 2.8
+      }
+    },
+    {
+      "phrase": "cluster_head_id",
+      "tables": {
+        "group_loans": 2.2,
+        "individual_loans": 2.2,
+        "staff": 2.8
+      }
+    },
+    {
+      "phrase": "zonal_head_id",
+      "tables": {
+        "group_loans": 2.2,
+        "individual_loans": 2.2,
+        "staff": 2.8
+      }
+    },
+    {
+      "phrase": "borrower",
+      "tables": {
+        "group_loans": 1.5,
+        "individual_loans": 1.5
+      }
+    },
+    {
       "phrase": "group loan",
       "tables": {
         "group_loans": 4.2
@@ -338,6 +384,54 @@
       "phrase": "loan_ref",
       "tables": {
         "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "group lending",
+      "tables": {
+        "group_loans": 4.0
+      }
+    },
+    {
+      "phrase": "on hold",
+      "tables": {
+        "group_loans": 3.4
+      }
+    },
+    {
+      "phrase": "exception",
+      "tables": {
+        "group_loans": 3.0
+      }
+    },
+    {
+      "phrase": "requested",
+      "tables": {
+        "group_loans": 2.8
+      }
+    },
+    {
+      "phrase": "bureau",
+      "tables": {
+        "group_loans": 3.2
+      }
+    },
+    {
+      "phrase": "validation",
+      "tables": {
+        "group_loans": 3.2
+      }
+    },
+    {
+      "phrase": "training",
+      "tables": {
+        "group_loans": 3.0
+      }
+    },
+    {
+      "phrase": "reject reason",
+      "tables": {
+        "group_loans": 3.8
       }
     },
     {
@@ -547,6 +641,73 @@
       }
     },
     {
+      "phrase": "individual lending",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "underwritten_at",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "underwriter_id",
+      "tables": {
+        "individual_loans": 4.2
+      }
+    },
+    {
+      "phrase": "summary_status",
+      "tables": {
+        "individual_loans": 4.0
+      }
+    },
+    {
+      "phrase": "sanction",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "assessment",
+      "tables": {
+        "individual_loans": 3.0
+      }
+    },
+    {
+      "phrase": "remarks",
+      "tables": {
+        "individual_loans": 3.0
+      }
+    },
+    {
+      "phrase": "reject remarks",
+      "tables": {
+        "individual_loans": 3.8
+      }
+    },
+    {
+      "phrase": "new to bank",
+      "tables": {
+        "individual_loans": 3.4
+      }
+    },
+    {
+      "phrase": "repeat",
+      "tables": {
+        "individual_loans": 3.0
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "LEAD",
+      "tables": {
+        "individual_loans": 3.2
+      }
+    },
+    {
       "phrase": "target",
       "tables": {
         "outlet_targets": 4.2
@@ -616,6 +777,48 @@
       "phrase": "shortfall",
       "tables": {
         "outlet_targets": 3.2
+      }
+    },
+    {
+      "phrase": "daily target",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "monthly target",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "mtd target",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "month-to-date target",
+      "tables": {
+        "outlet_targets": 4.2
+      }
+    },
+    {
+      "phrase": "vs target",
+      "tables": {
+        "outlet_targets": 3.8
+      }
+    },
+    {
+      "phrase": "against target",
+      "tables": {
+        "outlet_targets": 3.8
+      }
+    },
+    {
+      "phrase": "budget",
+      "tables": {
+        "outlet_targets": 2.8
       }
     },
     {
@@ -756,6 +959,119 @@
       }
     },
     {
+      "phrase": "absenteeism",
+      "tables": {
+        "staff_attendance": 4.5
+      }
+    },
+    {
+      "phrase": "absentee",
+      "tables": {
+        "staff_attendance": 4.2
+      }
+    },
+    {
+      "phrase": "present rate",
+      "tables": {
+        "staff_attendance": 4.2
+      }
+    },
+    {
+      "phrase": "attendance rate",
+      "tables": {
+        "staff_attendance": 4.5
+      }
+    },
+    {
+      "phrase": "attendance pct",
+      "tables": {
+        "staff_attendance": 4.5
+      }
+    },
+    {
+      "phrase": "casual leave",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "sick leave",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "leave without pay",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "unpaid leave",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "half-day",
+      "tables": {
+        "staff_attendance": 3.8
+      }
+    },
+    {
+      "phrase": "public holiday",
+      "tables": {
+        "staff_attendance": 3.6
+      }
+    },
+    {
+      "phrase": "not yet joined",
+      "tables": {
+        "staff_attendance": 3.6
+      }
+    },
+    {
+      "phrase": "already left",
+      "tables": {
+        "staff": 2.6,
+        "staff_attendance": 3.4
+      }
+    },
+    {
+      "phrase": "attendance credit",
+      "tables": {
+        "staff_attendance": 4.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "NJ",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "EXT",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "WO",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
+      "case_sensitive": true,
+      "phrase": "PH",
+      "tables": {
+        "staff_attendance": 3.2
+      }
+    },
+    {
       "phrase": "overdue",
       "tables": {
         "overdue_daily": 4.5
@@ -855,6 +1171,102 @@
       "phrase": "outlet_head",
       "tables": {
         "overdue_daily": 3.5
+      }
+    },
+    {
+      "phrase": "dues_today",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "dues_mtd",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "cured_today",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "cured_mtd",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "opening_1_30",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "opening_31_60",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "opening_61_90",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "opening_90_plus",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "loan_type",
+      "tables": {
+        "overdue_daily": 3.6
+      }
+    },
+    {
+      "phrase": "cure rate",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "cured accounts",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "overdue stock",
+      "tables": {
+        "overdue_daily": 4.2
+      }
+    },
+    {
+      "phrase": "arrears",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "npa",
+      "tables": {
+        "overdue_daily": 3.6
+      }
+    },
+    {
+      "phrase": "default rate",
+      "tables": {
+        "overdue_daily": 3.8
+      }
+    },
+    {
+      "phrase": "days past due",
+      "tables": {
+        "overdue_daily": 4.0
       }
     },
     {
@@ -981,6 +1393,30 @@
       "phrase": "state_name",
       "tables": {
         "outlets": 3.8
+      }
+    },
+    {
+      "phrase": "principal outstanding",
+      "tables": {
+        "outlets": 3.2
+      }
+    },
+    {
+      "phrase": "outstanding",
+      "tables": {
+        "outlets": 2.8
+      }
+    },
+    {
+      "phrase": "opened",
+      "tables": {
+        "outlets": 2.8
+      }
+    },
+    {
+      "phrase": "strongest",
+      "tables": {
+        "outlets": 2.4
       }
     },
     {
@@ -1185,6 +1621,80 @@
       "phrase": "zh",
       "tables": {
         "staff": 3.2
+      }
+    },
+    {
+      "phrase": "headcount",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "workforce",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "manpower",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "reports to",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "report directly",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "reporting",
+      "tables": {
+        "staff": 3.0
+      }
+    },
+    {
+      "phrase": "supervisor",
+      "tables": {
+        "staff": 3.6
+      }
+    },
+    {
+      "phrase": "joining",
+      "tables": {
+        "staff": 3.0
+      }
+    },
+    {
+      "phrase": "group-loan officer",
+      "tables": {
+        "group_loans": 2.4,
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "individual-loan officer",
+      "tables": {
+        "individual_loans": 2.4,
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "head - lending business",
+      "tables": {
+        "staff": 3.8
+      }
+    },
+    {
+      "phrase": "manager - business mis",
+      "tables": {
+        "staff": 3.8
       }
     }
   ]

@@ -17,11 +17,11 @@ Every response is validated once against `RetrievalContext` in [`models.py`](../
 | `question` | `string` | Trimmed natural-language input question. |
 | `tables` | `list[TableContext]` | Selected table schema cards with `name`, `description`, `columns`, `key_columns`, and `keywords`. |
 | `join_hints` | `list[JoinHint]` | Exact SQL join conditions filtered strictly to pairs within the selected `tables`. |
-| `rules` | `list[RuleSpec]` | Relevant business rules, schema gotchas, and SQL formula templates. |
+| `rules` | `list[RuleSpec]` | Relevant business rules, schema gotchas, and SQL formula templates (`always_relevant_tables` and `weight` are additive metadata fields). |
 | `value_hints` | `list[ValueHint]` | Case-aware categorical value matches detected for the selected tables (`query_term`, `matched_value`, `table`, `column`, `canonical_value`, `case_note`). |
 | `examples` | `list[ExampleSpec]` | Top 2–3 matching reference questions with SQL queries verified executable against PostgreSQL (`answers_verified: false`). |
 | `confidence` | `float` (`0.0..1.0`) | Retrieval confidence computed from top table score and margin over unselected tables. |
-| `debug` | `RetrievalDebug` | Mode, item counts, and optional Day 2 diagnostics (`table_scores`, `selected_tables_before_join`, `bridge_tables_added`, `intent_flags`, `fallback_reason`, `column_prune_enabled`, `normalized_question`). |
+| `debug` | `RetrievalDebug` | Mode, item counts, and optional diagnostics (`table_scores`, `selected_tables_before_join`, `bridge_tables_added`, `intent_flags`, `fallback_reason`, `column_prune_enabled`, `normalized_question`, `low_weight_rules_dropped`). |
 | `scores` | `dict[str, float]` *(optional)* | Per-table relevance scores assigned by the Day 2 selector. |
 
 ## Day 2 Retrieval Behavior
@@ -447,6 +447,11 @@ The sample payload below validates against `RetrievalContext`:
           "title": "Join Hint Count",
           "type": "integer"
         },
+        "low_weight_rules_dropped": {
+          "default": 0,
+          "title": "Low Weight Rules Dropped",
+          "type": "integer"
+        },
         "mode": {
           "title": "Mode",
           "type": "string"
@@ -497,6 +502,13 @@ The sample payload below validates against `RetrievalContext`:
     "RuleSpec": {
       "description": "Business rule or metric formula snippet.",
       "properties": {
+        "always_relevant_tables": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Always Relevant Tables",
+          "type": "array"
+        },
         "category": {
           "title": "Category",
           "type": "string"
@@ -536,6 +548,12 @@ The sample payload below validates against `RetrievalContext`:
           "minItems": 1,
           "title": "Trigger Keywords",
           "type": "array"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
         }
       },
       "required": [

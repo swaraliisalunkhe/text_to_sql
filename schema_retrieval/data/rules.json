@@ -1,6 +1,7 @@
 {
   "rules": [
     {
+      "always_relevant_tables": [],
       "category": "joins",
       "formula_template": null,
       "id": "rule_joins_outlet_id",
@@ -22,9 +23,11 @@
         "state",
         "tier",
         "zone"
-      ]
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "joins",
       "formula_template": null,
       "id": "rule_joins_staff_and_snapshots",
@@ -40,36 +43,50 @@
         "ch",
         "cluster_head_id",
         "manager",
+        "manager_id",
         "officer",
         "officer_id",
+        "officer_name",
         "oh",
         "outlet_head_id",
         "staff",
         "staff_no",
         "zh",
         "zonal_head_id"
-      ]
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "schema_gotcha",
       "formula_template": null,
       "id": "rule_individual_zone_and_summary_status",
       "related_tables": [
-        "group_loans",
-        "individual_loans",
-        "outlets"
+        "individual_loans"
       ],
       "text": "In individual_loans, zone is stored in UPPER CASE (e.g., 'DECCAN') under column name zone, while outlets and group_loans use zone_name in normal case (e.g., 'Deccan'). Ignore individual_loans.summary_status because it contains NULLs; use stage and file_status instead.",
       "trigger_keywords": [
+        "customer_segment",
         "deccan",
-        "individual",
+        "file_status",
+        "grd",
+        "ntb",
+        "rejected",
+        "rejected_by",
+        "rejection",
+        "rjct",
+        "rpt",
+        "sanctioned",
         "summary_status",
         "upper",
+        "wip",
         "zone",
         "zone_name"
-      ]
+      ],
+      "weight": 0.6
     },
     {
+      "always_relevant_tables": [],
       "category": "schema_gotcha",
       "formula_template": null,
       "id": "rule_rejected_by_format",
@@ -79,12 +96,15 @@
       ],
       "text": "rejected_by format differs by loan table: group_loans.rejected_by is 'E-<staff_no>' text (with hyphen), whereas individual_loans.rejected_by is 'E<staff_no>' (without hyphen) or 'SYSTEM'.",
       "trigger_keywords": [
-        "reject",
+        "rejected by",
         "rejected_by",
-        "system"
-      ]
+        "system",
+        "who rejected"
+      ],
+      "weight": 0.5
     },
     {
+      "always_relevant_tables": [],
       "category": "workflow",
       "formula_template": null,
       "id": "rule_stage_workflows",
@@ -95,12 +115,14 @@
       "text": "group_loans stage order: Enrolment > Bureau Check > Group Training > Group Validation > Credit Review > Ready > Payout, with stage_status in ('Active', 'On Hold', 'Settled', 'Declined', 'Exception'). individual_loans stage order: LEAD > UNDERWRITING > CREDIT OK > OPS CHECK > PAYOUT, with file_status in ('WIP', 'DONE', 'RJCT').",
       "trigger_keywords": [
         "active",
+        "applied_at",
         "bureau check",
+        "created_ts",
         "credit ok",
         "credit review",
         "declined",
-        "done",
         "enrolment",
+        "enrollment",
         "exception",
         "file_status",
         "group training",
@@ -108,17 +130,18 @@
         "lead",
         "on hold",
         "ops check",
-        "payout",
         "ready",
+        "ready_at",
         "rjct",
-        "settled",
         "stage",
         "stage_status",
         "underwriting",
         "wip"
-      ]
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "definition",
       "formula_template": null,
       "id": "rule_paid_out_definition",
@@ -129,16 +152,22 @@
       "text": "Paid-out definition: for group_loans, require stage = 'Payout' AND stage_status = 'Settled'; for individual_loans, require stage = 'PAYOUT' AND file_status = 'DONE'.",
       "trigger_keywords": [
         "disbursal",
+        "disburse",
         "disbursed",
         "disbursement",
-        "done",
         "paid",
         "paid out",
+        "paid_amt",
+        "paid_at",
         "payout",
+        "payout_amt",
+        "payout_at",
         "settled"
-      ]
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "time_filtering",
       "formula_template": null,
       "id": "rule_event_timestamps_over_stage",
@@ -152,17 +181,17 @@
         "applied_at",
         "became ready",
         "created_ts",
-        "date",
-        "month",
         "paid_at",
         "payout_at",
-        "period",
         "ready",
         "ready_at",
-        "rejected_at"
-      ]
+        "rejected_at",
+        "underwritten_at"
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "taxonomy",
       "formula_template": null,
       "id": "rule_product_codes_and_segments",
@@ -177,19 +206,20 @@
         "grd",
         "grt",
         "int",
-        "loan_product",
-        "new",
         "ntb",
-        "product",
         "repeat",
         "rpt",
-        "scheme",
         "segment",
+        "top up",
         "top-up",
         "topup"
-      ]
+      ],
+      "weight": 0.6
     },
     {
+      "always_relevant_tables": [
+        "outlet_targets"
+      ],
       "category": "formula",
       "formula_template": "SUM(paid_amt) / 10000000.0  -- or SUM(payout_amt) / 1e7",
       "id": "rule_currency_units_and_rupee_to_crore",
@@ -202,20 +232,35 @@
       "text": "Loan amounts (requested_amt, approved_amt, paid_amt, proposed_amt, assessed_amt, sanctioned_amt, payout_amt) are stored in rupees. Targets (group_target, indiv_target) and portfolios (group_portfolio, indiv_portfolio) are stored in crores. 1 crore = 1e7 (10,000,000), 1 lakh = 1e5 (100,000).",
       "trigger_keywords": [
         "amount",
+        "approved_amt",
+        "assessed_amt",
         "crore",
         "crores",
+        "group_portfolio",
+        "group_target",
+        "indiv_portfolio",
+        "indiv_target",
         "lakh",
         "lakhs",
         "paid_amt",
         "payout_amt",
         "portfolio",
+        "proposed_amt",
+        "requested_amt",
         "rupee",
         "rupees",
+        "sanctioned",
+        "sanctioned_amt",
         "target",
-        "unit"
-      ]
+        "unit",
+        "volume"
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [
+        "outlet_targets"
+      ],
       "category": "formula",
       "formula_template": "ROUND(((COALESCE(SUM(payout_rupees), 0) / 10000000.0) / NULLIF(SUM(target_crore), 0) * 100.0)::numeric, 2) AS achievement_pct",
       "id": "rule_targets_daily_and_achievement",
@@ -227,19 +272,28 @@
       ],
       "text": "outlet_targets rows are daily per outlet: monthly target = SUM(target) over the month; MTD target = SUM(target) from month start up to the as-of date. Achievement = payout (converted from rupees to crore by dividing by 1e7) / target (multiply by 100 for achievement %). Aggregate payouts and targets at the same grain (e.g., zone or outlet) before dividing to avoid many-to-many join duplication.",
       "trigger_keywords": [
+        "achieve",
+        "achieved",
         "achievement",
-        "daily",
+        "daily target",
         "goal",
         "group_target",
         "indiv_target",
         "month-to-date",
         "monthly target",
         "mtd",
+        "quota",
+        "shortfall",
         "target",
-        "target_day"
-      ]
+        "target_day",
+        "targets"
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [
+        "overdue_daily"
+      ],
       "category": "formula",
       "formula_template": "ROUND((SUM(overdue_accounts)::numeric / NULLIF(SUM(opening_current), 0) * 100.0), 2) AS overdue_rate_pct  -- filter to a single as_of_date",
       "id": "rule_overdue_daily_stock_and_rate",
@@ -250,19 +304,38 @@
       "text": "In overdue_daily, loan_type is 'JLG' (group) or 'IND' (individual) and outlet_head is 'E-<staff_no> / NAME'. overdue_accounts is a daily STOCK snapshot: NEVER sum overdue_accounts across multiple dates. Overdue rate = overdue_accounts / opening_current on ONE as_of_date, guarding against a zero denominator with NULLIF(..., 0).",
       "trigger_keywords": [
         "as_of_date",
+        "cured",
+        "cured_mtd",
+        "cured_today",
+        "delinquency",
+        "delinquent",
         "dpd",
+        "dues",
+        "dues_mtd",
+        "dues_today",
         "ind",
         "jlg",
         "loan_type",
+        "new_overdue",
+        "opening_1_30",
+        "opening_31_60",
+        "opening_61_90",
+        "opening_90_plus",
         "opening_current",
         "outlet_head",
         "overdue",
         "overdue rate",
         "overdue_accounts",
+        "par",
+        "past due",
         "stock"
-      ]
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [
+        "staff_attendance"
+      ],
       "category": "formula",
       "formula_template": "ROUND((SUM(CASE WHEN attendance_code IN ('PR', 'WO/PR', 'PH/PR') THEN 1.0 WHEN attendance_code IN ('HD', 'HD/CL') THEN 0.5 ELSE 0.0 END) / NULLIF(COUNT(*) FILTER (WHERE attendance_code NOT IN ('WO', 'PH', 'NJ', 'EXT')), 0) * 100.0)::numeric, 2) AS attendance_pct",
       "id": "rule_attendance_credit_and_pct",
@@ -274,24 +347,36 @@
       "text": "Attendance credit weights: PR, WO/PR, PH/PR = 1; HD, HD/CL = 0.5; CL, SL, LWP, AB = 0. EXCLUDE WO, PH, NJ, EXT from scheduled days (denominator). Attendance % = credit / scheduled days * 100. Working days are Mon-Sat; 27 May 2026 is a holiday.",
       "trigger_keywords": [
         "ab",
+        "absence",
         "absent",
+        "absenteeism",
         "attendance",
         "attendance_code",
+        "attendance_date",
         "cl",
         "credit",
         "ext",
+        "half day",
         "hd",
+        "hd/cl",
         "holiday",
+        "leave",
         "lwp",
         "nj",
         "ph",
+        "ph/pr",
         "present",
+        "present rate",
         "scheduled",
         "sl",
-        "wo"
-      ]
+        "unpaid leave",
+        "wo",
+        "wo/pr"
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "formula",
       "formula_template": "ROUND((COUNT(*) FILTER (WHERE file_status = 'RJCT')::numeric / NULLIF(COUNT(*), 0) * 100.0), 2) AS rejection_rate_pct  -- group_loans uses stage_status = 'Declined'",
       "id": "rule_rejection_rate_formula",
@@ -301,17 +386,14 @@
       ],
       "text": "Rejection rate for a period cohorts applications by application timestamp (individual_loans.applied_at or group_loans.created_ts) and divides rejected applications (individual_loans: file_status = 'RJCT'; group_loans: stage_status = 'Declined') by total applications in that cohort, guarding zero denominator with NULLIF.",
       "trigger_keywords": [
-        "applied",
-        "declined",
-        "file_status",
-        "reject",
-        "rejected",
         "rejection",
         "rejection rate",
         "rjct"
-      ]
+      ],
+      "weight": 1.0
     },
     {
+      "always_relevant_tables": [],
       "category": "data_quality",
       "formula_template": null,
       "id": "rule_staff_positions_and_dirty_data",
@@ -322,24 +404,32 @@
       "text": "staff.position contains GO, IO, OH, CH, ZH plus two non-acronym labels 'Head - Lending Business' and 'Manager - Business MIS'. 27 staff intentionally have NULL outlet_code and 1 has NULL manager_id (do not fix; use LEFT JOIN to outlets if all staff must be retained). staff_status is 'In Service' or 'Separated'.",
       "trigger_keywords": [
         "ch",
+        "employee",
+        "employees",
         "exit_date",
         "go",
+        "headcount",
         "in service",
         "io",
         "joined_on",
         "manager_id",
         "null",
+        "officer",
+        "officers",
         "oh",
         "on roll",
         "outlet_code",
         "position",
+        "resigned",
         "separated",
-        "staff",
         "staff_status",
+        "workforce",
         "zh"
-      ]
+      ],
+      "weight": 0.6
     },
     {
+      "always_relevant_tables": [],
       "category": "coverage",
       "formula_template": null,
       "id": "rule_date_coverage",
@@ -353,13 +443,12 @@
       "text": "Data date coverage: group_loans and individual_loans span Apr-Jul 2026; outlet_targets, staff_attendance, and overdue_daily span May-Jul 2026.",
       "trigger_keywords": [
         "april",
+        "available dates",
         "coverage",
-        "date",
-        "july",
-        "june",
-        "may",
-        "range"
-      ]
+        "date range",
+        "span"
+      ],
+      "weight": 0.4
     }
   ]
 }

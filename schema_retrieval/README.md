@@ -24,19 +24,21 @@ from schema_retrieval import retrieve
 ctx = retrieve("How many group loans were paid out in June 2026?")
 ```
 
-## Running the Day 2 Evaluation & Ablations
+## Running the Evaluation & Ablations
 
-Run the deterministic evaluation harness across all 46 questions (`sample`, `dev`, `held_out`) and generate `eval/results.json` and `eval/results.md`:
+Run the deterministic evaluation harness across all 60 questions (`sample`, `dev`, `tuned`, `held_out`, `held_out_2`) and generate `eval/results.json` and `eval/results.md`:
 
 ```powershell
 .\.venv\Scripts\python eval\run_eval.py
 ```
 
 Latest measured summary (`eval/results.md`):
-- **`sample` (10)**: `100.0%` table recall, `100.0%` precision, `100.0%` rule recall, `67.1%` approx token reduction (`chars/4`).
-- **`dev` (18)**: `100.0%` table recall, `92.1%` precision, `100.0%` rule recall, `69.9%` approx token reduction.
-- **`held_out` (18)**: `98.2%` table recall, `91.2%` precision, `95.8%` rule recall, `66.3%` approx token reduction.
-- **All (46)**: `99.3%` table recall vs `100.0%` baseline, `93.5%` precision vs `26.1%`, `67.9%` approx token reduction (`3737` vs `11633` tokens).
+- **`sample` (10)**: `100.0%` table recall, `100.0%` table precision, `100.0%` rule recall, `98.3%` rule precision, `69.8%` approx token reduction (`chars/4`).
+- **`dev` (18)**: `100.0%` table recall, `92.1%` table precision, `100.0%` rule recall, `87.1%` rule precision, `71.8%` approx token reduction.
+- **`tuned` (2)**: `100.0%` table recall, `100.0%` rule recall, `100.0%` rule precision.
+- **`held_out` (16)**: `100.0%` table recall, `96.4%` table precision, `100.0%` rule recall, `93.2%` rule precision, `69.8%` approx token reduction.
+- **`held_out_2` (14, unseen new split)**: `92.9%` table recall, `100.0%` table precision, `90.5%` rule recall, `96.2%` rule precision, `74.1%` approx token reduction.
+- **All (60)**: `98.3%` table recall vs `100.0%` baseline, `95.8%` table precision vs `26.2%`, `97.8%` rule recall, `93.2%` rule precision, `71.4%` approx token reduction (`3431` vs `12003` tokens).
 
 ## Regenerating Data Artifacts (Requires PostgreSQL `.env`)
 
@@ -75,8 +77,8 @@ copy .env.example .env
 
 ## Known Limitations / Assumptions
 
-- **Self-written evaluation set**: The 46 questions in `data/eval_questions.json` were constructed from the domain rules, so metrics are optimistic compared to the 19 hidden grading questions.
-- **Unseen phrasing gaps**: Vocabulary outside `data/glossary.json` (e.g., `"absenteeism"` in held-out `q_45`) can still cause a miss when no bridge or confidence fallback intervenes.
+- **Self-written evaluation set**: The 60 questions in `data/eval_questions.json` were constructed from the domain rules, so metrics are optimistic compared to the 19 hidden grading questions.
+- **Unseen `held_out_2` misses**: Three un-tuned misses remain documented in `eval/results.md` (`q_50` missed `rule_stage_workflows`, `q_52` missed `staff` on `officer_id`, and `q_55` missed `outlets` on `"clustr"`).
 - **No declared DB constraints**: PostgreSQL defines no primary/foreign keys; all joins in `data/join_graph.json` come from documented domain rules.
 - **Answers not ground-truthed**: All 10 queries in `data/examples.json` are `execution_verified: true`, while `answers_verified` is `false`.
 - **Approximate token metric**: Context reduction in `eval/results.md` uses `len(json.dumps(...)) / 4`, not a model-specific tokenizer.

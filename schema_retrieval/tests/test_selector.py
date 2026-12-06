@@ -143,3 +143,100 @@ def test_optional_llm_fallback_disabled_missing_key_and_mocked(
     assert mock_res["skipped"] is False
     assert mock_res["tables"] == ["group_loans", "outlets"]
     assert "Available tables:" in captured["prompt"]
+
+
+def test_absence_synonyms_and_present_rate_retrieve_attendance() -> None:
+    """Absence/leave/present-rate synonyms retrieve staff_attendance and attendance rule."""
+    for question in (
+        "Which cluster has the highest staff headcount and lowest absenteeism in July?",
+        "What was the employee present rate across states in June 2026?",
+        "Count unpaid leave days by outlet in May 2026.",
+    ):
+        result = retrieve(question)
+        tables = {t["name"] for t in result["tables"]}
+        rules = {r["id"] for r in result["rules"]}
+        assert "staff_attendance" in tables
+        assert "rule_attendance_credit_and_pct" in rules
+
+
+@pytest.mark.parametrize(
+    ("question", "expected_table", "expected_rules"),
+    [
+        (
+            "Count loans by created_ts month.",
+            "group_loans",
+            {"rule_event_timestamps_over_stage", "rule_stage_workflows"},
+        ),
+        (
+            "How many indivdual applications reached ready_at in June?",
+            "individual_loans",
+            {"rule_event_timestamps_over_stage", "rule_stage_workflows"},
+        ),
+        (
+            "Total paid_amt by paid_at date in June.",
+            "group_loans",
+            {"rule_event_timestamps_over_stage", "rule_paid_out_definition"},
+        ),
+        (
+            "List loans by rejected_at and stage_status in July.",
+            "group_loans",
+            {"rule_event_timestamps_over_stage", "rule_stage_workflows"},
+        ),
+        (
+            "Show counts by file_status for applied_at in May.",
+            "individual_loans",
+            {"rule_event_timestamps_over_stage", "rule_stage_workflows"},
+        ),
+        (
+            "Sum payout_amt by payout_at week in July.",
+            "individual_loans",
+            {"rule_event_timestamps_over_stage", "rule_paid_out_definition"},
+        ),
+    ],
+)
+def test_column_name_triggers_tables_and_rules(
+    question: str,
+    expected_table: str,
+    expected_rules: set[str],
+) -> None:
+    """Timestamp and status column names trigger the matching table and required rules."""
+    result = retrieve(question)
+    tables = {t["name"] for t in result["tables"]}
+    rules = {r["id"] for r in result["rules"]}
+    assert expected_table in tables
+    assert expected_rules.issubset(rules)
+
+
+def test_low_weight_rule_cap_limits_contextual_rules() -> None:
+    """Configurable max_low_weight_rules caps contextual rules without dropping core rules."""
+    q = "Total individual-loan rejection rate for RPT NTB segments in Deccan zone by rejected_by?"
+    uncapped = retrieve(q, config=SelectorConfig(max_low_weight_rules=10))
+    capped_zero = retrieve(q, config=SelectorConfig(max_low_weight_rules=0))
+
+    assert uncapped["debug"]["low_weight_rules_dropped"] == 0
+    assert capped_zero["debug"]["low_weight_rules_dropped"] >= 1
+    assert len(capped_zero["rules"]) < len(uncapped["rules"])
+    assert "rule_rejection_rate_formula" in {r["id"] for r in capped_zero["rules"]}
+
+
+def test_value_hint_noise_filtered_for_prose_and_hyphen_prefixes() -> None:
+    """Prose words like payout/ready and hyphenated clusters do not emit noisy hints."""
+    cluster_res = retrieve("Show daily dues in Coastal-2 cluster on 30 June.")
+    cluster_hints = {
+        (h["table"], h["column"], h["canonical_value"]) for h in cluster_res["value_hints"]
+    }
+    assert ("outlets", "cluster_name", "Coastal-2") in cluster_hints
+    assert ("outlets", "zone_name", "Coastal") not in cluster_hints
+
+    payout_res = retrieve("Total individual-loan payout in July 2026 in crore?")
+    assert payout_res["value_hints"] == []
+
+    ready_res = retrieve("How many group files became ready in July?")
+    assert ready_res["value_hints"] == []
+
+
+def test_staff_self_join_retains_join_rule() -> None:
+    """Staff manager-hierarchy queries retain rule_joins_staff_and_snapshots."""
+    res = retrieve("How many employees report directly to each CH manager?")
+    assert {t["name"] for t in res["tables"]} == {"staff"}
+    assert "rule_joins_staff_and_snapshots" in {r["id"] for r in res["rules"]}

@@ -1,4 +1,4 @@
-"""Regression tests verifying Day 2 retrieval recall and eval harness integrity."""
+"""Regression tests verifying retrieval recall, precision, and eval harness integrity."""
 
 from __future__ import annotations
 
@@ -11,14 +11,14 @@ PACKAGE_DIR = Path(__file__).resolve().parent.parent
 EVAL_PATH = PACKAGE_DIR / "data" / "eval_questions.json"
 
 
-def test_eval_questions_cover_all_tables_and_minimum_size() -> None:
-    """eval_questions.json has >=40 questions, balanced splits, and covers all 7 tables."""
+def test_eval_questions_cover_all_tables_and_splits() -> None:
+    """eval_questions.json has >=52 questions across all 5 splits and covers all 7 tables."""
     payload = json.loads(EVAL_PATH.read_text(encoding="utf-8"))
     questions = payload["questions"]
-    assert len(questions) >= 40
+    assert len(questions) >= 52
 
     splits = {q["split"] for q in questions}
-    assert splits == {"sample", "dev", "held_out"}
+    assert splits == {"sample", "dev", "tuned", "held_out", "held_out_2"}
 
     covered_tables = {tbl for q in questions for tbl in q["gold_tables"]}
     assert covered_tables == {
@@ -32,8 +32,8 @@ def test_eval_questions_cover_all_tables_and_minimum_size() -> None:
     }
 
 
-def test_sample_split_table_and_rule_recall_regression(tmp_path: Path) -> None:
-    """Regression guard: sample split recall must stay at 1.00 and dev recall >= 0.95."""
+def test_split_recall_and_precision_regression(tmp_path: Path) -> None:
+    """Regression guard based on measured results: recall and rule precision stay above floors."""
     out_json = tmp_path / "results.json"
     out_md = tmp_path / "results.md"
     report = run_evaluation(
@@ -45,10 +45,29 @@ def test_sample_split_table_and_rule_recall_regression(tmp_path: Path) -> None:
 
     sample_final = report["splits"]["sample"]["final"]
     dev_final = report["splits"]["dev"]["final"]
+    tuned_final = report["splits"]["tuned"]["final"]
+    held_out_final = report["splits"]["held_out"]["final"]
+    held_out_2_final = report["splits"]["held_out_2"]["final"]
     all_final = report["splits"]["all"]["final"]
 
     assert sample_final["table_recall"] >= 1.0
     assert sample_final["rule_recall"] >= 1.0
-    assert dev_final["table_recall"] >= 0.95
-    assert all_final["context_reduction_pct"] >= 50.0
+    assert sample_final["rule_precision"] >= 0.90
+
+    assert dev_final["table_recall"] >= 1.0
+    assert dev_final["rule_recall"] >= 1.0
+    assert dev_final["rule_precision"] >= 0.80
+
+    assert tuned_final["table_recall"] >= 1.0
+    assert tuned_final["rule_recall"] >= 1.0
+
+    assert held_out_final["table_recall"] >= 0.95
+    assert held_out_final["rule_recall"] >= 0.95
+    assert held_out_final["rule_precision"] >= 0.85
+
+    assert held_out_2_final["table_recall"] >= 0.90
+    assert held_out_2_final["rule_recall"] >= 0.85
+
+    assert all_final["rule_precision"] >= 0.90
+    assert all_final["context_reduction_pct"] >= 65.0
     assert set(report["failure_breakdown"].keys()) == set(FAILURE_CATEGORIES)
