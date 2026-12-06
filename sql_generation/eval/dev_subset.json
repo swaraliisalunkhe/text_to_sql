@@ -1,0 +1,271 @@
+{
+  "dry_run": false,
+  "own_example_excluded": true,
+  "summary": {
+    "questions": 8,
+    "execution_success_rate": 1.0,
+    "first_try_success_rate": 1.0,
+    "recovered_by_correction": 0,
+    "escalated_to_full_schema": 0,
+    "avg_retries": 0.0,
+    "avg_tokens": 2608,
+    "avg_latency_s": 2.28,
+    "median_latency_s": 2.42,
+    "reference_match_rate": null,
+    "reference_match_n": 0,
+    "by_split": {
+      "dev": {
+        "n": 8,
+        "success_rate": 1.0
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 4,
+        "success_rate": 1.0
+      },
+      "medium": {
+        "n": 3,
+        "success_rate": 1.0
+      },
+      "hard": {
+        "n": 1,
+        "success_rate": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q_11",
+      "split": "dev",
+      "difficulty": "easy",
+      "question_type": "paraphrase_synonym",
+      "question": "How much money was disbursed in JLG loans during May?",
+      "success": true,
+      "sql": "SELECT\n  SUM(paid_amt) / 10000000.0 AS total_disbursed_crore\nFROM group_loans\nWHERE stage = 'Payout'\n  AND stage_status = 'Settled'\n  AND paid_at >= TIMESTAMP '2026-05-01 00:00:00'\n  AND paid_at < TIMESTAMP '2026-06-01 00:00:00'",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1990,
+      "output_tokens": 116,
+      "latency_s": 2.251,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 1
+    },
+    {
+      "id": "q_12",
+      "split": "dev",
+      "difficulty": "easy",
+      "question_type": "value_entity_link",
+      "question": "Total rupee amount sanctioned for RPT customers in individual loans in June?",
+      "success": true,
+      "sql": "SELECT\n  SUM(sanctioned_amt) AS total_sanctioned_rupees\nFROM individual_loans\nWHERE customer_segment = 'RPT'\n  AND sanctioned_amt IS NOT NULL\n  AND applied_at >= TIMESTAMP '2026-06-01 00:00:00'\n  AND applied_at < TIMESTAMP '2026-07-01 00:00:00'",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2351,
+      "output_tokens": 107,
+      "latency_s": 3.146,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "individual_loans"
+      ],
+      "gold_tables": [
+        "individual_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 1
+    },
+    {
+      "id": "q_13",
+      "split": "dev",
+      "difficulty": "easy",
+      "question_type": "value_entity_link",
+      "question": "How many outlets exist in Telangana by tier?",
+      "success": true,
+      "sql": "SELECT\n  tier,\n  COUNT(outlet_code) AS outlet_count\nFROM outlets\nWHERE state_name = 'Telangana'\nGROUP BY tier\nORDER BY tier",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1907,
+      "output_tokens": 44,
+      "latency_s": 1.035,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "outlets"
+      ],
+      "gold_tables": [
+        "outlets"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 3
+    },
+    {
+      "id": "q_14",
+      "split": "dev",
+      "difficulty": "easy",
+      "question_type": "single_table",
+      "question": "Count active employees by position.",
+      "success": true,
+      "sql": "SELECT\n  position,\n  COUNT(*) AS active_employee_count\nFROM staff\nWHERE staff_status = 'In Service'\nGROUP BY position",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 1774,
+      "output_tokens": 38,
+      "latency_s": 1.852,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "staff"
+      ],
+      "gold_tables": [
+        "staff"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 7
+    },
+    {
+      "id": "q_15",
+      "split": "dev",
+      "difficulty": "medium",
+      "question_type": "paraphrase_synonym",
+      "question": "What share of staff were present on 27 May 2026?",
+      "success": true,
+      "sql": "SELECT\n  ROUND(\n    (\n      SUM(\n        CASE\n          WHEN attendance_code IN ('PR', 'WO/PR', 'PH/PR') THEN 1.0\n          WHEN attendance_code IN ('HD', 'HD/CL') THEN 0.5\n          ELSE 0.0\n        END\n      ) / NULLIF(COUNT(*), 0) * 100.0\n    )::numeric,\n    2\n  ) AS attendance_share_pct\nFROM staff_attendance\nWHERE attendance_date = DATE '2026-05-27'",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2203,
+      "output_tokens": 137,
+      "latency_s": 2.814,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "staff",
+        "staff_attendance"
+      ],
+      "gold_tables": [
+        "staff",
+        "staff_attendance"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 1
+    },
+    {
+      "id": "q_16",
+      "split": "dev",
+      "difficulty": "medium",
+      "question_type": "cross_loan_type",
+      "question": "Compare JLG and IND payouts in June in crores.",
+      "success": true,
+      "sql": "SELECT\n  loan_type,\n  ROUND((SUM(amount_rupees) / 10000000.0)::numeric, 4) AS payout_crore\nFROM (\n  SELECT\n    'JLG' AS loan_type,\n    paid_amt AS amount_rupees\n  FROM group_loans\n  WHERE stage = 'Payout'\n    AND stage_status = 'Settled'\n    AND paid_at >= TIMESTAMP '2026-06-01 00:00:00'\n    AND paid_at < TIMESTAMP '2026-07-01 00:00:00'\n  UNION ALL\n  SELECT\n    'IND' AS loan_type,\n    payout_amt AS amount_rupees\n  FROM individual_loans\n  WHERE stage = 'PAYOUT'\n    AND file_status = 'DONE'\n    AND payout_at >= TIMESTAMP '2026-06-01 00:00:00'\n    AND payout_at < TIMESTAMP '2026-07-01 00:00:00'\n) AS combined_payouts\nGROUP BY loan_type",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 3135,
+      "output_tokens": 283,
+      "latency_s": 2.814,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "gold_tables": [
+        "group_loans",
+        "individual_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 2
+    },
+    {
+      "id": "q_17",
+      "split": "dev",
+      "difficulty": "medium",
+      "question_type": "paraphrase_synonym",
+      "question": "List top-up group loans paid out in July by scheme.",
+      "success": true,
+      "sql": "SELECT\n  scheme,\n  COUNT(*) AS top_up_payout_count,\n  ROUND((SUM(paid_amt) / 10000000.0)::numeric, 4) AS total_payout_crore\nFROM group_loans\nWHERE stage = 'Payout'\n  AND stage_status = 'Settled'\n  AND origin_type = 'Top-Up'\n  AND paid_at >= TIMESTAMP '2026-07-01 00:00:00'\n  AND paid_at < TIMESTAMP '2026-08-01 00:00:00'\nGROUP BY scheme",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 2118,
+      "output_tokens": 159,
+      "latency_s": 1.698,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "group_loans"
+      ],
+      "gold_tables": [
+        "group_loans"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 2
+    },
+    {
+      "id": "q_18",
+      "split": "dev",
+      "difficulty": "hard",
+      "question_type": "value_entity_link",
+      "question": "Monthly target vs actual individual payout in Coastal zone for June?",
+      "success": true,
+      "sql": "WITH monthly_target AS (\n  SELECT\n    SUM(COALESCE(t.indiv_target, 0)) AS target_crore\n  FROM outlet_targets t\n  JOIN outlets o ON t.outlet_code = o.outlet_code\n  WHERE o.zone_name = 'Coastal'\n    AND t.target_day >= DATE '2026-06-01'\n    AND t.target_day < DATE '2026-07-01'\n),\nmonthly_payout AS (\n  SELECT\n    SUM(COALESCE(i.payout_amt, 0)) / 10000000.0 AS payout_crore\n  FROM individual_loans i\n  JOIN outlets o ON i.outlet_id = o.outlet_code\n  WHERE o.zone_name = 'Coastal'\n    AND i.stage = 'PAYOUT'\n    AND i.file_status = 'DONE'\n    AND i.payout_at >= TIMESTAMP '2026-06-01 00:00:00'\n    AND i.payout_at < TIMESTAMP '2026-07-01 00:00:00'\n)\nSELECT\n  ROUND(p.payout_crore::numeric, 4) AS actual_payout_crore,\n  ROUND(t.target_crore::numeric, 4) AS target_crore,\n  ROUND((p.payout_crore / NULLIF(t.target_crore, 0) * 100.0)::numeric, 2) AS achievement_pct\nFROM monthly_payout p\nCROSS JOIN monthly_target t",
+      "error": null,
+      "retries_used": 0,
+      "failed_stages": [],
+      "llm_calls": 1,
+      "prompt_tokens": 4101,
+      "output_tokens": 397,
+      "latency_s": 2.59,
+      "retrieval_mode": "scored_retrieval",
+      "retrieval_confidence": 1.0,
+      "escalated": false,
+      "tables_retrieved": [
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "gold_tables": [
+        "individual_loans",
+        "outlet_targets",
+        "outlets"
+      ],
+      "table_recall": 1.0,
+      "result_matches_reference": null,
+      "row_count": 1
+    }
+  ]
+}
