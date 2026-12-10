@@ -12,10 +12,13 @@ from collections import defaultdict, deque
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
+from schema_retrieval import retrieve as base_retrieve
 from sql_generation import TextToSQLEngine, answer_question
 from sql_generation.executor import PostgresExecutor
 from sql_generation.llm_client import GeminiClient, MissingConfigError
+from sql_generation.pipeline import retrieve_full_schema as base_retrieve_full_schema
 
+from ..answer_formatter import format_answer
 from ..config import get_config_status
 
 logger = logging.getLogger("web_api.query")
@@ -56,6 +59,38 @@ def _check_rate_limit(client: str) -> int | None:
     return None
 
 
+def _enrich_retrieval_metadata(retrieval_meta: dict, ctx: dict | None) -> dict:
+    """Attach selected columns, join hints, rules, and value hints from the used RetrievalContext."""
+    if not ctx:
+        return retrieval_meta
+    enriched = dict(retrieval_meta)
+    enriched["columns_by_table"] = {
+        t["name"]: [c["name"] for c in t.get("columns", [])]
+        for t in ctx.get("tables", [])
+    }
+    enriched["join_hints"] = [
+        {"on": j.get("on", ""), "relationship": j.get("relationship", ""), "notes": j.get("notes", "")}
+        for j in ctx.get("join_hints", [])
+    ]
+    enriched["rules"] = [
+        {"id": r.get("id", ""), "category": r.get("category", ""), "text": r.get("text", "")}
+        for r in ctx.get("rules", [])
+    ]
+    enriched["value_hints"] = [
+        {
+            "query_term": v.get("query_term", ""),
+            "table": v.get("table", ""),
+            "column": v.get("column", ""),
+            "canonical_value": v.get("canonical_value", ""),
+        }
+        for v in ctx.get("value_hints", [])
+    ]
+    debug = ctx.get("debug") or {}
+    enriched["intent_flags"] = list(debug.get("intent_flags") or [])
+    enriched["bridge_tables_added"] = list(debug.get("bridge_tables_added") or [])
+    return enriched
+
+
 @router.post("/query")
 def run_sql_query(payload: QueryRequest, request: Request, response: Response) -> dict:
     """Execute Member 3 retrieval + Member 2 Gemini SQL generation & read-only Postgres execution."""
@@ -94,14 +129,38 @@ def run_sql_query(payload: QueryRequest, request: Request, response: Response) -
             detail="The live query service is busy. Please retry shortly.",
             headers={"Retry-After": "5"},
         )
+    captured_contexts: list[dict] = []
+
+    def _capturing_retrieve(q: str) -> dict:
+        ctx = base_retrieve(q)
+        captured_contexts.append(ctx)
+        return ctx
+
+    def _capturing_full_schema(q: str) -> dict:
+        ctx = base_retrieve_full_schema(q)
+        captured_contexts.append(ctx)
+        return ctx
+
     try:
         response.headers["X-RateLimit-Limit"] = str(QUERY_RATE_LIMIT)
         executor = PostgresExecutor()
         llm_client = GeminiClient()
         engine = TextToSQLEngine(llm_client, executor, dialect="postgres")
-        result_dict = answer_question(question, engine).to_dict()
+        result_dict = answer_question(
+            question,
+            engine,
+            retrieve_fn=_capturing_retrieve,
+            full_schema_fn=_capturing_full_schema,
+        ).to_dict()
+        last_ctx = captured_contexts[-1] if captured_contexts else None
+        result_dict["retrieval"] = _enrich_retrieval_metadata(
+            result_dict.get("retrieval") or {},
+            last_ctx,
+        )
+        answer = format_answer(result_dict, max_rows=engine.max_rows)
         return {
             "source": "live_execution",
+            "answer": answer,
             "result": result_dict,
         }
     except MissingConfigError as exc:
