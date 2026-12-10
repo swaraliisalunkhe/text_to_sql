@@ -24,6 +24,10 @@ def test_database_schema_endpoint():
     assert data["database_name"] == "lending_sample"
     assert data["table_count"] == 7
     assert data["column_count"] == 86
+    findings = data["data_quality_findings"]
+    assert len(findings) == 2
+    assert findings[0]["column"] == "outlet_code" and findings[0]["null_count"] == 27
+    assert findings[1]["column"] == "manager_id" and findings[1]["null_count"] == 1
 
 
 def test_database_relationships_and_rules():

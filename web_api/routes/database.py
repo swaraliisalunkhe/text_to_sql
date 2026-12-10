@@ -70,6 +70,30 @@ def get_database_schema() -> dict:
         "total_estimated_rows": total_estimated_rows,
         "row_count_source": "Repository CSV estimate (Member1/table_row_counts.csv)",
         "has_declared_constraints": False,
+        "data_quality_findings": [
+            {
+                "table": "staff",
+                "column": "outlet_code",
+                "null_count": 27,
+                "status": "investigated_unchanged",
+                "summary": (
+                    "27 records in staff.outlet_code are NULL. Investigated by Member 1; "
+                    "no reliable replacement values were found, so NULL values are preserved "
+                    "unchanged rather than guessed (use LEFT JOIN when retaining all staff)."
+                ),
+            },
+            {
+                "table": "staff",
+                "column": "manager_id",
+                "null_count": 1,
+                "status": "investigated_unchanged",
+                "summary": (
+                    "1 record in staff.manager_id is NULL. Investigated by Member 1; "
+                    "no reliable replacement value was found, so the NULL value is preserved "
+                    "unchanged rather than guessed."
+                ),
+            },
+        ],
         "tables": enriched_tables,
     }
 
