@@ -1,0 +1,139 @@
+FINAL DATA-CLEANING VALIDATION REPORT
+=====================================
+Originals folder : c:\TextToSQL2.0\data_cleaning
+Cleaned folder   : c:\TextToSQL2.0\data_cleaning\cleaned
+
+1. TABLE-BY-TABLE COMPARISON (ORIGINALS vs CLEANED)
+---------------------------------------------------
+Cleaned File           Orig Shape   Clean Shape  Cols/Order  Orig Dups  Clean Dups  Nulls (Orig->Clean)    Status
+---------------------- ------------ ------------ ----------- ---------- ----------- ---------------------- ------
+outlets.csv            120x9        120x9        True        0          0           0->0                   PASS
+staff.csv              1027x8       1027x8       True        0          0           1027->1027             PASS
+outlet_targets.csv     9360x4       9360x4       True        0          0           0->0                   PASS
+group_loans.csv        59661x22     59661x22     True        0          0           215971->215971         PASS
+individual_loans.csv   25604x25     25604x25     True        0          0           118616->118103         PASS
+overdue_daily.csv      18720x15     18720x15     True        0          0           0->0                   PASS
+staff_attendance.csv   94484x3      94484x3      True        0          0           0->0                   PASS
+
+2. COLUMN DATA TYPES & NULL COUNTS (CLEANED CSVs)
+-------------------------------------------------
+[outlets.csv]
+  - outlet_code          dtype=str      nulls=0
+  - outlet_name          dtype=str      nulls=0
+  - state_name           dtype=str      nulls=0
+  - cluster_name         dtype=str      nulls=0
+  - zone_name            dtype=str      nulls=0
+  - tier                 dtype=str      nulls=0
+  - opened_on            dtype=str      nulls=0
+  - group_portfolio      dtype=float64  nulls=0
+  - indiv_portfolio      dtype=float64  nulls=0
+[staff.csv]
+  - staff_no             dtype=Int64    nulls=0
+  - full_name            dtype=str      nulls=0
+  - position             dtype=str      nulls=0
+  - outlet_code          dtype=str      nulls=27
+  - manager_id           dtype=Int64    nulls=1
+  - joined_on            dtype=str      nulls=0
+  - exit_date            dtype=str      nulls=999
+  - staff_status         dtype=str      nulls=0
+[outlet_targets.csv]
+  - outlet_code          dtype=str      nulls=0
+  - target_day           dtype=str      nulls=0
+  - group_target         dtype=float64  nulls=0
+  - indiv_target         dtype=float64  nulls=0
+[group_loans.csv]
+  - loan_ref             dtype=Int64    nulls=0
+  - outlet_code          dtype=str      nulls=0
+  - outlet_name          dtype=str      nulls=0
+  - zone_name            dtype=str      nulls=0
+  - scheme               dtype=str      nulls=0
+  - origin_type          dtype=str      nulls=0
+  - requested_amt        dtype=Int64    nulls=0
+  - approved_amt         dtype=Int64    nulls=15322
+  - stage                dtype=str      nulls=0
+  - stage_status         dtype=str      nulls=0
+  - created_ts           dtype=str      nulls=0
+  - officer_id           dtype=Int64    nulls=0
+  - officer_name         dtype=str      nulls=0
+  - ready_at             dtype=str      nulls=15322
+  - paid_at              dtype=str      nulls=17460
+  - paid_amt             dtype=Int64    nulls=17460
+  - rejected_at          dtype=str      nulls=50013
+  - reject_reason        dtype=str      nulls=50381
+  - rejected_by          dtype=Int64    nulls=50013
+  - outlet_head_id       dtype=Int64    nulls=0
+  - cluster_head_id      dtype=Int64    nulls=0
+  - zonal_head_id        dtype=Int64    nulls=0
+[individual_loans.csv]
+  - app_no               dtype=Int64    nulls=0
+  - outlet_id            dtype=str      nulls=0
+  - zone                 dtype=str      nulls=0
+  - loan_product         dtype=str      nulls=0
+  - customer_segment     dtype=str      nulls=0
+  - applied_at           dtype=str      nulls=0
+  - stage                dtype=str      nulls=0
+  - file_status          dtype=str      nulls=0
+  - summary_status       dtype=str      nulls=0
+  - proposed_amt         dtype=Int64    nulls=0
+  - assessed_amt         dtype=Int64    nulls=5613
+  - sanctioned_amt       dtype=Int64    nulls=7028
+  - payout_at            dtype=str      nulls=9326
+  - payout_amt           dtype=Int64    nulls=9326
+  - officer_id           dtype=Int64    nulls=0
+  - officer_name         dtype=str      nulls=0
+  - underwriter_id       dtype=Int64    nulls=6515
+  - underwritten_at      dtype=str      nulls=9455
+  - ready_at             dtype=str      nulls=8198
+  - rejected_by          dtype=Int64    nulls=20816
+  - reject_remarks       dtype=str      nulls=21010
+  - rejected_at          dtype=str      nulls=20816
+  - outlet_head_id       dtype=Int64    nulls=0
+  - cluster_head_id      dtype=Int64    nulls=0
+  - zonal_head_id        dtype=Int64    nulls=0
+[overdue_daily.csv]
+  - outlet_code          dtype=str      nulls=0
+  - loan_type            dtype=str      nulls=0
+  - as_of_date           dtype=str      nulls=0
+  - opening_current      dtype=Int64    nulls=0
+  - dues_today           dtype=Int64    nulls=0
+  - dues_mtd             dtype=Int64    nulls=0
+  - new_overdue          dtype=Int64    nulls=0
+  - cured_today          dtype=Int64    nulls=0
+  - cured_mtd            dtype=Int64    nulls=0
+  - overdue_accounts     dtype=Int64    nulls=0
+  - opening_1_30         dtype=Int64    nulls=0
+  - opening_31_60        dtype=Int64    nulls=0
+  - opening_61_90        dtype=Int64    nulls=0
+  - opening_90_plus      dtype=Int64    nulls=0
+  - outlet_head          dtype=str      nulls=0
+[staff_attendance.csv]
+  - staff_no             dtype=Int64    nulls=0
+  - attendance_date      dtype=str      nulls=0
+  - attendance_code      dtype=str      nulls=0
+
+3. FINANCIAL INTEGRITY VERIFICATION
+-----------------------------------
+  - outlets.group_portfolio sum: before=479.78, after=479.78 (PASS)
+  - outlets.indiv_portfolio sum: before=415.06, after=415.06 (PASS)
+  - outlet_targets.group_target sum: before=178.45365999999999, after=178.45365999999999 (PASS)
+  - outlet_targets.indiv_target sum: before=151.57547, after=151.57547 (PASS)
+  - group_loans.requested_amt sum: before=2326318000, after=2326318000 (PASS)
+  - group_loans.approved_amt sum: before=1673604000, after=1673604000 (PASS)
+  - group_loans.paid_amt sum: before=1592895000, after=1592895000 (PASS)
+  - individual_loans.proposed_amt sum: before=2238370000, after=2238370000 (PASS)
+  - individual_loans.assessed_amt sum: before=1659875000, after=1659875000 (PASS)
+  - individual_loans.sanctioned_amt sum: before=1540875000, after=1540875000 (PASS)
+  - individual_loans.payout_amt sum: before=1350690000, after=1350690000 (PASS)
+
+4. TRANSFORMATION VERIFICATION
+------------------------------
+  - individual_loans.summary_status 513 backfilled & 100% consistent with file_status: PASS
+  - individual_loans.zone & officer_name Title Case exact match with outlets/staff: PASS
+  - overdue_daily.outlet_head Title Case name & valid staff IDs: PASS
+  - group_loans.rejected_by & individual_loans.rejected_by prefix stripped to integer: PASS
+  - Raw CSV integer columns free of '.0' trailing decimals: PASS
+  - group_loans non-Payout Settled preserved untouched (978 rows): PASS
+  - Missing rejection text preserved as NULL (group_loans=368, individual_loans=194): PASS
+  - Staff structural NULLs preserved (outlet_code=27, manager_id=1, exit_date=999): PASS
+
+OVERALL FINAL VALIDATION: ALL CHECKS PASSED

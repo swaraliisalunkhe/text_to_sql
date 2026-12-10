@@ -1,0 +1,5 @@
+﻿HANDOVER VALIDATION EVIDENCE NOTE
+
+The two audit reports in this directory were already present in the project at the start of this handover. They were copied here so the repository has the requested data_cleaning/validation/ location. Their PASS statements and metrics are historical project audit results; no fresh full-file comparison was completed during this handover. No PostgreSQL import or application test was performed.
+
+The source exports in data_cleaning/<table>.csv.csv were not modified during this handover. Their current SHA-256 hashes are available by running Get-FileHash -Algorithm SHA256 on those paths. A prior project audit also records an original-file SHA-256 integrity check as PASS.

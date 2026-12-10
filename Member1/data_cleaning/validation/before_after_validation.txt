@@ -1,0 +1,65 @@
+BEFORE / AFTER CLEANING VALIDATION REPORT (REVISED)
+===================================================
+Original files SHA-256 integrity check (unmodified): PASS
+
+1. EXACT SCHEMA, ROW COUNT, COLUMN COUNT & ORDER CHECK
+------------------------------------------------------
+Dataset                Orig Shape     Clean Shape    Cols Match  Clean Dups  Status
+---------------------- -------------- -------------- ----------- ----------- ------
+outlets.csv            120x9          120x9          True        0           PASS
+staff.csv              1027x8         1027x8         True        0           PASS
+outlet_targets.csv     9360x4         9360x4         True        0           PASS
+group_loans.csv        59661x22       59661x22       True        0           PASS
+individual_loans.csv   25604x25       25604x25       True        0           PASS
+overdue_daily.csv      18720x15       18720x15       True        0           PASS
+staff_attendance.csv   94484x3        94484x3        True        0           PASS
+
+2. NULL PRESERVATION, CAPITALIZATION & DATA TYPE CHECKS
+-------------------------------------------------------
+  - staff.outlet_code NULLs: before=27, after=27 (structural regional/HQ NULLs preserved)
+  - staff.manager_id NULLs: before=1, after=1 (top-of-hierarchy NULL preserved)
+  - staff.exit_date NULLs: before=999, after=999
+  - individual_loans.summary_status NULLs: before=513, after=0 (513 backfilled)
+  - individual_loans.zone == outlets.zone_name set match: True
+  - individual_loans.officer_name exact match to staff.full_name: True
+  - overdue_daily.outlet_head name exact match to staff.full_name: True
+  - Raw CSV integer formatting check (0 '.0' decimals in integer columns): PASS
+  - Decimal precision preserved (outlets & outlet_targets): PASS
+
+3. FOREIGN KEY INTEGRITY CHECK
+------------------------------
+  - staff.outlet_code -> outlets.outlet_code: 0 orphans (PASS)
+  - staff.manager_id -> staff.staff_no: 0 orphans (PASS)
+  - outlet_targets.outlet_code -> outlets.outlet_code: 0 orphans (PASS)
+  - group_loans.outlet_code -> outlets.outlet_code: 0 orphans (PASS)
+  - group_loans.officer_id -> staff.staff_no: 0 orphans (PASS)
+  - group_loans.outlet_head_id -> staff.staff_no: 0 orphans (PASS)
+  - group_loans.cluster_head_id -> staff.staff_no: 0 orphans (PASS)
+  - group_loans.zonal_head_id -> staff.staff_no: 0 orphans (PASS)
+  - group_loans.rejected_by -> staff.staff_no: 0 orphans (PASS)
+  - individual_loans.outlet_id -> outlets.outlet_code: 0 orphans (PASS)
+  - individual_loans.officer_id -> staff.staff_no: 0 orphans (PASS)
+  - individual_loans.outlet_head_id -> staff.staff_no: 0 orphans (PASS)
+  - individual_loans.cluster_head_id -> staff.staff_no: 0 orphans (PASS)
+  - individual_loans.zonal_head_id -> staff.staff_no: 0 orphans (PASS)
+  - individual_loans.rejected_by -> staff.staff_no U underwriter_id: 0 orphans (PASS)
+  - overdue_daily.outlet_code -> outlets.outlet_code: 0 orphans (PASS)
+  - overdue_daily.outlet_head ID -> staff.staff_no: 0 orphans (PASS)
+  - staff_attendance.staff_no -> staff.staff_no: 0 orphans (PASS)
+
+4. FINANCIAL TOTALS & UNRESOLVED ISSUES
+---------------------------------------
+  - group_loans requested_amt sum unchanged: True
+  - group_loans paid_amt sum unchanged: True
+  - individual_loans proposed_amt sum unchanged: True
+  - individual_loans payout_amt sum unchanged: True
+
+  Unresolved Issues (left unchanged / documented):
+  1) group_loans: 978 rows have stage != 'Payout' with stage_status = 'Settled' and paid_at/paid_amt NULL.
+  2) Missing rejection text: 368 Declined rows in group_loans.reject_reason and 194 RJCT rows in individual_loans.reject_remarks remain NULL.
+  3) group_loans: 17 rows have rejected_at > rejected_by.exit_date (rejected_by == originating officer_id).
+  4) individual_loans: 240 unique underwriter_id values (800250-899925) are not in staff.csv.
+  5) staff: 27 regional/HQ rows have NULL outlet_code and 1 top-level row (342445) has NULL manager_id (legitimate structural NULLs).
+  6) Schema/unit conventions preserved under original names: individual_loans uses outlet_id/zone; outlets/targets use Crores (Rs. Cr) vs Rupees (Rs.) in loans; overdue_daily.outlet_head remains composite 'E-<id> / <Name>'.
+
+OVERALL VALIDATION: ALL CHECKS PASSED

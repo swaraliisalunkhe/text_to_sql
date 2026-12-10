@@ -1,0 +1,121 @@
+outlet_code,outlet_name,state_name,cluster_name,zone_name,tier,opened_on,group_portfolio,indiv_portfolio
+OT895,Medak,Telangana,Deccan-1,Deccan,T2,2020-10-01,4.56,3.38
+OT564,Siddipet,Telangana,Deccan-1,Deccan,T1,2019-09-01,3.65,4.11
+OT748,Wanaparthy,Telangana,Deccan-1,Deccan,T2,2012-08-01,3.69,2.05
+OT147,Jangaon,Telangana,Deccan-1,Deccan,T1,2024-03-01,6.05,2.3
+OT928,Kamareddy,Telangana,Deccan-1,Deccan,T1,2017-09-01,3.81,3.75
+OT141,Nirmal,Telangana,Deccan-1,Deccan,T2,2023-09-01,3.78,4.56
+OT135,Nandyal,Andhra Pradesh,Deccan-2,Deccan,T3,2014-06-01,3.97,2.06
+OT986,Bapatla,Andhra Pradesh,Deccan-2,Deccan,T1,2023-06-01,4.04,2.78
+OT756,Kadapa,Andhra Pradesh,Deccan-2,Deccan,T2,2017-05-01,4.08,3.88
+OT735,Gudivada,Andhra Pradesh,Deccan-2,Deccan,T2,2024-01-01,4.88,2.99
+OT372,Ongole,Andhra Pradesh,Deccan-2,Deccan,T2,2021-10-01,3.28,3.23
+OT794,Eluru,Andhra Pradesh,Deccan-2,Deccan,T2,2013-05-01,2.93,1.74
+OT738,Medak West,Telangana,Deccan-3,Deccan,T3,2013-04-01,3.17,1.94
+OT379,Jangaon Market,Telangana,Deccan-3,Deccan,T2,2013-10-01,6.08,4.41
+OT743,Nirmal Market,Telangana,Deccan-3,Deccan,T2,2023-06-01,3.16,3.11
+OT655,Jangaon West,Telangana,Deccan-3,Deccan,T2,2017-12-01,5.05,2.2
+OT925,Siddipet Market,Telangana,Deccan-3,Deccan,T3,2019-03-01,2.64,2.02
+OT136,Medak Junction,Telangana,Deccan-3,Deccan,T3,2015-12-01,3.85,4.13
+OT736,Bapatla West,Andhra Pradesh,Deccan-4,Deccan,T2,2015-09-01,4.36,2.93
+OT202,Eluru East,Andhra Pradesh,Deccan-4,Deccan,T3,2016-10-01,3.46,2.9
+OT356,Ongole East,Andhra Pradesh,Deccan-4,Deccan,T3,2015-10-01,1.82,3.9
+OT224,Gudivada Junction,Andhra Pradesh,Deccan-4,Deccan,T2,2023-06-01,3.82,4.77
+OT632,Ongole Market,Andhra Pradesh,Deccan-4,Deccan,T1,2019-05-01,3.29,1.97
+OT113,Bapatla Market,Andhra Pradesh,Deccan-4,Deccan,T2,2024-02-01,2.44,2.47
+OT544,Pernem,Goa,Coastal-1,Coastal,T2,2017-08-01,3.68,1.92
+OT342,Ponda,Goa,Coastal-1,Coastal,T2,2023-03-01,3.3,3.46
+OT140,Quepem,Goa,Coastal-1,Coastal,T1,2023-05-01,4.8,6.06
+OT394,Canacona,Goa,Coastal-1,Coastal,T1,2014-06-01,2.57,6.22
+OT215,Curchorem,Goa,Coastal-1,Coastal,T1,2024-05-01,5.91,4.17
+OT412,Mapusa,Goa,Coastal-1,Coastal,T2,2021-08-01,2.62,4.01
+OT455,Kayamkulam,Kerala,Coastal-2,Coastal,T2,2023-10-01,4.99,3.74
+OT763,Ottapalam,Kerala,Coastal-2,Coastal,T1,2023-12-01,4.33,3.9
+OT270,Perumbavoor,Kerala,Coastal-2,Coastal,T1,2022-05-01,4.32,6.98
+OT223,Kasaragod,Kerala,Coastal-2,Coastal,T2,2016-09-01,3.98,2.75
+OT161,Changanassery,Kerala,Coastal-2,Coastal,T3,2017-10-01,2.44,4.23
+OT708,Tirur,Kerala,Coastal-2,Coastal,T3,2012-08-01,4.41,2.79
+OT626,Mapusa East,Goa,Coastal-3,Coastal,T1,2016-05-01,5.77,4.75
+OT374,Pernem Market,Goa,Coastal-3,Coastal,T1,2012-06-01,3.49,0.82
+OT186,Canacona Junction,Goa,Coastal-3,Coastal,T2,2018-12-01,3.11,3.25
+OT577,Curchorem West,Goa,Coastal-3,Coastal,T3,2024-01-01,2.47,2.39
+OT704,Mapusa Junction,Goa,Coastal-3,Coastal,T1,2016-08-01,6.57,5.79
+OT646,Ponda East,Goa,Coastal-3,Coastal,T1,2017-09-01,3.4,1.6
+OT251,Changanassery East,Kerala,Coastal-4,Coastal,T2,2020-07-01,3.14,1.99
+OT550,Kasaragod West,Kerala,Coastal-4,Coastal,T1,2016-02-01,3.24,3.49
+OT226,Kayamkulam East,Kerala,Coastal-4,Coastal,T3,2014-02-01,3.06,5.96
+OT623,Kayamkulam Junction,Kerala,Coastal-4,Coastal,T1,2021-04-01,4.28,2.84
+OT234,Tirur East,Kerala,Coastal-4,Coastal,T1,2022-09-01,4.33,4.99
+OT400,Changanassery West,Kerala,Coastal-4,Coastal,T1,2020-08-01,5.23,2.35
+OT516,Haldwani,Uttarakhand,Gangetic-1,Gangetic,T3,2020-08-01,3.68,2.69
+OT691,Roorkee,Uttarakhand,Gangetic-1,Gangetic,T2,2013-11-01,4.62,4.24
+OT395,Rudrapur,Uttarakhand,Gangetic-1,Gangetic,T1,2012-09-01,3.34,4.3
+OT380,Kashipur,Uttarakhand,Gangetic-1,Gangetic,T2,2014-11-01,2.95,3.38
+OT349,Haldwani Junction,Uttarakhand,Gangetic-1,Gangetic,T3,2023-08-01,3.34,4.64
+OT853,Roorkee Market,Uttarakhand,Gangetic-1,Gangetic,T1,2023-07-01,4.64,6.59
+OT189,Jaunpur,Uttar Pradesh,Gangetic-2,Gangetic,T2,2014-03-01,2.77,3.0
+OT858,Ballia,Uttar Pradesh,Gangetic-2,Gangetic,T1,2015-11-01,5.78,3.97
+OT659,Basti,Uttar Pradesh,Gangetic-2,Gangetic,T2,2023-08-01,3.32,3.59
+OT971,Banda,Uttar Pradesh,Gangetic-2,Gangetic,T1,2018-08-01,3.99,4.68
+OT565,Azamgarh,Uttar Pradesh,Gangetic-2,Gangetic,T1,2022-11-01,6.62,3.15
+OT724,Gonda,Uttar Pradesh,Gangetic-2,Gangetic,T2,2018-06-01,3.71,3.53
+OT811,Haldwani West,Uttarakhand,Gangetic-3,Gangetic,T2,2018-03-01,2.13,3.94
+OT683,Roorkee East,Uttarakhand,Gangetic-3,Gangetic,T3,2019-03-01,5.87,4.45
+OT326,Kashipur Market,Uttarakhand,Gangetic-3,Gangetic,T2,2020-10-01,3.33,4.79
+OT765,Kashipur West,Uttarakhand,Gangetic-3,Gangetic,T2,2023-12-01,3.26,5.06
+OT495,Kashipur East,Uttarakhand,Gangetic-3,Gangetic,T2,2021-02-01,2.83,0.82
+OT306,Haldwani Market,Uttarakhand,Gangetic-3,Gangetic,T2,2020-04-01,3.61,3.12
+OT661,Bahraich,Uttar Pradesh,Gangetic-4,Gangetic,T2,2017-05-01,4.92,3.05
+OT827,Basti West,Uttar Pradesh,Gangetic-4,Gangetic,T2,2013-01-01,4.14,3.39
+OT475,Gonda Junction,Uttar Pradesh,Gangetic-4,Gangetic,T1,2019-12-01,3.37,4.91
+OT571,Jaunpur Market,Uttar Pradesh,Gangetic-4,Gangetic,T3,2018-05-01,2.82,2.81
+OT932,Azamgarh East,Uttar Pradesh,Gangetic-4,Gangetic,T2,2024-01-01,4.05,4.45
+OT410,Ballia East,Uttar Pradesh,Gangetic-4,Gangetic,T2,2020-12-01,3.31,2.26
+OT727,Udaipur,Tripura,Eastern-1,Eastern,T3,2020-04-01,2.56,4.11
+OT589,Dharmanagar,Tripura,Eastern-1,Eastern,T1,2020-11-01,4.06,1.63
+OT580,Belonia,Tripura,Eastern-1,Eastern,T3,2022-03-01,3.62,3.59
+OT417,Udaipur Market,Tripura,Eastern-1,Eastern,T1,2023-10-01,5.23,3.05
+OT131,Belonia Junction,Tripura,Eastern-1,Eastern,T2,2022-09-01,3.64,5.55
+OT348,Dharmanagar Junction,Tripura,Eastern-1,Eastern,T2,2021-10-01,3.21,3.51
+OT441,Angul,Odisha,Eastern-2,Eastern,T2,2013-03-01,2.53,4.38
+OT936,Bargarh,Odisha,Eastern-2,Eastern,T1,2023-01-01,3.48,5.56
+OT293,Jeypore,Odisha,Eastern-2,Eastern,T1,2018-06-01,3.41,2.14
+OT624,Rayagada,Odisha,Eastern-2,Eastern,T2,2021-03-01,5.27,3.51
+OT942,Keonjhar,Odisha,Eastern-2,Eastern,T3,2012-06-01,2.16,2.83
+OT492,Angul East,Odisha,Eastern-2,Eastern,T1,2023-07-01,3.47,4.38
+OT699,Jorhat,Assam,Eastern-3,Eastern,T3,2018-06-01,2.12,2.43
+OT505,Tezpur,Assam,Eastern-3,Eastern,T2,2013-10-01,3.99,3.54
+OT112,Golaghat,Assam,Eastern-3,Eastern,T2,2019-06-01,3.76,3.56
+OT461,Dhubri,Assam,Eastern-3,Eastern,T1,2019-08-01,3.95,2.2
+OT266,Tezpur West,Assam,Eastern-3,Eastern,T3,2020-09-01,2.71,3.17
+OT344,Golaghat Junction,Assam,Eastern-3,Eastern,T2,2014-06-01,3.41,3.15
+OT431,Dharmanagar East,Tripura,Eastern-4,Eastern,T2,2021-06-01,5.12,2.52
+OT670,Dharmanagar West,Tripura,Eastern-4,Eastern,T2,2016-03-01,4.09,6.35
+OT433,Udaipur Junction,Tripura,Eastern-4,Eastern,T3,2016-05-01,3.35,2.77
+OT603,Udaipur East,Tripura,Eastern-4,Eastern,T2,2023-02-01,6.07,4.16
+OT376,Belonia Market,Tripura,Eastern-4,Eastern,T2,2013-12-01,6.8,3.38
+OT391,Belonia West,Tripura,Eastern-4,Eastern,T3,2012-12-01,4.41,3.6
+OT321,Korba,Chhattisgarh,Central-1,Central,T3,2013-06-01,2.69,2.94
+OT402,Rajnandgaon,Chhattisgarh,Central-1,Central,T2,2020-11-01,4.29,2.16
+OT158,Janjgir,Chhattisgarh,Central-1,Central,T3,2023-03-01,2.48,2.63
+OT890,Dhamtari,Chhattisgarh,Central-1,Central,T2,2014-10-01,3.73,1.67
+OT122,Durg,Chhattisgarh,Central-1,Central,T1,2016-01-01,5.44,3.5
+OT262,Rajnandgaon East,Chhattisgarh,Central-1,Central,T2,2017-07-01,4.56,2.72
+OT664,Betul,Madhya Pradesh,Central-2,Central,T1,2013-04-01,7.73,3.2
+OT168,Chhindwara,Madhya Pradesh,Central-2,Central,T3,2016-02-01,2.79,5.33
+OT720,Shivpuri,Madhya Pradesh,Central-2,Central,T3,2020-12-01,5.06,1.72
+OT456,Katni,Madhya Pradesh,Central-2,Central,T2,2013-06-01,6.27,3.06
+OT955,Khargone,Madhya Pradesh,Central-2,Central,T2,2023-12-01,4.44,3.04
+OT773,Mandsaur,Madhya Pradesh,Central-2,Central,T1,2012-06-01,4.12,2.68
+OT163,Rajnandgaon West,Chhattisgarh,Central-3,Central,T2,2012-10-01,2.66,2.69
+OT629,Korba Junction,Chhattisgarh,Central-3,Central,T3,2013-05-01,2.64,6.27
+OT497,Korba East,Chhattisgarh,Central-3,Central,T1,2020-08-01,5.13,2.93
+OT892,Korba West,Chhattisgarh,Central-3,Central,T2,2014-08-01,4.47,3.5
+OT462,Dhamtari Junction,Chhattisgarh,Central-3,Central,T1,2020-04-01,6.0,3.9
+OT945,Durg Market,Chhattisgarh,Central-3,Central,T1,2023-06-01,7.07,4.02
+OT881,Khargone Market,Madhya Pradesh,Central-4,Central,T3,2012-09-01,2.51,2.78
+OT211,Katni Junction,Madhya Pradesh,Central-4,Central,T2,2013-07-01,3.59,3.36
+OT633,Mandsaur East,Madhya Pradesh,Central-4,Central,T2,2012-07-01,4.06,2.85
+OT330,Khargone Junction,Madhya Pradesh,Central-4,Central,T1,2018-10-01,7.82,1.81
+OT793,Mandsaur Market,Madhya Pradesh,Central-4,Central,T1,2019-03-01,5.87,2.92
+OT856,Betul East,Madhya Pradesh,Central-4,Central,T2,2014-02-01,2.24,3.47
