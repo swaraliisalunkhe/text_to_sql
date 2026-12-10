@@ -1,0 +1,8 @@
+# Kept dependency-free; callers can supply equivalent values through EvaluationContext.config.
+mode: offline
+member2_plugin: null
+database:
+  statement_timeout_ms: 30000
+  require_read_only: true
+
+

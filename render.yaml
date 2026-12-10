@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: text-to-sql-api
+    runtime: python
+    buildCommand: pip install -r web_api/requirements.txt
+    startCommand: uvicorn web_api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      # Set this to exact production frontend origins, comma-separated.
+      # Example: https://your-app.vercel.app,https://app.example.com
+      - key: CORS_ORIGINS
+        sync: false
+      - key: QUERY_RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: QUERY_MAX_CONCURRENCY
+        value: "2"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

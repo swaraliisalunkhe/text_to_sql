@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "name": "member2_text_to_sql",
+    "member": "member2",
+    "version": "unknown",
+    "capabilities": [
+      "dry_batch",
+      "live_batch",
+      "semantic_comparison",
+      "security"
+    ]
+  },
+  "availability": "not_available",
+  "status": "skipped",
+  "cases": [],
+  "metrics": [],
+  "diagnostics": [
+    "Member 2 exists on origin/sql-generation but is not merged into this checkout; no branch was checked out or merged."
+  ],
+  "duration_ms": null
+}

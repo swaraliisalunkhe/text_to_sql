@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "name": "member1_database",
+    "member": "member1",
+    "version": "unknown",
+    "capabilities": [
+      "offline_schema",
+      "live_read_only"
+    ]
+  },
+  "availability": "available",
+  "status": "completed",
+  "cases": [
+    {
+      "case_id": "m1.artifact_source",
+      "status": "observation",
+      "message": "",
+      "severity": "info",
+      "evidence": {
+        "schema": "git-ref:origin/database-validation:Member1/schema_columns.csv",
+        "row_counts": "git-ref:origin/database-validation:Member1/table_row_counts.csv",
+        "validation_sql": "git-ref:origin/database-validation:Member1/Member1_Validation_Queries.sql"
+      },
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.tables.documented",
+      "status": "pass",
+      "message": "",
+      "severity": "info",
+      "evidence": {
+        "missing": []
+      },
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.columns.nonempty",
+      "status": "pass",
+      "message": "",
+      "severity": "error",
+      "evidence": {},
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.duplicate_columns",
+      "status": "pass",
+      "message": "",
+      "severity": "info",
+      "evidence": {
+        "duplicates": 0
+      },
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.datatypes",
+      "status": "pass",
+      "message": "",
+      "severity": "info",
+      "evidence": {
+        "missing_types": 0
+      },
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.nullability_metadata",
+      "status": "pass",
+      "message": "nullable metadata field not identifiable",
+      "severity": "info",
+      "evidence": {},
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.validation_queries.read_only",
+      "status": "pass",
+      "message": "static scan only",
+      "severity": "info",
+      "evidence": {},
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.validation_queries.documented_tables",
+      "status": "pass",
+      "message": "",
+      "severity": "info",
+      "evidence": {
+        "unknown_tables": []
+      },
+      "duration_ms": null
+    },
+    {
+      "case_id": "m1.member3_schema_consistency",
+      "status": "observation",
+      "message": "schema-card comparison is conservative and naming differences need review",
+      "severity": "info",
+      "evidence": {},
+      "duration_ms": null
+    }
+  ],
+  "metrics": [
+    {
+      "name": "database_offline",
+      "values": {
+        "expected_table_coverage": 1.0,
+        "documented_tables": 7,
+        "documented_columns": 86,
+        "estimated_row_count_artifacts": 7,
+        "duplicate_column_rate": 0.0,
+        "validation_query_table_coverage": true,
+        "source": "git-ref:origin/database-validation:Member1/schema_columns.csv"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "duration_ms": 1625.4587000003085
+}

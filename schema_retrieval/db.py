@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -29,7 +30,7 @@ _FORBIDDEN_SQL_PATTERN = re.compile(
 
 @dataclass(frozen=True)
 class DbConfig:
-    """PostgreSQL connection settings loaded exclusively from .env."""
+    """PostgreSQL connection settings loaded from environment or a local fallback."""
 
     host: str
     port: int
@@ -39,33 +40,41 @@ class DbConfig:
 
 
 def load_db_config(env_path: Path | None = None) -> DbConfig:
-    """Load database credentials strictly from schema_retrieval/.env."""
-    target_path = env_path or DEFAULT_ENV_PATH
-    if not target_path.exists():
-        raise FileNotFoundError(
-            f"Missing .env file at '{target_path}'. "
-            "Copy '.env.example' to '.env' and provide database credentials."
-        )
+    """Load credentials from OS environment variables, then a local ``.env`` fallback.
 
-    values = dotenv_values(target_path)
-    missing = [key for key in REQUIRED_ENV_KEYS if not (values.get(key) or "").strip()]
+    Explicit process environment values always win, which makes Render configuration
+    work directly and keeps credentials out of temporary files.
+    """
+    target_path = env_path or DEFAULT_ENV_PATH
+    file_values = dotenv_values(target_path) if target_path.exists() else {}
+    values = {
+        key: str(os.environ.get(key) or file_values.get(key) or "").strip()
+        for key in REQUIRED_ENV_KEYS
+    }
+    missing = [key for key in REQUIRED_ENV_KEYS if not values[key]]
+    if missing and not target_path.exists():
+        raise FileNotFoundError(
+            "Missing database configuration in environment variables "
+            f"({', '.join(missing)}) and no fallback .env file at '{target_path}'. "
+            "Copy '.env.example' to '.env' for local development."
+        )
     if missing:
         raise ValueError(
-            f"Missing required environment key(s) in '{target_path}': {', '.join(missing)}"
+            "Missing required environment key(s) for database configuration: " + ", ".join(missing)
         )
 
-    raw_port = str(values["DB_PORT"]).strip()
+    raw_port = values["DB_PORT"]
     try:
         port = int(raw_port)
     except ValueError as exc:
         raise ValueError(f"DB_PORT must be an integer, got '{raw_port}'.") from exc
 
     return DbConfig(
-        host=str(values["DB_HOST"]).strip(),
+        host=values["DB_HOST"],
         port=port,
         dbname=str(values["DB_NAME"]).strip(),
-        user=str(values["DB_USER"]).strip(),
-        password=str(values["DB_PASSWORD"]),
+        user=values["DB_USER"],
+        password=values["DB_PASSWORD"],
     )
 
 

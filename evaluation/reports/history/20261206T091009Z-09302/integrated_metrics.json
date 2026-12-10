@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "name": "integrated_pipeline",
+    "member": "integrated",
+    "version": "unknown",
+    "capabilities": [
+      "retrieval_to_sql",
+      "stage_diagnostics",
+      "live_only"
+    ]
+  },
+  "availability": "skipped",
+  "status": "skipped",
+  "cases": [],
+  "metrics": [],
+  "diagnostics": [
+    "Integrated execution is live-only; offline mode does not represent end-to-end correctness."
+  ],
+  "duration_ms": null
+}
